@@ -15,6 +15,16 @@ const inter = localFont({
   display: 'swap',
 });
 
+// Serif editorial untuk heading (satu bobot; lihat globals.css).
+const serif = localFont({
+  src: [
+    { path: './fonts/InstrumentSerif-Regular.ttf', weight: '400', style: 'normal' },
+    { path: './fonts/InstrumentSerif-Italic.ttf', weight: '400', style: 'italic' },
+  ],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
 // Set APP_URL in the deployment environment (Workers dashboard variable) to
 // the real production host. The localhost fallback is only for local dev;
 // the old AI Studio URL it replaced pointed OG/canonical links at the wrong host.
@@ -114,7 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${inter.variable} bg-canvas text-ink min-h-screen flex flex-col antialiased selection:bg-accent selection:text-white`}
+        className={`${inter.variable} ${serif.variable} bg-canvas text-ink min-h-screen flex flex-col antialiased selection:bg-accent selection:text-on-accent`}
         suppressHydrationWarning
       >
         <WatchlistProvider>

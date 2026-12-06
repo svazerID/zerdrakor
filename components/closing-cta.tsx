@@ -17,27 +17,34 @@ export function ClosingCta() {
   };
 
   return (
-    <section className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-      <p className="text-base sm:text-lg text-sub">
-        Siap nonton? Ketik judul drakor atau nama aktor favoritmu.
-      </p>
-      <form onSubmit={submit} className="mt-4 flex flex-col sm:flex-row gap-2 sm:gap-3">
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Judul drakor atau aktor"
-          aria-label="Cari judul drakor atau aktor"
-          className="w-full sm:flex-1 min-w-0 h-12 sm:h-14 px-4 rounded-md bg-black/50 border border-white/35 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-white"
-        />
-        <button
-          type="submit"
-          className="h-12 sm:h-14 px-6 sm:px-7 rounded-md bg-accent hover:bg-accent-strong glow-accent text-white text-lg sm:text-2xl font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
-        >
-          Mulai Nonton
-          <ChevronRight className="w-5 h-5 sm:w-7 sm:h-7" />
-        </button>
-      </form>
+    <section className="max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="cta-heading">
+      <div className="border-t border-line-strong pt-10 sm:pt-14 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-end">
+        <h2 id="cta-heading" className="text-4xl sm:text-5xl lg:text-6xl text-ink leading-[1.02] [text-wrap:balance]">
+          Mau nonton apa <span className="italic text-accent">malam ini?</span>
+        </h2>
+        <form onSubmit={submit} className="w-full">
+          <label htmlFor="cta-search" className="block text-sm text-mute mb-2">
+            Cari judul drakor atau nama aktor
+          </label>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <input
+              id="cta-search"
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="mis. Queen of Tears, Kim Soo-hyun"
+              className="w-full sm:flex-1 min-w-0 h-12 px-4 rounded-md bg-surface border border-line-strong text-ink placeholder:text-faint"
+            />
+            <button
+              type="submit"
+              className="h-12 px-5 rounded-md bg-accent hover:bg-accent-strong text-on-accent text-[15px] font-semibold flex items-center justify-center gap-1 transition-colors"
+            >
+              Cari
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </form>
+      </div>
     </section>
   );
 }
