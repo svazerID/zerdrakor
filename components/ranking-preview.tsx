@@ -39,7 +39,7 @@ export function RankingPreview() {
             <Trophy className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-white">Peringkat Drakor Terpopuler</h2>
+            <h2 className="text-lg font-bold text-ink">Peringkat Drakor Terpopuler</h2>
             <p className="text-xs text-mute">Drama Korea paling banyak ditonton pemirsa</p>
           </div>
         </div>
@@ -61,8 +61,8 @@ export function RankingPreview() {
             onClick={() => setPeriod(p)}
             className={`flex-1 min-w-[90px] py-1.5 px-3 rounded-lg text-xs font-medium transition-all text-center whitespace-nowrap ${
               period === p
-                ? 'bg-accent text-white font-bold shadow-sm'
-                : 'text-mute hover:text-white'
+                ? 'bg-accent text-on-accent font-bold shadow-sm'
+                : 'text-mute hover:text-ink'
             }`}
           >
             {periodLabels[p]}
@@ -91,7 +91,7 @@ export function RankingPreview() {
                       : item.rank === 2
                       ? 'bg-sub text-canvas'
                       : item.rank === 3
-                      ? 'bg-warn text-white'
+                      ? 'bg-warn text-ink'
                       : 'bg-line text-mute'
                   }`}
                 >

@@ -81,12 +81,12 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari judul drakor, aktor, hangul... (contoh: Kim Ji-won, Queen of Tears, tvN)"
-            className="w-full bg-transparent text-white placeholder-mute text-sm sm:text-base outline-none font-medium"
+            className="w-full bg-transparent text-ink placeholder-mute text-sm sm:text-base outline-none font-medium"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="text-mute hover:text-white p-1 rounded-md transition-colors"
+              className="text-mute hover:text-ink p-1 rounded-md transition-colors"
               aria-label="Bersihkan pencarian"
             >
               <X className="w-4 h-4" />
@@ -94,7 +94,7 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
           )}
           <button
             onClick={handleClose}
-            className="text-xs px-2 py-1 rounded bg-line text-sub hover:text-white hover:bg-line-strong transition-colors shrink-0"
+            className="text-xs px-2 py-1 rounded bg-line text-sub hover:text-ink hover:bg-line-strong transition-colors shrink-0"
           >
             ESC
           </button>
@@ -172,7 +172,7 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
                         {item.rating}
                       </span>
                     </div>
-                    <h4 className="text-sm font-semibold text-white group-hover:text-accent-soft transition-colors truncate">
+                    <h4 className="text-sm font-semibold text-ink group-hover:text-accent-soft transition-colors truncate">
                       {item.title}
                     </h4>
                     <p className="text-xs text-mute truncate">
@@ -204,7 +204,7 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
                   handleClose();
                   router.push('/katalog');
                 }}
-                className="mt-4 px-4 py-2 bg-accent hover:bg-accent text-white text-xs font-medium rounded-lg transition-colors"
+                className="mt-4 px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent text-xs font-medium rounded-lg transition-colors"
               >
                 Jelajahi Semua Katalog Drakor
               </button>
