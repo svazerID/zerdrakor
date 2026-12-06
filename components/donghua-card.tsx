@@ -60,7 +60,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
 
         {/* Rank Overlay Badge if provided */}
         {rank !== undefined && (
-          <div className="absolute top-1.5 left-1.5 rounded-sm bg-accent font-black text-white text-[10px] sm:text-xs px-1.5 py-0.5 shadow-md">
+          <div className="absolute top-1.5 left-1.5 rounded-sm bg-accent font-black text-white text-xs px-1.5 py-0.5 shadow-md">
             #{rank}
           </div>
         )}
@@ -87,7 +87,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
         </div>
 
         {/* Bottom Poster Info (Episode tag & Sub Indo) */}
-        <div className="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between text-[10px] sm:text-[11px] font-bold">
+        <div className="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between text-xs font-bold">
           <span className="bg-black/70 backdrop-blur-sm text-white px-1.5 py-0.5 rounded-sm flex items-center gap-1">
             {item.type === 'movie' ? <Film className="w-3 h-3" /> : null}
             {item.type === 'movie' ? 'Film' : `Ep ${item.latestEpisode}`}
@@ -100,7 +100,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
       <div className="pt-2 flex-1 flex flex-col justify-between">
         <div>
           {/* Metadata Bar (Network, Status, Rating) */}
-          <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-faint mb-1 flex-wrap">
+          <div className="flex items-center gap-1.5 text-xs text-faint mb-1 flex-wrap">
             <span className="text-sub font-medium flex items-center gap-1">
               {item.type === 'movie' ? <Film className="w-3 h-3" /> : <Tv className="w-3 h-3" />}
               {item.network}
@@ -122,7 +122,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
               {item.title}
             </h3>
             {!row && (
-              <p className="text-[10px] sm:text-[11px] text-mute line-clamp-1 mt-0.5 font-medium">
+              <p className="text-xs text-mute line-clamp-1 mt-0.5 font-medium">
                 {item.hangulTitle} {item.romanizedTitle ? `· ${item.romanizedTitle}` : ''}
               </p>
             )}
@@ -130,7 +130,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
 
           {/* Cast Preview */}
           {!row && item.cast && item.cast.length > 0 && (
-            <p className="text-[10px] sm:text-[11px] text-mute line-clamp-1 mt-1">
+            <p className="text-xs text-mute line-clamp-1 mt-1">
               {item.cast.slice(0, 2).join(', ')}
             </p>
           )}
@@ -145,7 +145,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
 
         {/* Genres tag list */}
         {!row && (
-          <div className="flex items-center gap-1 mt-2 overflow-hidden text-[9px] sm:text-[10px] text-mute">
+          <div className="flex items-center gap-1 mt-2 overflow-hidden text-xs text-mute">
             {item.genres.slice(0, 2).map((genre) => (
               <span
                 key={genre}

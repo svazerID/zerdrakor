@@ -135,7 +135,7 @@ export default function RankingPage() {
                 </div>
 
                 <div className="min-w-0">
-                  <span className="text-[10px] font-semibold text-accent-soft uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-accent-soft uppercase tracking-wider">
                     {drama.network} · {drama.type === 'movie' ? 'Film' : `Ep ${drama.latestEpisode}`}
                   </span>
                   <Link
@@ -235,7 +235,7 @@ export default function RankingPage() {
                       <div className="text-xs font-semibold text-sub">
                         {formatViews(item.viewCount)}
                       </div>
-                      <span className="text-[10px] text-mute">tayangan</span>
+                      <span className="text-xs text-mute">tayangan</span>
                     </div>
 
                     <Link

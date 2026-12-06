@@ -86,7 +86,7 @@ export function ContinueWatching() {
                 </div>
 
                 {/* Episode Tag */}
-                <div className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-black/70 backdrop-blur-xs text-[11px] font-semibold text-white">
+                <div className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-black/70 backdrop-blur-xs text-xs font-semibold text-white">
                   Episode {item.episodeNumber}
                 </div>
 

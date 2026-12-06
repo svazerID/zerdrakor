@@ -62,7 +62,7 @@ export function Footer() {
                 <Link
                   key={g.href}
                   href={g.href}
-                  className="text-[11px] px-2 py-1 rounded-sm bg-elevated hover:bg-alt text-faint hover:text-sub transition-colors"
+                  className="text-xs px-2 py-1 rounded-sm bg-elevated hover:bg-alt text-faint hover:text-sub transition-colors"
                 >
                   {g.label}
                 </Link>
@@ -71,7 +71,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-faint">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-faint">
           <p>© {new Date().getFullYear()} ZerDrakor. Semua hak cipta drama dan poster milik jaringan TV masing-masing.</p>
           <p className="flex items-center gap-1">
             Dibuat dengan <Heart className="w-3 h-3 text-accent fill-accent" /> untuk pecinta drama Korea Indonesia

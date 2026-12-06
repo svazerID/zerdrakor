@@ -100,7 +100,7 @@ export default function HomePage() {
           </h2>
           <Link
             href="/katalog"
-            className="opacity-0 md:opacity-100 text-[11px] font-bold text-accent hover:text-accent-soft flex items-center gap-0.5 shrink-0"
+            className="opacity-0 md:opacity-100 text-xs font-bold text-accent hover:text-accent-soft flex items-center gap-0.5 shrink-0"
           >
             <span>Buka Semua Genre</span>
           </Link>
@@ -117,9 +117,9 @@ export default function HomePage() {
                 <span className="font-bold text-sm text-ink group-hover:text-accent transition-colors">
                   {genre.name}
                 </span>
-                <span className="text-[11px] font-mono text-faint">{genre.count}</span>
+                <span className="text-xs font-mono text-faint">{genre.count}</span>
               </div>
-              <p className="text-[11px] text-mute line-clamp-2 leading-relaxed">
+              <p className="text-xs text-mute line-clamp-2 leading-relaxed">
                 {genre.description}
               </p>
             </Link>

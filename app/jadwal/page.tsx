@@ -83,7 +83,7 @@ export default function SchedulePage() {
               <span>{day}</span>
               {isToday && (
                 <span
-                  className={`text-[9px] px-1.5 py-0.2 rounded font-bold uppercase ${
+                  className={`text-xs px-1.5 py-0.2 rounded font-bold uppercase ${
                     isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent text-accent-soft'
                   }`}
                 >
@@ -174,12 +174,12 @@ export default function SchedulePage() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <span className="text-[11px] font-bold text-accent-soft bg-accent/20 border border-accent/50 px-2 py-0.5 rounded flex items-center gap-1">
+                      <span className="text-xs font-bold text-accent-soft bg-accent/20 border border-accent/50 px-2 py-0.5 rounded flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {item.airTime}
                       </span>
                       <span className="text-faint text-xs">·</span>
-                      <span className="text-[11px] text-sub font-medium">
+                      <span className="text-xs text-sub font-medium">
                         {item.dayOfWeek}
                       </span>
                     </div>
@@ -197,7 +197,7 @@ export default function SchedulePage() {
 
                     <div className="flex items-center gap-2 mt-2">
                       <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
+                        className={`text-xs font-semibold px-2 py-0.5 rounded ${
                           item.status === 'aired'
                             ? 'bg-ok text-ok border border-ok/50'
                             : 'bg-warn/80 text-warn border border-warn/50'
@@ -205,7 +205,7 @@ export default function SchedulePage() {
                       >
                         {item.status === 'aired' ? 'Sudah Tayang' : 'Segera Tayang'}
                       </span>
-                      <span className="text-[11px] text-mute font-medium">
+                      <span className="text-xs text-mute font-medium">
                         {item.network} · Ep {item.episodeNumber}
                       </span>
                     </div>
@@ -213,7 +213,7 @@ export default function SchedulePage() {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-line/60 flex items-center justify-between">
-                  <span className="text-[11px] text-mute">Pemeran: {drama?.cast?.slice(0, 1)[0] || 'Aktor Korea'}</span>
+                  <span className="text-xs text-mute">Pemeran: {drama?.cast?.slice(0, 1)[0] || 'Aktor Korea'}</span>
                   {item.status === 'aired' ? (
                     <Link
                       href={`/watch/${drama?.slug}/${item.episodeNumber}`}

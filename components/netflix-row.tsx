@@ -52,7 +52,7 @@ export function NetflixRow({ title, subtitle, seeAllHref, seeAllLabel, children 
         {seeAllHref && (
           <Link
             href={seeAllHref}
-            className="opacity-0 group-hover/row:opacity-100 transition-opacity text-[11px] font-bold text-accent hover:text-accent-soft flex items-center gap-0.5 shrink-0"
+            className="opacity-0 group-hover/row:opacity-100 transition-opacity text-xs font-bold text-accent hover:text-accent-soft flex items-center gap-0.5 shrink-0"
           >
             <span>{seeAllLabel || 'Lihat Semua'}</span>
             <ArrowRight className="w-3 h-3" />

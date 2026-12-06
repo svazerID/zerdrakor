@@ -89,7 +89,7 @@ export function Navbar() {
                     {Icon && <Icon className="w-3.5 h-3.5 opacity-80" />}
                     <span>{link.label}</span>
                     {link.badge !== undefined && (
-                      <span className="ml-0.5 px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-accent text-white">
+                      <span className="ml-0.5 px-1.5 py-0.5 rounded-sm text-xs font-bold bg-accent text-white">
                         {link.badge}
                       </span>
                     )}
@@ -107,7 +107,7 @@ export function Navbar() {
             >
               <Search className="w-4 h-4 text-white" />
               <span className="hidden sm:inline text-mute">Cari judul drakor, aktor...</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-black/60 border border-line rounded-sm text-mute font-mono">
+              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-xs bg-black/60 border border-line rounded-sm text-mute font-mono">
                 Ctrl+K
               </kbd>
             </button>
@@ -119,7 +119,7 @@ export function Navbar() {
             >
               <Bookmark className="w-5 h-5" />
               {watchlistIds.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-accent text-white text-[9px] font-black flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-accent text-white text-xs font-black flex items-center justify-center">
                   {watchlistIds.length > 99 ? '99+' : watchlistIds.length}
                 </span>
               )}

@@ -296,13 +296,13 @@ export default function DrakorDetailPage() {
                           <h4 className="text-xs sm:text-sm font-semibold text-sub group-hover:text-accent-soft transition-colors truncate">
                             Episode {ep.episodeNumber}
                           </h4>
-                          <p className="text-[11px] text-mute truncate mt-0.5">
+                          <p className="text-xs text-mute truncate mt-0.5">
                             {ep.title}
                           </p>
                         </div>
                       </div>
 
-                      <div className="text-right shrink-0 pl-2 text-[11px] text-mute">
+                      <div className="text-right shrink-0 pl-2 text-xs text-mute">
                         <span className="flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {ep.duration}
