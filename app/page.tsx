@@ -6,7 +6,10 @@ import { HeroSpotlight } from '@/components/hero-spotlight';
 import { DonghuaCard } from '@/components/donghua-card';
 import { NetflixRow } from '@/components/netflix-row';
 import { SchedulePreview } from '@/components/schedule-preview';
-import { RankingPreview } from '@/components/ranking-preview';
+import { TopTenRow } from '@/components/top-ten-row';
+import { ReasonsToJoin } from '@/components/reasons-to-join';
+import { FaqAccordion } from '@/components/faq-accordion';
+import { ClosingCta } from '@/components/closing-cta';
 import { ContinueWatching } from '@/components/continue-watching';
 import Link from 'next/link';
 import { Compass } from 'lucide-react';
@@ -56,6 +59,9 @@ export default function HomePage() {
       {/* 2. Continue Watching (if user has history) */}
       <ContinueWatching />
 
+      {/* Top 10 ala Netflix: nomor besar di samping poster */}
+      <TopTenRow fallback={featured} />
+
       {/* 3. Pilihan Editor & Rekomendasi Unggulan — baris carousel */}
       <NetflixRow
         title="Rekomendasi & Pilihan Editor"
@@ -80,14 +86,9 @@ export default function HomePage() {
         ))}
       </NetflixRow>
 
-      {/* 5. Split Section: Jadwal Tayang Drakor & Peringkat Populer */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7">
-          <SchedulePreview schedules={SCHEDULE_LIST} />
-        </div>
-        <div className="lg:col-span-5">
-          <RankingPreview />
-        </div>
+      {/* 5. Jadwal Tayang Drakor (peringkat kini tampil sebagai baris Top 10) */}
+      <section className="max-w-7xl mx-auto px-3 sm:px-6">
+        <SchedulePreview schedules={SCHEDULE_LIST} />
       </section>
 
       {/* 6. Telusuri Berdasarkan Genre */}
@@ -139,6 +140,11 @@ export default function HomePage() {
           ))}
         </NetflixRow>
       )}
+
+      {/* Penutup ala landing page Netflix: alasan, FAQ, lalu CTA ulang */}
+      <ReasonsToJoin />
+      <FaqAccordion />
+      <ClosingCta />
     </div>
   );
 }

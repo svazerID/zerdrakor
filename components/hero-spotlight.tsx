@@ -146,8 +146,13 @@ export function HeroSpotlight({ featuredList }: HeroSpotlightProps) {
             {current.synopsis}
           </p>
 
+          {/* Biaya di depan, ala "Starts at $8.99. Cancel anytime." */}
+          <p className="text-sm sm:text-base font-semibold text-white mt-4 drop-shadow">
+            Gratis. Tanpa daftar, tanpa langganan.
+          </p>
+
           {/* Action Buttons Row ala Netflix: Putar (putih) + Info (abu) */}
-          <div className="flex items-center gap-3 mt-6 flex-wrap">
+          <div className="flex items-center gap-3 mt-4 flex-wrap">
             <Link
               href={`/watch/${current.slug}/${current.latestEpisode || 1}`}
               className="flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-md bg-white hover:bg-white/80 active:scale-95 text-black font-bold text-xs sm:text-base transition-all shadow-lg"
