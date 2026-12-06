@@ -122,3 +122,16 @@ Sumbernya adalah API JSON privat, bukan situs HTML. Yang TIDAK ada di sumber:
   Tidak ada sumber cadangan di repo ini.
 - Kualitas video: sumber hanya memberi label HD/SD/ENG, bukan 1080p/720p
   pasti. Jangan klaim resolusi spesifik di UI.
+
+## API publik `/api/v1`
+
+Selain `/api/*` internal (dipakai halaman sendiri), ada API publik
+berversi untuk klien luar: CORS terbuka (`*`), header cache, dan format
+respons tetap `{ success, data, meta? }` / `{ success: false, error }`.
+Daftar endpoint lengkap + parameternya: `GET /api/v1`.
+
+- `/api/v1/latest?page=` · `/api/v1/catalog?q=&genre=&type=&status=&sort=&page=&pageSize=`
+- `/api/v1/search?q=` · `/api/v1/genres` · `/api/v1/schedule?day=Sabtu`
+- `/api/v1/rankings?period=daily|weekly|monthly`
+- `/api/v1/drakor/{slug}` · `/api/v1/drakor/{slug}/episodes/{nomor}`
+  (berisi `url` asli http dan `streamUrl` https lewat `/api/stream`)
