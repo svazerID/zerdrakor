@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getCategoriesMapped, getGenres, searchSeries } from '@/lib/server/drakor-api';
-import type { Drakor } from '@/types/donghua';
+import type { Drakor } from '@/types/drakor';
 
 export const dynamic = 'force-dynamic';
 

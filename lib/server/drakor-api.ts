@@ -18,7 +18,7 @@
 // DRAKOR_API_KEY env var still overrides it if the key ever rotates.
 // Client components only ever call our /api/* routes, never this file.
 
-import type { Drakor, Episode, Genre, RankingEntry, ScheduleEntry, VideoSource } from '@/types/donghua';
+import type { Drakor, Episode, Genre, RankingEntry, ScheduleEntry, VideoSource } from '@/types/drakor';
 
 const BASE_URL = process.env.DRAKOR_API_BASE || 'https://kampretloh.top/v3';
 const UA = 'Dalvik/7.1.12.1.0 (com.drakorku.dramakoreasubindo U; Android ; 20175 Build/NMF260)';
@@ -87,6 +87,23 @@ function stripHtml(html: string | null | undefined): string {
     .replace(/\\r\\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+
+/** Country from the "Country: ..." line of desc_anime; the source mixes KR/CN/JP/TH titles. */
+function parseCountry(desc: string | null | undefined): string {
+  if (!desc) return '';
+  const m = desc.match(/Country:\s*([^\r\n<]+)/i);
+  return m ? m[1].replace(/&nbsp;/g, ' ').trim() : '';
+}
+
+export function isKorean(d: Pick<Drakor, 'country'>): boolean {
+  return /korea/i.test(d.country || '');
+}
+
+/** A few upstream ratings are on a 0-100 scale; bring them back to 0-10. */
+function normalizeRating(raw: unknown): number {
+  const r = num(raw, 0);
+  return r > 10 ? Math.round(r) / 10 : r;
 }
 
 function nativeTitle(desc: string | null | undefined): string {
@@ -191,6 +208,7 @@ export function mapCategory(c: any): Drakor {
     slug: slugFor(catId, title),
     title,
     hangulTitle: nativeTitle(c.desc_anime),
+    country: parseCountry(c.desc_anime),
     alternativeTitles: [],
     synopsis: cleanSynopsis(c.desc_anime),
     posterUrl: c.category_image || c.image_landscape || '',
@@ -202,7 +220,7 @@ export function mapCategory(c: any): Drakor {
     network: '',
     director: undefined,
     cast: [],
-    rating: num(c.rating, 0),
+    rating: normalizeRating(c.rating),
     views: 0,
     totalEpisodes: total,
     latestEpisode: total,
@@ -227,6 +245,7 @@ export function mapVideoToSeries(v: any): Drakor {
     slug: slugFor(catId, title),
     title,
     hangulTitle: nativeTitle(v.desc_anime),
+    country: parseCountry(v.desc_anime),
     alternativeTitles: [],
     synopsis: cleanSynopsis(v.desc_anime),
     posterUrl: v.category_image || v.video_thumbnail || v.image_landscape || '',
@@ -237,7 +256,7 @@ export function mapVideoToSeries(v: any): Drakor {
     releaseYear: num(v.year, 0) || new Date().getFullYear(),
     network: '',
     cast: [],
-    rating: num(v.rating, 0),
+    rating: normalizeRating(v.rating),
     views: num(v.total_views, 0),
     totalEpisodes: total,
     latestEpisode: ep ?? total,
@@ -438,8 +457,6 @@ export async function getSchedule(): Promise<ScheduleEntry[]> {
       id: `sch-${c.cid}`,
       drakorId: d.id,
       drakor: d,
-      donghuaId: d.id,
-      donghua: d,
       dayOfWeek: day,
       // The source only gives a weekday, never a time. Do not invent one.
       airTime: 'Jadwal hari',
@@ -486,8 +503,6 @@ export async function getRankings(period: string): Promise<RankingEntry[]> {
     id: `rk-${period}-${i + 1}`,
     drakorId: d.id,
     drakor: d,
-    donghuaId: d.id,
-    donghua: d,
     period: period as RankingEntry['period'],
     rank: i + 1,
     viewCount: d.views,

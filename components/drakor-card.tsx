@@ -3,20 +3,18 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Star, Bookmark, Play, Film, Tv, Check } from 'lucide-react';
-import { Drakor } from '@/types/donghua';
+import { Drakor } from '@/types/drakor';
 import { useWatchlist } from '@/context/watchlist-context';
 
 interface DrakorCardProps {
-  donghua: Drakor; // kept prop name for backwards compatibility
-  drakor?: Drakor;
+  drakor: Drakor;
   showSynopsis?: boolean;
   rank?: number;
   /** Mode baris carousel Netflix: lebar tetap + snap; default: isi grid */
   row?: boolean;
 }
 
-export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row = false }: DrakorCardProps) {
-  const item = drakor || donghua;
+export function DrakorCard({ drakor: item, showSynopsis = false, rank, row = false }: DrakorCardProps) {
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const inWatchlist = isInWatchlist(item.id);
   const [imageError, setImageError] = useState(false);
@@ -37,7 +35,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
     >
       {/* Poster Image Container — flat ala Netflix, hover naik + scale */}
       <Link
-        href={`/donghua/${item.slug}`}
+        href={`/drakor/${item.slug}`}
         className="relative block aspect-[3/4] w-full rounded-md overflow-hidden bg-elevated transition-transform duration-300 ease-out group-hover:scale-[1.04] group-hover:z-10 group-hover:shadow-xl group-hover:shadow-black/50"
       >
         {!imageError ? (
@@ -117,7 +115,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
           </div>
 
           {/* Title & Hangul */}
-          <Link href={`/donghua/${item.slug}`} className="block">
+          <Link href={`/drakor/${item.slug}`} className="block">
             <h3 className="font-semibold text-xs sm:text-sm text-ink group-hover:text-accent transition-colors line-clamp-2 leading-snug">
               {item.title}
             </h3>
@@ -163,5 +161,3 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
     </div>
   );
 }
-
-export const DrakorCard = DonghuaCard;

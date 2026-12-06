@@ -46,6 +46,7 @@ export interface Drakor {
   status: DramaStatus;
   genres: string[];
   releaseYear: number;
+  country?: string; // dari sumber, mis. "South Korea"; sumber juga memuat judul non-Korea
   network: string; // tvN, SBS, JTBC, Netflix, ENA, KBS2, MBC, Disney+
   director?: string;
   cast: string[];
@@ -62,11 +63,6 @@ export interface Drakor {
   updatedAt: string;
 }
 
-// Aliases for compatibility
-export type Donghua = Drakor;
-export type DonghuaType = DramaType;
-export type DonghuaStatus = DramaStatus;
-
 export interface Genre {
   id: string;
   name: string;
@@ -79,9 +75,6 @@ export interface ScheduleEntry {
   id: string;
   drakorId: string;
   drakor?: Drakor;
-  // compatibility alias
-  donghuaId?: string;
-  donghua?: Drakor;
   dayOfWeek: 'Senin' | 'Selasa' | 'Rabu' | 'Kamis' | 'Jumat' | 'Sabtu' | 'Minggu';
   airTime: string; // e.g. '19:20 WIB'
   episodeNumber: number;
@@ -93,9 +86,6 @@ export interface RankingEntry {
   id: string;
   drakorId: string;
   drakor?: Drakor;
-  // compatibility alias
-  donghuaId?: string;
-  donghua?: Drakor;
   period: RankingPeriod;
   rank: number;
   viewCount: number;
@@ -113,7 +103,6 @@ export interface WatchlistEntry {
 export interface PlaybackProgress {
   id: string;
   drakorId?: string;
-  donghuaId?: string;
   episodeNumber: number;
   positionSeconds: number;
   durationSeconds: number;

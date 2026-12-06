@@ -6,7 +6,7 @@ import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { MobileBottomNav } from '@/components/mobile-bottom-nav';
 
-// Font self-hosted persis ZerDonghua (bukan next/font/google — fetch
+// Font self-hosted (bukan next/font/google — fetch
 // Google Fonts pernah merusak deploy Workers).
 const inter = localFont({
   src: './fonts/Inter.woff2',
@@ -125,7 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <WatchlistProvider>
           <Navbar />
-          {/* pt mengimbangi header fixed ala ZerDonghua */}
+          {/* pt mengimbangi header fixed */}
           <main className="flex-1 w-full pt-18 sm:pt-24">{children}</main>
           <Footer />
           <MobileBottomNav />

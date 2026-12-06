@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getCategoriesMapped, parseCatId } from '@/lib/server/drakor-api';
-import type { Drakor } from '@/types/donghua';
+import type { Drakor } from '@/types/drakor';
 
 // Helper metadata untuk link preview (Open Graph + Twitter Cards).
 // Dipakai layout server di app/*/layout.tsx — layout client tetap tak tersentuh.

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Calendar, Clock, ArrowRight, Play, Tv } from 'lucide-react';
-import { ScheduleEntry } from '@/types/donghua';
+import { ScheduleEntry } from '@/types/drakor';
 import { getTodayWIBDay } from '@/lib/utils';
 
 interface SchedulePreviewProps {
@@ -86,7 +86,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {daySchedules.length > 0 ? (
           daySchedules.map((item) => {
-            const drama = item.drakor || item.donghua;
+            const drama = item.drakor;
             return (
               <div
                 key={item.id}
@@ -125,7 +125,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
                       </span>
                     </div>
                     <Link
-                      href={`/donghua/${drama?.slug || ''}`}
+                      href={`/drakor/${drama?.slug || ''}`}
                       className="font-semibold text-sm text-ink hover:text-accent-soft transition-colors block truncate"
                     >
                       {drama?.title || 'Judul Drama Korea'}
@@ -148,7 +148,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
                     </Link>
                   ) : (
                     <Link
-                      href={`/donghua/${drama?.slug}`}
+                      href={`/drakor/${drama?.slug}`}
                       className="p-2 rounded-lg bg-line text-sub hover:text-white hover:bg-line-strong transition-colors text-xs font-medium"
                       title="Detail drama"
                     >

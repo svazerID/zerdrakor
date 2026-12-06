@@ -7,7 +7,7 @@ import { useWatchlist } from '@/context/watchlist-context';
 import { useState } from 'react';
 import { SearchCommandPalette } from './search-command-palette';
 
-// Mobile bottom nav ala ZerDonghua: floating pill, bukan edge-to-edge.
+// Mobile bottom nav: floating pill, bukan edge-to-edge.
 export function MobileBottomNav() {
   const pathname = usePathname();
   const { watchlistIds } = useWatchlist();

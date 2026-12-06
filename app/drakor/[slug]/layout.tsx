@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { dramaMetadata } from '@/lib/metadata';
 
-// Alias rute /drakor/[slug] memakai metadata per-judul yang sama
-// dengan /donghua/[slug].
+// Layout server khusus metadata: menyuntikkan Open Graph / Twitter Card
+// per-judul tanpa mengubah client page di bawahnya.
 export async function generateMetadata({
   params,
 }: {

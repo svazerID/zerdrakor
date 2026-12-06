@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Trophy, Star, Eye, ArrowRight } from 'lucide-react';
-import { RankingEntry, RankingPeriod } from '@/types/donghua';
+import { RankingEntry, RankingPeriod } from '@/types/drakor';
 import { fetchRankings } from '@/lib/client/live';
 import { formatViews } from '@/lib/utils';
 
@@ -73,13 +73,13 @@ export function RankingPreview() {
       {/* Ranking List */}
       <div className="divide-y divide-line/60">
         {rankings.map((item) => {
-          const drama = item.drakor || item.donghua;
+          const drama = item.drakor;
           if (!drama) return null;
 
           return (
             <Link
               key={item.id}
-              href={`/donghua/${drama.slug}`}
+              href={`/drakor/${drama.slug}`}
               className="flex items-center justify-between py-2.5 px-2 rounded-md hover:bg-elevated/80 transition-colors group"
             >
               <div className="flex items-center gap-3.5 min-w-0">

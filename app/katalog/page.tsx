@@ -4,8 +4,8 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Search, X, RefreshCw, Compass } from 'lucide-react';
 import { fetchCatalog, type CatalogData } from '@/lib/client/live';
-import { DonghuaCard } from '@/components/donghua-card';
-import { DramaType, DramaStatus } from '@/types/donghua';
+import { DrakorCard } from '@/components/drakor-card';
+import { DramaType, DramaStatus } from '@/types/drakor';
 
 function CatalogContent() {
   const router = useRouter();
@@ -231,7 +231,7 @@ function CatalogContent() {
       {filteredList.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-6">
           {filteredList.map((item) => (
-            <DonghuaCard key={item.id} donghua={item} showSynopsis={true} />
+            <DrakorCard key={item.id} drakor={item} showSynopsis={true} />
           ))}
         </div>
       ) : (

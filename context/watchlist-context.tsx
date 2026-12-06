@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Drakor, PlaybackProgress } from '@/types/donghua';
+import { Drakor, PlaybackProgress } from '@/types/drakor';
 
 interface WatchlistContextType {
   watchlistIds: string[];
@@ -11,7 +11,6 @@ interface WatchlistContextType {
   isInWatchlist: (drakorId: string) => boolean;
   clearWatchlist: () => void;
   getWatchlistDrakor: () => Drakor[];
-  getWatchlistDonghua: () => Drakor[]; // compatibility alias
   history: PlaybackProgress[];
   saveProgress: (progress: Omit<PlaybackProgress, 'id' | 'updatedAt'>) => void;
   clearHistory: () => void;
@@ -27,7 +26,7 @@ export function WatchlistProvider({ children }: { children: React.ReactNode }) {
   const [watchlistIds, setWatchlistIds] = useState<string[]>(() => {
     if (typeof window === 'undefined') return [];
     try {
-      const stored = localStorage.getItem(WATCHLIST_STORAGE_KEY) || localStorage.getItem('donghuanusa_watchlist_v1');
+      const stored = localStorage.getItem(WATCHLIST_STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
@@ -43,7 +42,7 @@ export function WatchlistProvider({ children }: { children: React.ReactNode }) {
   const [history, setHistory] = useState<PlaybackProgress[]>(() => {
     if (typeof window === 'undefined') return [];
     try {
-      const stored = localStorage.getItem(HISTORY_STORAGE_KEY) || localStorage.getItem('donghuanusa_history_v1');
+      const stored = localStorage.getItem(HISTORY_STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
@@ -109,7 +108,7 @@ export function WatchlistProvider({ children }: { children: React.ReactNode }) {
   };
 
   const saveProgress = (item: Omit<PlaybackProgress, 'id' | 'updatedAt'>) => {
-    const targetId = item.drakorId || item.donghuaId || '';
+    const targetId = item.drakorId || '';
     const updatedItem: PlaybackProgress = {
       ...item,
       drakorId: targetId,
@@ -121,7 +120,7 @@ export function WatchlistProvider({ children }: { children: React.ReactNode }) {
     };
 
     setHistory((prev) => {
-      const filtered = prev.filter((p) => (p.drakorId || p.donghuaId) !== targetId);
+      const filtered = prev.filter((p) => p.drakorId !== targetId);
       const nextHistory = [updatedItem, ...filtered].slice(0, 10);
       try {
         localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(nextHistory));
@@ -151,7 +150,6 @@ export function WatchlistProvider({ children }: { children: React.ReactNode }) {
         isInWatchlist,
         clearWatchlist,
         getWatchlistDrakor,
-        getWatchlistDonghua: getWatchlistDrakor,
         history,
         saveProgress,
         clearHistory,

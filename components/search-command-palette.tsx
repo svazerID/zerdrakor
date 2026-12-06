@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, X, Film, Tv, Star, ArrowRight, Compass } from 'lucide-react';
 import { fetchSearch } from '@/lib/client/live';
-import { Drakor } from '@/types/donghua';
+import { Drakor } from '@/types/drakor';
 
 interface SearchCommandPaletteProps {
   isOpen: boolean;
@@ -58,7 +58,7 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
   const handleSelect = (drakor: Drakor) => {
     setQuery('');
     onClose();
-    router.push(`/donghua/${drakor.slug}`);
+    router.push(`/drakor/${drakor.slug}`);
   };
 
   const handleClose = () => {

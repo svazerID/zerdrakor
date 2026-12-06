@@ -15,17 +15,17 @@ import {
   ExternalLink,
   Info,
 } from 'lucide-react';
-import { Donghua, Episode, VideoSource } from '@/types/donghua';
+import { Drakor, Episode, VideoSource } from '@/types/drakor';
 import { useWatchlist } from '@/context/watchlist-context';
 
 interface VideoPlayerProps {
-  donghua: Donghua;
+  drakor: Drakor;
   episode: Episode;
   prevEpisode?: Episode;
   nextEpisode?: Episode;
 }
 
-function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPlayerProps) {
+function VideoPlayerCore({ drakor, episode, prevEpisode, nextEpisode }: VideoPlayerProps) {
   const { saveProgress } = useWatchlist();
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -43,7 +43,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
         }
   );
 
-  // Theater mode ala ZerDonghua WatchModal (max-w-5xl <-> max-w-7xl)
+  // Theater mode (max-w-5xl <-> max-w-7xl)
   const [isTheater, setIsTheater] = useState(false);
   const [activeSubtitle, setActiveSubtitle] = useState('id');
 
@@ -60,14 +60,13 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
       const dur = videoRef.current.duration;
       if (time > 5 && dur > 0 && Math.floor(time) % 15 === 0) {
         saveProgress({
-          drakorId: donghua.id,
-          donghuaId: donghua.id,
+          drakorId: drakor.id,
           episodeNumber: episode.episodeNumber,
           positionSeconds: Math.floor(time),
           durationSeconds: Math.floor(dur),
-          drakorTitle: donghua.title,
+          drakorTitle: drakor.title,
           episodeTitle: episode.title,
-          posterUrl: donghua.posterUrl,
+          posterUrl: drakor.posterUrl,
         });
       }
     }
@@ -96,7 +95,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
         id="player-container"
         className={`relative bg-surface rounded-2xl overflow-hidden border border-line shadow-2xl transition-all`}
       >
-        {/* Top Header Bar ala ZerDonghua WatchModal */}
+        {/* Top Header Bar */}
         <div className="p-3 sm:p-4 border-b border-line bg-surface flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-8 h-8 rounded-xl bg-accent/20 border border-accent-soft/40 flex items-center justify-center text-accent-soft shrink-0">
@@ -104,13 +103,13 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-bold text-ink truncate">
-                {donghua.title} — Episode {episode.episodeNumber}
+                {drakor.title} — Episode {episode.episodeNumber}
               </h2>
               <Link
-                href={`/donghua/${donghua.slug}`}
+                href={`/drakor/${drakor.slug}`}
                 className="text-xs text-accent-soft hover:text-ink hover:underline flex items-center gap-1 font-semibold truncate"
               >
-                <span>Series: {donghua.title}</span>
+                <span>Series: {drakor.title}</span>
                 <ExternalLink className="w-3 h-3" />
               </Link>
             </div>
@@ -124,7 +123,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
               <Tv className="w-4 h-4" />
             </button>
             <Link
-              href={`/donghua/${donghua.slug}`}
+              href={`/drakor/${drakor.slug}`}
               className="p-2 rounded-xl bg-line hover:bg-line-strong text-mute hover:text-ink border border-line transition-colors cursor-pointer"
               title="Tutup Player"
             >
@@ -203,7 +202,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
 
         </div>
 
-        {/* Server Mirrors & Navigation Controls ala ZerDonghua WatchModal */}
+        {/* Server Mirrors & Navigation Controls */}
         <div className="p-3 sm:p-5 bg-surface border-t border-line space-y-4 sm:space-y-6 text-xs">
           {/* Server Selector */}
           <div className="space-y-2">
@@ -253,7 +252,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line">
             {prevEpisode ? (
               <Link
-                href={`/watch/${donghua.slug}/${prevEpisode.episodeNumber}`}
+                href={`/watch/${drakor.slug}/${prevEpisode.episodeNumber}`}
                 className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-line hover:bg-line-strong active:scale-95 text-sub hover:text-ink text-[11px] sm:text-xs font-semibold border border-line transition-all cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
@@ -267,7 +266,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
             )}
 
             <Link
-              href={`/donghua/${donghua.slug}`}
+              href={`/drakor/${drakor.slug}`}
               className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent/20 hover:bg-accent/30 active:scale-95 text-accent-soft text-[11px] sm:text-xs font-semibold border border-accent-soft/40 transition-all cursor-pointer"
             >
               <span>Semua Episode</span>
@@ -275,7 +274,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
 
             {nextEpisode ? (
               <Link
-                href={`/watch/${donghua.slug}/${nextEpisode.episodeNumber}`}
+                href={`/watch/${drakor.slug}/${nextEpisode.episodeNumber}`}
                 className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent hover:scale-[1.02] active:scale-95 text-white text-[11px] sm:text-xs font-semibold shadow-sm transition-all cursor-pointer"
               >
                 <span>Next Ep</span>

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Play, Clock, Trash2, ArrowRight } from 'lucide-react';
 import { useWatchlist } from '@/context/watchlist-context';
 import { fetchDetail } from '@/lib/client/live';
-import type { Drakor } from '@/types/donghua';
+import type { Drakor } from '@/types/drakor';
 
 export function ContinueWatching() {
   const { history, clearHistory, isLoaded } = useWatchlist();
@@ -13,7 +13,7 @@ export function ContinueWatching() {
 
   useEffect(() => {
     if (!isLoaded) return;
-    const ids = [...new Set(history.map((h) => h.drakorId || h.donghuaId || '').filter(Boolean))];
+    const ids = [...new Set(history.map((h) => h.drakorId || '').filter(Boolean))];
     // History stores a slug in drakorTitle? No: it stores the drama id
     // (cat-xxxx for live titles). Resolve each via the live detail route.
     // The player also stores drakorTitle/posterUrl on the history item, so
@@ -55,7 +55,7 @@ export function ContinueWatching() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {history.slice(0, 4).map((item) => {
-          const drama = resolved[item.drakorId || item.donghuaId || ''];
+          const drama = resolved[item.drakorId || ''];
           if (!drama) return null;
 
           const progressPercent =
@@ -99,7 +99,7 @@ export function ContinueWatching() {
               <div className="p-3 flex-1 flex flex-col justify-between">
                 <div>
                   <Link
-                    href={`/donghua/${drama.slug}`}
+                    href={`/drakor/${drama.slug}`}
                     className="font-semibold text-sm text-ink hover:text-accent-soft transition-colors line-clamp-1"
                   >
                     {drama.title}

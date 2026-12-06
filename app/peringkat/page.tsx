@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Trophy, Star, Eye, Play } from 'lucide-react';
-import { RankingEntry, RankingPeriod } from '@/types/donghua';
+import { RankingEntry, RankingPeriod } from '@/types/drakor';
 import { fetchRankings } from '@/lib/client/live';
 import { formatViews } from '@/lib/utils';
 
@@ -85,7 +85,7 @@ export default function RankingPage() {
       {/* Top 3 Podium Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
         {topThree.map((item) => {
-          const drama = item.drakor || item.donghua;
+          const drama = item.drakor;
           if (!drama) return null;
 
           const isGold = item.rank === 1;
@@ -139,7 +139,7 @@ export default function RankingPage() {
                     {drama.network} · {drama.type === 'movie' ? 'Film' : `Ep ${drama.latestEpisode}`}
                   </span>
                   <Link
-                    href={`/donghua/${drama.slug}`}
+                    href={`/drakor/${drama.slug}`}
                     className="font-bold text-base text-white hover:text-accent-soft transition-colors block line-clamp-1 mt-0.5"
                   >
                     {drama.title}
@@ -182,7 +182,7 @@ export default function RankingPage() {
 
           <div className="divide-y divide-line/60">
             {restRankings.map((item) => {
-              const drama = item.drakor || item.donghua;
+              const drama = item.drakor;
               if (!drama) return null;
 
               return (
@@ -206,7 +206,7 @@ export default function RankingPage() {
 
                     <div className="min-w-0">
                       <Link
-                        href={`/donghua/${drama.slug}`}
+                        href={`/drakor/${drama.slug}`}
                         className="font-bold text-sm text-ink hover:text-accent-soft transition-colors block truncate"
                       >
                         {drama.title}
@@ -239,7 +239,7 @@ export default function RankingPage() {
                     </div>
 
                     <Link
-                      href={`/donghua/${drama.slug}`}
+                      href={`/drakor/${drama.slug}`}
                       className="px-3.5 py-1.5 rounded-lg bg-line hover:bg-accent hover:text-white text-sub text-xs font-semibold transition-colors"
                     >
                       Detail

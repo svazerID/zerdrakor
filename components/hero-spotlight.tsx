@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Play, Info, Bookmark, Check, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Drakor } from '@/types/donghua';
+import { Drakor } from '@/types/drakor';
 import { useWatchlist } from '@/context/watchlist-context';
 
 interface HeroSpotlightProps {
@@ -157,7 +157,7 @@ export function HeroSpotlight({ featuredList }: HeroSpotlightProps) {
             </Link>
 
             <Link
-              href={`/donghua/${current.slug}`}
+              href={`/drakor/${current.slug}`}
               className="flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-md bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white font-bold text-xs sm:text-base transition-all"
             >
               <Info className="w-4 h-4 sm:w-5 sm:h-5" />

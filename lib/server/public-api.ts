@@ -2,7 +2,7 @@
 // Unlike the internal /api/* routes (consumed only by our own pages), v1 is
 // meant for third-party clients: stable JSON envelope, CORS, cache headers.
 import { NextResponse } from 'next/server';
-import type { Drakor, Episode } from '@/types/donghua';
+import type { Drakor, Episode } from '@/types/drakor';
 import { getCategoriesMapped, parseCatId, searchSeries, slugify } from '@/lib/server/drakor-api';
 
 export const API_VERSION = 'v1';

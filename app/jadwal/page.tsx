@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Calendar, Clock, Play, AlertCircle, RefreshCw } from 'lucide-react';
 import { fetchSchedule } from '@/lib/client/live';
-import { ScheduleEntry, ScheduleStatus } from '@/types/donghua';
+import { ScheduleEntry, ScheduleStatus } from '@/types/drakor';
 import { getTodayWIBDay } from '@/lib/utils';
 
 const DAYS = ['Semua Hari', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'] as const;
@@ -156,7 +156,7 @@ export default function SchedulePage() {
       ) : filtered.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((item) => {
-            const drama = item.drakor || item.donghua;
+            const drama = item.drakor;
             return (
               <div
                 key={item.id}
@@ -185,7 +185,7 @@ export default function SchedulePage() {
                     </div>
 
                     <Link
-                      href={`/donghua/${drama?.slug || ''}`}
+                      href={`/drakor/${drama?.slug || ''}`}
                       className="font-bold text-sm text-ink hover:text-accent-soft transition-colors block line-clamp-1"
                     >
                       {drama?.title}
@@ -224,7 +224,7 @@ export default function SchedulePage() {
                     </Link>
                   ) : (
                     <Link
-                      href={`/donghua/${drama?.slug}`}
+                      href={`/drakor/${drama?.slug}`}
                       className="px-3 py-1.5 rounded-lg bg-line hover:bg-line-strong text-sub text-xs font-medium transition-colors"
                     >
                       Lihat Detail

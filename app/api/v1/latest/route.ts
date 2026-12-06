@@ -1,6 +1,6 @@
 import { getVideosPage, mapVideoToSeries } from '@/lib/server/drakor-api';
 import { failFrom, intParam, ok, preflight } from '@/lib/server/public-api';
-import type { Drakor } from '@/types/donghua';
+import type { Drakor } from '@/types/drakor';
 
 export const dynamic = 'force-dynamic';
 

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { fetchHome, type HomeData } from '@/lib/client/live';
 import { HeroSpotlight } from '@/components/hero-spotlight';
-import { DonghuaCard } from '@/components/donghua-card';
+import { DrakorCard } from '@/components/drakor-card';
 import { NetflixRow } from '@/components/netflix-row';
 import { SchedulePreview } from '@/components/schedule-preview';
 import { RankingPreview } from '@/components/ranking-preview';
@@ -64,7 +64,7 @@ export default function HomePage() {
         seeAllLabel="Semua Katalog Drakor"
       >
         {editorPicks.map((item) => (
-          <DonghuaCard key={item.id} donghua={item} showSynopsis={false} row />
+          <DrakorCard key={item.id} drakor={item} showSynopsis={false} row />
         ))}
       </NetflixRow>
 
@@ -76,7 +76,7 @@ export default function HomePage() {
         seeAllLabel="Lihat Semua Rilis"
       >
         {latestUpdates.map((item) => (
-          <DonghuaCard key={item.id} donghua={item} row />
+          <DrakorCard key={item.id} drakor={item} row />
         ))}
       </NetflixRow>
 
@@ -135,7 +135,7 @@ export default function HomePage() {
           seeAllLabel="Semua Film Korea"
         >
           {movies.map((item) => (
-            <DonghuaCard key={item.id} donghua={item} showSynopsis={true} row />
+            <DrakorCard key={item.id} drakor={item} showSynopsis={true} row />
           ))}
         </NetflixRow>
       )}

@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { Bookmark, Trash2, Compass } from 'lucide-react';
 import { useWatchlist } from '@/context/watchlist-context';
 import { fetchDetail } from '@/lib/client/live';
-import type { Drakor } from '@/types/donghua';
-import { DonghuaCard } from '@/components/donghua-card';
+import type { Drakor } from '@/types/drakor';
+import { DrakorCard } from '@/components/drakor-card';
 
 export default function WatchlistPage() {
   const { watchlistIds, removeFromWatchlist, clearWatchlist, isLoaded } =
@@ -141,7 +141,7 @@ export default function WatchlistPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-6">
           {filtered.map((item) => (
             <div key={item.id} className="relative group">
-              <DonghuaCard donghua={item} showSynopsis={true} />
+              <DrakorCard drakor={item} showSynopsis={true} />
               {/* Quick Remove Button on Card */}
               <button
                 onClick={() => removeFromWatchlist(item.id)}

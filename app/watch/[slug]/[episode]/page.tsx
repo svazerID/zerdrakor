@@ -136,7 +136,7 @@ export default function WatchEpisodePage() {
           Katalog Drakor
         </Link>
         <span>/</span>
-        <Link href={`/donghua/${drama.slug}`} className="hover:text-accent-soft transition-colors truncate max-w-xs">
+        <Link href={`/drakor/${drama.slug}`} className="hover:text-accent-soft transition-colors truncate max-w-xs">
           {drama.title}
         </Link>
         <span>/</span>
@@ -146,7 +146,7 @@ export default function WatchEpisodePage() {
       {/* Main Player Row */}
       <div className="mb-8">
         <VideoPlayer
-          donghua={drama}
+          drakor={drama}
           episode={activeEpisode}
           prevEpisode={prevEpisode}
           nextEpisode={nextEpisode}
@@ -232,7 +232,7 @@ export default function WatchEpisodePage() {
                 {drama.synopsis}
               </p>
               <Link
-                href={`/donghua/${drama.slug}`}
+                href={`/drakor/${drama.slug}`}
                 className="text-xs text-accent-soft hover:text-accent-soft font-semibold inline-flex items-center gap-1 mt-2"
               >
                 <span>Lihat profil & info lengkap drama ini</span>
@@ -248,7 +248,7 @@ export default function WatchEpisodePage() {
                 <MessageSquare className="w-4 h-4 text-accent-soft" />
                 <h3 className="text-base font-bold text-white">Diskusi & Komentar Pemirsa ({comments.length})</h3>
               </div>
-              <span className="text-xs text-mute">Komunitas DrakorNusa</span>
+              <span className="text-xs text-mute">Komunitas ZerDrakor</span>
             </div>
 
             {/* Comment Form */}

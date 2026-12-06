@@ -1,6 +1,6 @@
 // Client-side fetchers for our own /api/* routes. The browser never talks
 // to the upstream API directly and never sees its key.
-import type { Drakor, Genre, RankingEntry, ScheduleEntry } from '@/types/donghua';
+import type { Drakor, Genre, RankingEntry, ScheduleEntry } from '@/types/drakor';
 
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url);

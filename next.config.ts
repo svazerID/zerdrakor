@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
   // No `output: 'standalone'` here: that is for a Node server. The OpenNext
   // Cloudflare adapter produces its own Workers bundle (see wrangler.jsonc).
   transpilePackages: ['motion'],
+  // Halaman detail dulu ada di /donghua/<slug>; link lama yang sudah
+  // terindeks/dibagikan diarahkan permanen ke rute drakor.
+  async redirects() {
+    return [{ source: '/donghua/:slug', destination: '/drakor/:slug', permanent: true }];
+  },
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
     // Do not modify—file watching is disabled to prevent flickering during agent edits.
