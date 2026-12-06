@@ -125,7 +125,7 @@ export default function WatchEpisodePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
       {/* Breadcrumbs */}
       <nav className="flex items-center gap-2 text-xs text-mute mb-4 overflow-x-auto whitespace-nowrap">
         <Link href="/" className="hover:text-accent-soft transition-colors">
@@ -282,13 +282,13 @@ export default function WatchEpisodePage() {
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="flex items-center gap-2">
                       <div
-                        className={`w-6 h-6 rounded-full ${comment.avatarColor} text-white font-bold text-[10px] flex items-center justify-center`}
+                        className={`w-6 h-6 rounded-full ${comment.avatarColor} text-white font-bold text-xs flex items-center justify-center`}
                       >
                         {comment.author.charAt(0)}
                       </div>
                       <span className="font-semibold text-sub">{comment.author}</span>
                     </div>
-                    <span className="text-[11px] text-mute">{comment.time}</span>
+                    <span className="text-xs text-mute">{comment.time}</span>
                   </div>
                   <p className="text-sub pl-8 leading-relaxed">{comment.text}</p>
                 </div>
@@ -324,7 +324,7 @@ export default function WatchEpisodePage() {
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className={`w-6 h-6 rounded flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                      className={`w-6 h-6 rounded flex items-center justify-center text-xs font-bold shrink-0 ${
                         isCurrent ? 'bg-canvas text-accent-soft' : 'bg-line text-mute'
                       }`}
                     >
@@ -336,7 +336,7 @@ export default function WatchEpisodePage() {
                   </div>
 
                   <span
-                    className={`text-[10px] font-mono shrink-0 ml-2 ${
+                    className={`text-xs font-mono shrink-0 ml-2 ${
                       isCurrent ? 'text-white font-bold' : 'text-mute'
                     }`}
                   >

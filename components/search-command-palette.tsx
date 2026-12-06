@@ -135,7 +135,7 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
               Film Korea (K-Movie)
             </button>
           </div>
-          <span className="text-faint text-[11px]">{filtered.length} ditemukan</span>
+          <span className="text-faint text-xs">{filtered.length} ditemukan</span>
         </div>
 
         {/* Results List */}
@@ -163,7 +163,7 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
                         {item.type === 'movie' ? 'Film Korea' : 'Serial Drakor'}
                       </span>
                       <span className="text-faint text-xs">·</span>
-                      <span className="text-[11px] font-medium text-sub">
+                      <span className="text-xs font-medium text-sub">
                         {item.network}
                       </span>
                       <span className="text-faint text-xs">·</span>
@@ -178,7 +178,7 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
                     <p className="text-xs text-mute truncate">
                       {item.hangulTitle} {item.romanizedTitle ? `· ${item.romanizedTitle}` : ''}
                     </p>
-                    <p className="text-[11px] text-mute truncate mt-0.5">
+                    <p className="text-xs text-mute truncate mt-0.5">
                       Pemeran: {item.cast.slice(0, 3).join(', ')}
                     </p>
                   </div>
@@ -213,7 +213,7 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
         </div>
 
         {/* Footer shortcuts info */}
-        <div className="px-4 py-2 bg-canvas/80 border-t border-line/80 flex items-center justify-between text-[11px] text-mute">
+        <div className="px-4 py-2 bg-canvas/80 border-t border-line/80 flex items-center justify-between text-xs text-mute">
           <span>Tekan ESC untuk menutup</span>
           <span className="text-accent-soft">Ctrl + K untuk pencarian instan drama Korea</span>
         </div>

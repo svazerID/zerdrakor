@@ -17,7 +17,7 @@ export function ClosingCta() {
   };
 
   return (
-    <section className="max-w-3xl mx-auto px-3 sm:px-6 text-center">
+    <section className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
       <p className="text-base sm:text-lg text-sub">
         Siap nonton? Ketik judul drakor atau nama aktor favoritmu.
       </p>
@@ -32,7 +32,7 @@ export function ClosingCta() {
         />
         <button
           type="submit"
-          className="h-12 sm:h-14 px-6 sm:px-7 rounded-md bg-accent hover:bg-[#c11119] text-white text-lg sm:text-2xl font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+          className="h-12 sm:h-14 px-6 sm:px-7 rounded-md bg-accent hover:bg-accent-strong glow-accent text-white text-lg sm:text-2xl font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
         >
           Mulai Nonton
           <ChevronRight className="w-5 h-5 sm:w-7 sm:h-7" />

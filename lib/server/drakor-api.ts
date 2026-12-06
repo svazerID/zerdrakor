@@ -154,6 +154,13 @@ function num(v: unknown, fallback = 0): number {
   return Number.isFinite(n) ? n : fallback;
 }
 
+// Sebagian judul di sumber memakai skala 100 (mis. 77.4) alih-alih 10,
+// yang membuatnya selalu menang di urutan "rating tertinggi".
+function rating10(v: unknown): number {
+  const n = num(v, 0);
+  return n > 10 ? Math.round(n) / 10 : n;
+}
+
 const DAY_MAP: Record<string, ScheduleEntry['dayOfWeek']> = {
   Senin: 'Senin',
   Selasa: 'Selasa',
@@ -202,7 +209,7 @@ export function mapCategory(c: any): Drakor {
     network: '',
     director: undefined,
     cast: [],
-    rating: num(c.rating, 0),
+    rating: rating10(c.rating),
     views: 0,
     totalEpisodes: total,
     latestEpisode: total,
@@ -237,7 +244,7 @@ export function mapVideoToSeries(v: any): Drakor {
     releaseYear: num(v.year, 0) || new Date().getFullYear(),
     network: '',
     cast: [],
-    rating: num(v.rating, 0),
+    rating: rating10(v.rating),
     views: num(v.total_views, 0),
     totalEpisodes: total,
     latestEpisode: ep ?? total,
