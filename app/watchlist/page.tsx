@@ -35,7 +35,7 @@ export default function WatchlistPage() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       {/* Title & Stats */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
@@ -145,7 +145,7 @@ export default function WatchlistPage() {
               {/* Quick Remove Button on Card */}
               <button
                 onClick={() => removeFromWatchlist(item.id)}
-                className="absolute top-2 left-2 z-20 px-2 py-1 rounded-md bg-black/80 hover:bg-accent text-sub hover:text-white text-[10px] font-semibold flex items-center gap-1 backdrop-blur-xs transition-colors"
+                className="absolute top-2 left-2 z-20 px-2 py-1 rounded-md bg-black/80 hover:bg-accent text-sub hover:text-white text-xs font-semibold flex items-center gap-1 backdrop-blur-xs transition-colors"
                 title="Hapus dari watchlist"
               >
                 <Trash2 className="w-3 h-3" />

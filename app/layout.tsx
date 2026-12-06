@@ -14,12 +14,6 @@ const inter = localFont({
   weight: '100 900',
   display: 'swap',
 });
-const outfit = localFont({
-  src: './fonts/Outfit.woff2',
-  variable: '--font-outfit',
-  weight: '100 900',
-  display: 'swap',
-});
 
 // Set APP_URL in the deployment environment (Workers dashboard variable) to
 // the real production host. The localhost fallback is only for local dev;
@@ -120,7 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${inter.variable} ${outfit.variable} bg-canvas text-ink min-h-screen flex flex-col antialiased selection:bg-accent selection:text-white`}
+        className={`${inter.variable} bg-canvas text-ink min-h-screen flex flex-col antialiased selection:bg-accent selection:text-white`}
         suppressHydrationWarning
       >
         <WatchlistProvider>
