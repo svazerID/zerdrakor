@@ -36,7 +36,7 @@ export function FaqAccordion() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section className="max-w-4xl mx-auto px-3 sm:px-6">
+    <section className="max-w-4xl mx-auto px-4 sm:px-6">
       <h2 className="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">
         Pertanyaan Umum
       </h2>
@@ -49,7 +49,7 @@ export function FaqAccordion() {
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
                 aria-controls={`faq-panel-${i}`}
-                className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-5 bg-alt hover:bg-[#414141] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-5 bg-alt hover:bg-secondary transition-colors cursor-pointer"
               >
                 <span className="text-base sm:text-xl font-medium text-white">{item.q}</span>
                 <Plus

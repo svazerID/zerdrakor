@@ -61,7 +61,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
             <button
               key={day}
               onClick={() => setSelectedDay(day)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+              className={`min-h-11 px-4 rounded-lg text-sm font-medium transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                 isSelected
                   ? 'bg-accent text-white font-bold shadow-md shadow-accent/20'
                   : 'bg-elevated/90 text-sub hover:text-white hover:bg-line border border-line'
@@ -70,7 +70,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
               <span>{day}</span>
               {isToday && (
                 <span
-                  className={`text-[9px] px-1 py-0.2 rounded font-bold uppercase ${
+                  className={`text-xs px-1 py-0.2 rounded font-bold uppercase ${
                     isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent text-accent-soft'
                   }`}
                 >
@@ -105,20 +105,24 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
                   )}
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-0.5">
-                      <span className="flex items-center gap-1 text-[11px] font-bold text-accent-soft">
-                        <Clock className="w-3 h-3" />
+                      <span className="flex items-center gap-1 text-xs font-bold text-accent-soft whitespace-nowrap">
+                        <Clock className="w-3 h-3" aria-hidden="true" />
                         {item.airTime}
                       </span>
-                      <span className="text-faint text-xs">·</span>
-                      <span className="text-[10px] text-sub font-medium bg-line px-1.5 py-0.2 rounded">
-                        {item.network}
-                      </span>
-                      <span className="text-faint text-xs">·</span>
+                      {item.network && (
+                        <>
+                          <span className="text-faint text-xs" aria-hidden="true">·</span>
+                          <span className="text-xs text-sub font-medium bg-line px-1.5 py-0.5 rounded">
+                            {item.network}
+                          </span>
+                        </>
+                      )}
+                      <span className="text-faint text-xs" aria-hidden="true">·</span>
                       <span
-                        className={`text-[10px] font-medium px-1.5 py-0.2 rounded ${
+                        className={`text-xs font-medium px-1.5 py-0.5 rounded whitespace-nowrap ${
                           item.status === 'aired'
-                            ? 'bg-ok text-ok border border-ok/40'
-                            : 'bg-warn/80 text-warn border border-warn/40'
+                            ? 'bg-ok/15 text-ok border border-ok/40'
+                            : 'bg-warn/15 text-warn border border-warn/40'
                         }`}
                       >
                         {item.status === 'aired' ? 'Sudah Tayang' : 'Segera Tayang'}

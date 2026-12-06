@@ -96,11 +96,11 @@ export default function DrakorDetailPage() {
           className="w-full h-full object-cover filter brightness-75 blur-xs scale-105"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/70 to-transparent" />
       </div>
 
       {/* Main Content Layout */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 -mt-40 sm:-mt-52 relative z-10 pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 -mt-40 sm:-mt-52 relative z-10 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Left Column: Poster & Quick CTAs */}
           <div className="md:col-span-4 lg:col-span-3 flex flex-col items-center md:items-start">
@@ -296,13 +296,13 @@ export default function DrakorDetailPage() {
                           <h4 className="text-xs sm:text-sm font-semibold text-sub group-hover:text-accent-soft transition-colors truncate">
                             Episode {ep.episodeNumber}
                           </h4>
-                          <p className="text-[11px] text-mute truncate mt-0.5">
+                          <p className="text-xs text-mute truncate mt-0.5">
                             {ep.title}
                           </p>
                         </div>
                       </div>
 
-                      <div className="text-right shrink-0 pl-2 text-[11px] text-mute">
+                      <div className="text-right shrink-0 pl-2 text-xs text-mute">
                         <span className="flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {ep.duration}
