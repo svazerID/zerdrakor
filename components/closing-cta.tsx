@@ -28,7 +28,7 @@ export function ClosingCta() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Judul drakor atau aktor"
           aria-label="Cari judul drakor atau aktor"
-          className="flex-1 min-w-0 h-12 sm:h-14 px-4 rounded-md bg-black/50 border border-white/35 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-white"
+          className="w-full sm:flex-1 min-w-0 h-12 sm:h-14 px-4 rounded-md bg-black/50 border border-white/35 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-white"
         />
         <button
           type="submit"

@@ -47,11 +47,11 @@ export function TopTenRow({ fallback }: TopTenRowProps) {
           key={item.id}
           href={`/donghua/${item.slug}`}
           aria-label={`#${i + 1} ${item.title}`}
-          className="group relative flex items-end shrink-0 snap-start h-[170px] sm:h-[200px] lg:h-[230px]"
+          className="group relative flex items-end shrink-0 snap-start h-[150px] sm:h-[200px] lg:h-[230px]"
         >
           <span
             aria-hidden="true"
-            className="nf-rank-number font-display font-black leading-[0.8] select-none text-[120px] sm:text-[150px] lg:text-[175px] pl-1 -mr-2 sm:-mr-3 tracking-[-0.06em]"
+            className="nf-rank-number font-display font-black leading-[0.8] select-none text-[96px] sm:text-[150px] lg:text-[175px] pl-1 -mr-2 sm:-mr-3 tracking-[-0.06em]"
           >
             {i + 1}
           </span>
