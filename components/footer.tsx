@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Heart, ShieldCheck, Play } from 'lucide-react';
+import { Heart, ShieldCheck } from 'lucide-react';
 
 // Footer ala Netflix: kanvas datar tanpa garis pembatas, wordmark merah,
 // link abu redup yang menyala saat hover, heading abu kecil uppercase.
@@ -17,12 +17,9 @@ export function Footer() {
       <div className="max-w-7xl mx-auto space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2 space-y-3">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="w-9 h-9 rounded-md bg-accent flex items-center justify-center">
-                <Play className="w-4 h-4 fill-white text-white" />
-              </span>
-              <span className="text-2xl font-black tracking-tighter leading-none text-accent">
-                ZERDRAKOR
+            <Link href="/" className="inline-block" aria-label="ZerDrakor, beranda">
+              <span className="font-display text-4xl leading-none text-ink">
+                Zer<span className="italic text-accent">drakor</span>
               </span>
             </Link>
             <p className="text-xs sm:text-sm text-mute max-w-md leading-relaxed">
@@ -37,8 +34,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-sub mb-3">Navigasi Utama</h4>
-            <ul className="space-y-2 text-xs">
+            <h4 className="font-display text-xl text-ink mb-3">Jelajahi</h4>
+            <ul className="space-y-2 text-sm">
               {[
                 { label: 'Beranda', href: '/' },
                 { label: 'Katalog Drama Korea', href: '/katalog' },
@@ -47,7 +44,7 @@ export function Footer() {
                 { label: 'Daftar Tontonan (Watchlist)', href: '/watchlist' },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-faint hover:text-sub transition-colors">
+                  <Link href={l.href} className="text-mute hover:text-ink transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -56,13 +53,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-sub mb-3">Genre Drakor Pilihan</h4>
-            <div className="flex flex-wrap gap-2">
+            <h4 className="font-display text-xl text-ink mb-3">Genre</h4>
+            <div className="flex flex-col gap-2">
               {genres.map((g) => (
                 <Link
                   key={g.href}
                   href={g.href}
-                  className="text-xs px-2 py-1 rounded-sm bg-elevated hover:bg-alt text-faint hover:text-sub transition-colors"
+                  className="text-sm text-mute hover:text-ink transition-colors"
                 >
                   {g.label}
                 </Link>
