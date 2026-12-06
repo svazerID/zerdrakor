@@ -60,13 +60,13 @@ export default function DrakorDetailPage() {
         <div className="w-16 h-16 rounded-full bg-accent/10 border border-accent/20 text-accent-soft flex items-center justify-center mx-auto mb-4">
           <AlertCircle className="w-8 h-8" />
         </div>
-        <h1 className="text-2xl font-bold text-white mb-2">Drama Korea Tidak Ditemukan</h1>
+        <h1 className="text-2xl font-bold text-ink mb-2">Drama Korea Tidak Ditemukan</h1>
         <p className="text-sm text-mute mb-6">
           Judul atau slug drama yang Anda cari tidak terdaftar di katalog DrakorNusa.
         </p>
         <Link
           href="/katalog"
-          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent text-white font-semibold text-xs transition-colors inline-flex items-center gap-2"
+          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs transition-colors inline-flex items-center gap-2"
         >
           <span>Kembali ke Katalog Drakor</span>
           <ArrowRight className="w-4 h-4" />
@@ -111,10 +111,10 @@ export default function DrakorDetailPage() {
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/75 backdrop-blur-xs text-xs font-semibold text-white">
+              <div className="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-black/75 text-xs font-semibold text-ink">
                 {drama.type === 'movie' ? 'Film Korea' : `${drama.totalEpisodes} Episode`}
               </div>
-              <div className="absolute top-3 right-3 px-2 py-0.5 rounded bg-accent/20 border border-accent text-xs font-semibold text-accent-soft">
+              <div className="absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-black/75 text-xs font-semibold text-accent-soft">
                 Sub Indo
               </div>
             </div>
@@ -123,9 +123,9 @@ export default function DrakorDetailPage() {
             <div className="w-full mt-4 space-y-2.5">
               <Link
                 href={`/watch/${drama.slug}/${drama.latestEpisode || 1}`}
-                className="w-full py-3 px-4 rounded-md bg-accent hover:bg-accent text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-accent/25"
+                className="w-full py-3 px-4 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-bold text-sm flex items-center justify-center gap-2 transition-all"
               >
-                <Play className="w-4 h-4 fill-white" />
+                <Play className="w-4 h-4 fill-current" />
                 <span>Mulai Nonton Ep {drama.latestEpisode || 1}</span>
               </Link>
 
@@ -152,7 +152,7 @@ export default function DrakorDetailPage() {
 
               <button
                 onClick={handleShare}
-                className="w-full py-2 px-4 rounded-md bg-elevated/60 hover:bg-line/80 text-mute hover:text-white border border-line text-xs font-medium flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-2 px-4 rounded-md bg-elevated/60 hover:bg-line/80 text-mute hover:text-ink border border-line text-xs font-medium flex items-center justify-center gap-2 transition-colors"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>{copiedShare ? 'Tautan Disalin!' : 'Bagikan Drama'}</span>
@@ -222,7 +222,7 @@ export default function DrakorDetailPage() {
                 <span className="text-xs text-mute">{formatViews(drama.views)} ditonton</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl text-ink leading-[1.02]">
                 {drama.title}
               </h1>
 
@@ -249,7 +249,7 @@ export default function DrakorDetailPage() {
                   <Link
                     key={genre}
                     href={`/katalog?genre=${genre.toLowerCase()}`}
-                    className="text-xs bg-line/90 hover:bg-line-strong text-sub hover:text-white px-2.5 py-1 rounded-lg border border-line-strong/60 transition-colors"
+                    className="text-xs bg-line/90 hover:bg-line-strong text-sub hover:text-ink px-2.5 py-1 rounded-lg border border-line-strong/60 transition-colors"
                   >
                     {genre}
                   </Link>
@@ -259,7 +259,7 @@ export default function DrakorDetailPage() {
 
             {/* Synopsis Section */}
             <div className="bg-surface border border-line rounded-lg p-5 sm:p-6">
-              <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+              <h3 className="text-base font-bold text-ink mb-2 flex items-center gap-2">
                 <span>Sinopsis Cerita</span>
               </h3>
               <p className="text-sm text-sub leading-relaxed whitespace-pre-line">
@@ -270,7 +270,7 @@ export default function DrakorDetailPage() {
             {/* Episodes List Section */}
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <h3 className="text-lg font-bold text-ink flex items-center gap-2">
                   <Play className="w-4 h-4 text-accent-soft" />
                   <span>Daftar Episode Drama</span>
                   <span className="text-xs font-normal text-mute">
@@ -289,7 +289,7 @@ export default function DrakorDetailPage() {
                       className="flex items-center justify-between p-3.5 rounded-md bg-elevated/60 border border-line/80 hover:border-accent-soft/40 hover:bg-elevated transition-all group"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-lg bg-line group-hover:bg-accent group-hover:text-white text-accent-soft flex items-center justify-center shrink-0 transition-colors">
+                        <div className="w-10 h-10 rounded-lg bg-line group-hover:bg-accent group-hover:text-on-accent text-accent-soft flex items-center justify-center shrink-0 transition-colors">
                           <Play className="w-4 h-4 fill-current ml-0.5" />
                         </div>
                         <div className="min-w-0">
@@ -324,7 +324,7 @@ export default function DrakorDetailPage() {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-accent-soft" />
-                    <h3 className="text-lg font-bold text-white">Rekomendasi Drama Serupa</h3>
+                    <h3 className="text-lg font-bold text-ink">Rekomendasi Drama Serupa</h3>
                   </div>
                 </div>
 

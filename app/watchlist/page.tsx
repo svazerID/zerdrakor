@@ -47,7 +47,7 @@ export default function WatchlistPage() {
               Daftar Drama Korea Tersimpan
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
             Watchlist Drakor Saya
           </h1>
           <p className="text-sm text-mute mt-1">
@@ -65,13 +65,13 @@ export default function WatchlistPage() {
                     clearWatchlist();
                     setShowConfirmClear(false);
                   }}
-                  className="px-2 py-1 rounded bg-accent hover:bg-accent text-white font-bold"
+                  className="px-2 py-1 rounded bg-accent hover:bg-accent-strong text-on-accent font-bold"
                 >
                   Ya, Bersihkan
                 </button>
                 <button
                   onClick={() => setShowConfirmClear(false)}
-                  className="px-2 py-1 rounded bg-line text-sub hover:text-white"
+                  className="px-2 py-1 rounded bg-line text-sub hover:text-ink"
                 >
                   Batal
                 </button>
@@ -98,8 +98,8 @@ export default function WatchlistPage() {
               onClick={() => setFilterStatus('all')}
               className={`px-3 py-1 rounded-lg font-medium transition-colors ${
                 filterStatus === 'all'
-                  ? 'bg-accent text-white font-bold'
-                  : 'text-mute hover:text-white'
+                  ? 'bg-accent text-on-accent font-bold'
+                  : 'text-mute hover:text-ink'
               }`}
             >
               Semua ({drakorList.length})
@@ -108,8 +108,8 @@ export default function WatchlistPage() {
               onClick={() => setFilterStatus('ongoing')}
               className={`px-3 py-1 rounded-lg font-medium transition-colors ${
                 filterStatus === 'ongoing'
-                  ? 'bg-accent text-white font-bold'
-                  : 'text-mute hover:text-white'
+                  ? 'bg-accent text-on-accent font-bold'
+                  : 'text-mute hover:text-ink'
               }`}
             >
               Ongoing ({drakorList.filter((d) => d.status === 'ongoing').length})
@@ -118,8 +118,8 @@ export default function WatchlistPage() {
               onClick={() => setFilterStatus('completed')}
               className={`px-3 py-1 rounded-lg font-medium transition-colors ${
                 filterStatus === 'completed'
-                  ? 'bg-accent text-white font-bold'
-                  : 'text-mute hover:text-white'
+                  ? 'bg-accent text-on-accent font-bold'
+                  : 'text-mute hover:text-ink'
               }`}
             >
               Tamat ({drakorList.filter((d) => d.status === 'completed').length})
@@ -145,7 +145,7 @@ export default function WatchlistPage() {
               {/* Quick Remove Button on Card */}
               <button
                 onClick={() => removeFromWatchlist(item.id)}
-                className="absolute top-2 left-2 z-20 px-2 py-1 rounded-md bg-black/80 hover:bg-accent text-sub hover:text-white text-xs font-semibold flex items-center gap-1 backdrop-blur-xs transition-colors"
+                className="absolute top-2 left-2 z-20 px-2 py-1 rounded-md bg-black/80 hover:bg-accent text-sub hover:text-on-accent text-xs font-semibold flex items-center gap-1 backdrop-blur-xs transition-colors"
                 title="Hapus dari watchlist"
               >
                 <Trash2 className="w-3 h-3" />
@@ -160,13 +160,13 @@ export default function WatchlistPage() {
           <div className="w-16 h-16 rounded-full bg-line text-faint flex items-center justify-center mx-auto mb-4">
             <Bookmark className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold text-white mb-2">Watchlist Drakor Anda Masih Kosong</h3>
+          <h3 className="text-lg font-bold text-ink mb-2">Watchlist Drakor Anda Masih Kosong</h3>
           <p className="text-xs text-mute mb-6 leading-relaxed">
             Anda belum menambahkan serial drama Korea atau film ke dalam daftar tontonan. Jelajahi katalog sekarang dan tekan tombol ikon bookmark untuk menyimpan drama favorit Anda.
           </p>
           <Link
             href="/katalog"
-            className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent text-white font-semibold text-xs transition-colors inline-flex items-center gap-2 shadow-lg shadow-accent/20"
+            className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs transition-colors inline-flex items-center gap-2"
           >
             <Compass className="w-4 h-4" />
             <span>Jelajahi Katalog Drama Korea</span>
