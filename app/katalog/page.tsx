@@ -62,7 +62,7 @@ function CatalogContent() {
     searchQuery !== '' || selectedGenre !== 'all' || selectedType !== 'all' || selectedStatus !== 'all';
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       {/* Page Title & Search Bar */}
       <div className="mb-8">
         <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">

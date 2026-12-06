@@ -28,7 +28,7 @@ const REASONS = [
 // dengan judul singkat dan satu kalimat penjelasan.
 export function ReasonsToJoin() {
   return (
-    <section className="max-w-7xl mx-auto px-3 sm:px-6">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6">
       <h2 className="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">
         Alasan Nonton di ZerDrakor
       </h2>
@@ -36,7 +36,7 @@ export function ReasonsToJoin() {
         {REASONS.map(({ title, body, icon: Icon }) => (
           <div
             key={title}
-            className="relative flex flex-col min-h-[180px] sm:min-h-[220px] rounded-xl p-5 overflow-hidden bg-gradient-to-br from-[#192247] to-[#210e17]"
+            className="relative flex flex-col min-h-[180px] sm:min-h-[220px] rounded-xl p-5 overflow-hidden panel-indigo"
           >
             <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">{title}</h3>
             <p className="mt-2 text-sm text-white/70 leading-relaxed">{body}</p>

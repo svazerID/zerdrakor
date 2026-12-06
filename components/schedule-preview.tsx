@@ -70,7 +70,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
               <span>{day}</span>
               {isToday && (
                 <span
-                  className={`text-[9px] px-1 py-0.2 rounded font-bold uppercase ${
+                  className={`text-xs px-1 py-0.2 rounded font-bold uppercase ${
                     isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent text-accent-soft'
                   }`}
                 >
@@ -105,17 +105,17 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
                   )}
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-0.5">
-                      <span className="flex items-center gap-1 text-[11px] font-bold text-accent-soft">
+                      <span className="flex items-center gap-1 text-xs font-bold text-accent-soft">
                         <Clock className="w-3 h-3" />
                         {item.airTime}
                       </span>
                       <span className="text-faint text-xs">·</span>
-                      <span className="text-[10px] text-sub font-medium bg-line px-1.5 py-0.2 rounded">
+                      <span className="text-xs text-sub font-medium bg-line px-1.5 py-0.2 rounded">
                         {item.network}
                       </span>
                       <span className="text-faint text-xs">·</span>
                       <span
-                        className={`text-[10px] font-medium px-1.5 py-0.2 rounded ${
+                        className={`text-xs font-medium px-1.5 py-0.2 rounded ${
                           item.status === 'aired'
                             ? 'bg-ok text-ok border border-ok/40'
                             : 'bg-warn/80 text-warn border border-warn/40'
