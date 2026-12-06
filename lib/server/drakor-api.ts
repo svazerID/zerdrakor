@@ -83,6 +83,10 @@ function stripHtml(html: string | null | undefined): string {
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/?[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ')
+    .replace(/&ndash;/g, '–')
+    .replace(/&mdash;/g, '—')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&rsquo;|&lsquo;/g, "'")
     .replace(/&amp;/g, '&')
     .replace(/\\r\\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
@@ -97,6 +101,13 @@ function nativeTitle(desc: string | null | undefined): string {
 
 function cleanSynopsis(desc: string | null | undefined): string {
   const text = stripHtml(desc);
+  // Banyak deskripsi diawali blok info ("Also Known As", "Information",
+  // "Country:" ...) lalu judul "Synopsis"/"Sinopsis"; ambil cerita sesudahnya.
+  const heading = text.match(/(?:^|\n)\s*(?:Synopsis|Sinopsis)\s*:?\s*\n/i);
+  if (heading && heading.index !== undefined) {
+    const rest = text.slice(heading.index + heading[0].length).trim();
+    if (rest) return rest;
+  }
   // desc_anime starts with an "Alternative Titles" block; drop it, keep the story.
   const idx = text.search(/Native Title:/i);
   if (idx >= 0) {
