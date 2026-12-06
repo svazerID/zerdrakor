@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, Bookmark, Calendar, Trophy, Menu, X, Play } from 'lucide-react';
+import { Search, Bookmark, Calendar, Trophy, Menu, X } from 'lucide-react';
 import { useWatchlist } from '@/context/watchlist-context';
 import { SearchCommandPalette } from './search-command-palette';
 
@@ -63,12 +63,9 @@ export function Navbar() {
           }`}
         >
           <div className="flex items-center gap-5 sm:gap-8">
-            <Link href="/" className="flex items-center gap-2 shrink-0 group">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-accent flex items-center justify-center shadow-md shadow-black/40 group-hover:scale-105 transition-transform">
-                <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white text-white" />
-              </span>
-              <span className="text-lg sm:text-2xl font-black tracking-tighter leading-none text-accent drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]">
-                ZERDRAKOR
+            <Link href="/" className="shrink-0" aria-label="ZerDrakor, beranda">
+              <span className="font-display text-[26px] sm:text-[30px] leading-none text-ink">
+                Zer<span className="italic text-accent">drakor</span>
               </span>
             </Link>
 
@@ -83,14 +80,13 @@ export function Navbar() {
                     href={link.href}
                     className={`flex items-center gap-1.5 text-xs lg:text-sm transition-colors whitespace-nowrap ${
                       isActive
-                        ? 'text-white font-semibold'
-                        : 'text-mute hover:text-sub font-medium'
+                        ? 'text-ink'
+                        : 'text-mute hover:text-ink'
                     }`}
                   >
-                    {Icon && <Icon className="w-3.5 h-3.5 opacity-80" />}
                     <span>{link.label}</span>
                     {link.badge !== undefined && (
-                      <span className="ml-0.5 px-1.5 py-0.5 rounded-sm text-xs font-bold bg-accent text-white">
+                      <span className="ml-0.5 px-1.5 py-0.5 rounded-sm text-xs font-bold bg-accent text-on-accent">
                         {link.badge}
                       </span>
                     )}
@@ -120,7 +116,7 @@ export function Navbar() {
             >
               <Bookmark className="w-5 h-5" />
               {watchlistIds.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-accent text-white text-xs font-black flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-accent text-on-accent text-xs font-black flex items-center justify-center">
                   {watchlistIds.length > 99 ? '99+' : watchlistIds.length}
                 </span>
               )}
@@ -160,7 +156,7 @@ export function Navbar() {
                     <span>{link.label}</span>
                   </span>
                   {link.badge !== undefined && (
-                    <span className="px-2 py-0.5 text-xs font-bold bg-accent text-white rounded-full">
+                    <span className="px-2 py-0.5 text-xs font-bold bg-accent text-on-accent rounded-full">
                       {link.badge}
                     </span>
                   )}

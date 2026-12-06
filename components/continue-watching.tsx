@@ -78,7 +78,7 @@ export function ContinueWatching() {
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                   <Link
                     href={`/watch/${drama.slug}/${item.episodeNumber}`}
-                    className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"
+                    className="w-10 h-10 rounded-full bg-accent text-on-accent flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"
                     aria-label={`Lanjutkan ${drama.title} Episode ${item.episodeNumber}`}
                   >
                     <Play className="w-5 h-5 fill-white ml-0.5" />
@@ -112,7 +112,7 @@ export function ContinueWatching() {
 
                 <Link
                   href={`/watch/${drama.slug}/${item.episodeNumber}`}
-                  className="mt-3 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-md bg-elevated hover:bg-accent hover:text-white text-xs font-semibold text-sub transition-colors"
+                  className="mt-3 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-md bg-elevated hover:bg-accent hover:text-on-accent text-xs font-semibold text-sub transition-colors"
                 >
                   <span>Putar Sekarang</span>
                   <ArrowRight className="w-3.5 h-3.5" />

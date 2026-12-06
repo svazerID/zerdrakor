@@ -107,7 +107,7 @@ function CatalogContent() {
                 onClick={() => setSelectedType(t)}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                   selectedType === t
-                    ? 'bg-accent text-white font-bold shadow-xs'
+                    ? 'bg-accent text-on-accent font-bold shadow-xs'
                     : 'bg-elevated text-sub hover:text-white hover:bg-line'
                 }`}
               >
@@ -125,7 +125,7 @@ function CatalogContent() {
                 onClick={() => setSelectedStatus(s)}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                   selectedStatus === s
-                    ? 'bg-accent text-white font-bold shadow-xs'
+                    ? 'bg-accent text-on-accent font-bold shadow-xs'
                     : 'bg-elevated text-sub hover:text-white hover:bg-line'
                 }`}
               >
@@ -159,7 +159,7 @@ function CatalogContent() {
             onClick={() => setSelectedGenre('all')}
             className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
               selectedGenre === 'all'
-                ? 'bg-accent text-accent-soft border border-accent'
+                ? 'bg-accent/15 text-accent-soft border border-accent'
                 : 'bg-elevated text-mute hover:text-sub'
             }`}
           >
@@ -171,7 +171,7 @@ function CatalogContent() {
               onClick={() => setSelectedGenre(g.slug)}
               className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
                 selectedGenre === g.slug
-                  ? 'bg-accent text-accent-soft border border-accent'
+                  ? 'bg-accent/15 text-accent-soft border border-accent'
                   : 'bg-elevated text-mute hover:text-sub'
               }`}
             >
@@ -246,7 +246,7 @@ function CatalogContent() {
           </p>
           <button
             onClick={handleResetFilters}
-            className="px-4 py-2 bg-accent hover:bg-accent text-white text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2"
+            className="px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Reset Semua Filter & Pencarian</span>

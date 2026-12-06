@@ -39,7 +39,7 @@ export function MobileBottomNav() {
                 </span>
                 <span className="text-xs tracking-tight leading-none mt-1">{item.label}</span>
                 {item.badge ? (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-accent border border-line-strong text-white text-xs font-black flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-accent border border-line-strong text-on-accent text-xs font-black flex items-center justify-center">
                     {item.badge > 99 ? '99+' : item.badge}
                   </span>
                 ) : null}

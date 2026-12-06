@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { Play, Info, Bookmark, Check, ChevronLeft, ChevronRight, Pause, Star } from 'lucide-react';
+import { Play, Bookmark, Check, ChevronLeft, ChevronRight, Pause, Star } from 'lucide-react';
 import { Drakor } from '@/types/donghua';
 import { useWatchlist } from '@/context/watchlist-context';
 
@@ -127,52 +127,60 @@ export function HeroSpotlight({ featuredList }: HeroSpotlightProps) {
           aria-live={autoplay ? 'off' : 'polite'}
           aria-atomic="true"
         >
-          <div className="flex items-center gap-2 mb-4 flex-wrap text-xs font-semibold">
-            <span className="inline-flex items-center gap-1.5 uppercase tracking-[0.12em] text-accent-soft">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-              Unggulan #{currentIndex + 1}
-            </span>
-            <span className="rounded-full px-2.5 py-1 bg-white/10 text-ink border border-white/15 backdrop-blur-sm">
-              {current.network || current.genres[0] || 'Drakor'}
-            </span>
+          <p className="flex items-center gap-x-2.5 gap-y-1 flex-wrap text-sm text-sub mb-3">
+            {[
+              current.network || current.genres[0],
+              current.releaseYear || null,
+              current.type === 'movie' ? 'Film' : current.latestEpisode ? `${current.latestEpisode} episode` : null,
+            ]
+              .filter(Boolean)
+              .map((part, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <span className="text-faint" aria-hidden="true">/</span>}
+                  <span>{part}</span>
+                </React.Fragment>
+              ))}
             {current.rating > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-white/10 text-ink border border-white/15 backdrop-blur-sm">
-                <Star className="w-3 h-3 fill-warn text-warn" aria-hidden="true" />
-                {current.rating}
-              </span>
+              <>
+                <span className="text-faint" aria-hidden="true">/</span>
+                <span className="inline-flex items-center gap-1 text-warn tabular-nums">
+                  <Star className="w-3.5 h-3.5 fill-warn" aria-hidden="true" />
+                  {current.rating}
+                </span>
+              </>
             )}
-          </div>
+          </p>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-[-0.03em] leading-[1.05] line-clamp-2 drop-shadow-[0_3px_12px_rgba(0,0,0,0.85)]">
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-[84px] text-ink leading-[0.95] line-clamp-2 [text-wrap:balance]">
             {current.title}
           </h1>
 
           {(current.hangulTitle || current.romanizedTitle) && (
-            <p className="text-sm text-sub/80 font-medium mt-2">
+            <p className="font-display italic text-lg sm:text-xl text-mute mt-2">
               {current.hangulTitle} {current.romanizedTitle ? `· ${current.romanizedTitle}` : ''}
             </p>
           )}
 
-          <p className="text-base text-sub mt-3 line-clamp-2 sm:line-clamp-3 max-w-xl leading-relaxed">
+          <p className="text-[15px] sm:text-base text-sub mt-4 line-clamp-2 sm:line-clamp-3 max-w-xl leading-relaxed">
             {current.synopsis}
           </p>
 
-          <p className="text-sm font-medium text-mute mt-4">Gratis, Sub Indo. Tanpa daftar, tanpa langganan.</p>
-
-          <div className="flex items-center gap-3 mt-5 flex-wrap">
+          <div className="flex items-center gap-2.5 mt-6 flex-wrap">
             <Link
               href={`/watch/${current.slug}/${current.latestEpisode || 1}`}
-              className="inline-flex items-center gap-2 h-12 px-6 sm:px-8 rounded-lg bg-accent hover:bg-accent-strong active:scale-[0.98] text-white font-semibold text-base transition-colors duration-200 glow-accent"
+              className="inline-flex items-center gap-2 h-12 pl-5 pr-6 rounded-md bg-accent hover:bg-accent-strong active:translate-y-px text-on-accent font-semibold text-[15px] transition-colors duration-150"
             >
-              <Play className="w-5 h-5 fill-white" aria-hidden="true" />
-              Tonton Sekarang
+              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+              Tonton
+              {current.type !== 'movie' && current.latestEpisode ? (
+                <span className="font-normal opacity-70">Ep {current.latestEpisode}</span>
+              ) : null}
             </Link>
 
             <Link
               href={`/donghua/${current.slug}`}
-              className="inline-flex items-center gap-2 h-12 px-5 sm:px-6 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm text-white font-semibold text-base transition-colors duration-200"
+              className="inline-flex items-center h-12 px-5 rounded-md border border-line-strong hover:border-ink/60 hover:bg-white/5 text-ink font-medium text-[15px] transition-colors duration-150"
             >
-              <Info className="w-5 h-5" aria-hidden="true" />
               Detail
             </Link>
 
@@ -181,23 +189,25 @@ export function HeroSpotlight({ featuredList }: HeroSpotlightProps) {
               aria-pressed={inWatchlist}
               aria-label={inWatchlist ? 'Hapus dari Watchlist' : 'Simpan ke Watchlist'}
               title={inWatchlist ? 'Tersimpan di Watchlist' : 'Simpan ke Watchlist'}
-              className={`w-12 h-12 rounded-full border transition-colors duration-200 flex items-center justify-center ${
+              className={`w-12 h-12 rounded-md border transition-colors duration-150 flex items-center justify-center ${
                 inWatchlist
-                  ? 'bg-accent border-accent text-white'
-                  : 'bg-black/40 border-white/30 text-white hover:bg-white/15'
+                  ? 'border-accent text-accent'
+                  : 'border-line-strong text-ink hover:border-ink/60 hover:bg-white/5'
               }`}
             >
               {inWatchlist ? (
-                <Check className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
+                <Check className="w-5 h-5" aria-hidden="true" />
               ) : (
                 <Bookmark className="w-5 h-5" aria-hidden="true" />
               )}
             </button>
           </div>
+
+          <p className="text-xs text-faint mt-4">Gratis, subtitle Indonesia. Tanpa daftar, tanpa langganan.</p>
         </div>
 
         {count > 1 && (
-          <div className="absolute bottom-3 left-4 right-4 sm:left-auto sm:right-6 flex items-center justify-between sm:justify-end gap-2">
+          <div className="absolute bottom-3 left-4 right-4 sm:left-auto sm:right-6 flex items-center justify-between sm:justify-end gap-3">
             <div className="flex items-center" role="group" aria-label="Pilih slide">
               {featuredList.map((item, idx) => (
                 <button
@@ -208,32 +218,35 @@ export function HeroSpotlight({ featuredList }: HeroSpotlightProps) {
                   className="group/dot h-11 min-w-11 flex items-center justify-center"
                 >
                   <span
-                    className={`block h-1 rounded-full transition-all duration-300 ${
-                      idx === currentIndex ? 'w-7 bg-accent' : 'w-3 bg-white/40 group-hover/dot:bg-white/70'
+                    className={`block h-0.5 transition-all duration-300 ${
+                      idx === currentIndex ? 'w-8 bg-ink' : 'w-4 bg-ink/30 group-hover/dot:bg-ink/60'
                     }`}
                   />
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-1.5">
+            <span className="hidden sm:inline text-xs tabular-nums text-mute" aria-hidden="true">
+              {String(currentIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+            </span>
+            <div className="flex items-center">
               <button
                 onClick={() => setUserPaused((p) => !p)}
                 aria-label={userPaused ? 'Lanjutkan rotasi slide' : 'Jeda rotasi slide'}
-                className="w-11 h-11 rounded-full bg-black/50 hover:bg-black/75 border border-white/25 text-white transition-colors flex items-center justify-center"
+                className="w-11 h-11 text-sub hover:text-ink transition-colors flex items-center justify-center"
               >
-                {userPaused ? <Play className="w-4 h-4 fill-white" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
+                {userPaused ? <Play className="w-4 h-4 fill-current" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
               </button>
               <button
                 onClick={prevSlide}
                 aria-label="Slide sebelumnya"
-                className="hidden sm:flex w-11 h-11 rounded-full bg-black/50 hover:bg-black/75 border border-white/25 text-white transition-colors items-center justify-center"
+                className="hidden sm:flex w-11 h-11 text-sub hover:text-ink transition-colors items-center justify-center"
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
               <button
                 onClick={nextSlide}
                 aria-label="Slide berikutnya"
-                className="hidden sm:flex w-11 h-11 rounded-full bg-black/50 hover:bg-black/75 border border-white/25 text-white transition-colors items-center justify-center"
+                className="hidden sm:flex w-11 h-11 text-sub hover:text-ink transition-colors items-center justify-center"
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>

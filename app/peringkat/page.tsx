@@ -73,7 +73,7 @@ export default function RankingPage() {
             onClick={() => setPeriod(p)}
             className={`flex-1 py-2.5 px-4 rounded-md text-xs sm:text-sm font-semibold transition-all text-center whitespace-nowrap ${
               period === p
-                ? 'bg-accent text-white font-bold shadow-md shadow-accent/20'
+                ? 'bg-accent text-on-accent font-bold'
                 : 'text-mute hover:text-white hover:bg-line/40'
             }`}
           >
@@ -159,7 +159,7 @@ export default function RankingPage() {
               {/* Action Button */}
               <Link
                 href={`/watch/${drama.slug}/${drama.latestEpisode || 1}`}
-                className="w-full py-2.5 rounded-md bg-accent hover:bg-accent text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Tonton Episode {drama.latestEpisode || 1}</span>
@@ -240,7 +240,7 @@ export default function RankingPage() {
 
                     <Link
                       href={`/donghua/${drama.slug}`}
-                      className="px-3.5 py-1.5 rounded-lg bg-line hover:bg-accent hover:text-white text-sub text-xs font-semibold transition-colors"
+                      className="px-3.5 py-1.5 rounded-lg bg-line hover:bg-accent hover:text-on-accent text-sub text-xs font-semibold transition-colors"
                     >
                       Detail
                     </Link>

@@ -204,7 +204,7 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
                   handleClose();
                   router.push('/katalog');
                 }}
-                className="mt-4 px-4 py-2 bg-accent hover:bg-accent text-white text-xs font-medium rounded-lg transition-colors"
+                className="mt-4 px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent text-xs font-medium rounded-lg transition-colors"
               >
                 Jelajahi Semua Katalog Drakor
               </button>

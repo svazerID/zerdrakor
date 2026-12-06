@@ -35,7 +35,7 @@ export default function HomePage() {
         <p className="text-sm text-mute mb-6">{error}.</p>
         <button
           onClick={() => window.location.reload()}
-          className="h-11 px-6 rounded-lg bg-accent hover:bg-accent-strong text-white font-semibold transition-colors"
+          className="h-11 px-6 rounded-lg bg-accent hover:bg-accent-strong text-on-accent font-semibold transition-colors"
         >
           Coba lagi
         </button>

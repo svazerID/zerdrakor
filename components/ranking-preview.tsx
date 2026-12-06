@@ -61,7 +61,7 @@ export function RankingPreview() {
             onClick={() => setPeriod(p)}
             className={`flex-1 min-w-[90px] py-1.5 px-3 rounded-lg text-xs font-medium transition-all text-center whitespace-nowrap ${
               period === p
-                ? 'bg-accent text-white font-bold shadow-sm'
+                ? 'bg-accent text-on-accent font-bold shadow-sm'
                 : 'text-mute hover:text-white'
             }`}
           >
