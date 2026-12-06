@@ -76,7 +76,7 @@ export default function SchedulePage() {
               onClick={() => setSelectedDay(day)}
               className={`px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-accent text-white shadow-md shadow-accent/20'
+                  ? 'bg-accent text-on-accent'
                   : 'bg-elevated text-sub hover:text-white hover:bg-line border border-line'
               }`}
             >
@@ -84,7 +84,7 @@ export default function SchedulePage() {
               {isToday && (
                 <span
                   className={`text-xs px-1.5 py-0.2 rounded font-bold uppercase ${
-                    isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent text-accent-soft'
+                    isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent/15 text-accent-soft'
                   }`}
                 >
                   Hari Ini
@@ -103,7 +103,7 @@ export default function SchedulePage() {
             onClick={() => setStatusFilter('all')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
               statusFilter === 'all'
-                ? 'bg-accent text-accent-soft border border-accent'
+                ? 'bg-accent/15 text-accent-soft border border-accent'
                 : 'text-mute hover:text-white'
             }`}
           >
@@ -113,7 +113,7 @@ export default function SchedulePage() {
             onClick={() => setStatusFilter('upcoming')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
               statusFilter === 'upcoming'
-                ? 'bg-accent text-accent-soft border border-accent'
+                ? 'bg-accent/15 text-accent-soft border border-accent'
                 : 'text-mute hover:text-white'
             }`}
           >
@@ -123,7 +123,7 @@ export default function SchedulePage() {
             onClick={() => setStatusFilter('aired')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
               statusFilter === 'aired'
-                ? 'bg-accent text-accent-soft border border-accent'
+                ? 'bg-accent/15 text-accent-soft border border-accent'
                 : 'text-mute hover:text-white'
             }`}
           >
@@ -147,7 +147,7 @@ export default function SchedulePage() {
           </p>
           <button
             onClick={() => setSimulatedError(false)}
-            className="px-4 py-2 bg-accent hover:bg-accent text-white text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5"
+            className="px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Coba Lagi</span>
@@ -217,7 +217,7 @@ export default function SchedulePage() {
                   {item.status === 'aired' ? (
                     <Link
                       href={`/watch/${drama?.slug}/${item.episodeNumber}`}
-                      className="px-3 py-1.5 rounded-lg bg-accent hover:bg-accent text-white text-xs font-bold flex items-center gap-1 transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-strong text-on-accent text-xs font-bold flex items-center gap-1 transition-colors"
                     >
                       <Play className="w-3 h-3 fill-white" />
                       <span>Nonton Ep {item.episodeNumber}</span>

@@ -66,7 +66,7 @@ export default function DrakorDetailPage() {
         </p>
         <Link
           href="/katalog"
-          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent text-white font-semibold text-xs transition-colors inline-flex items-center gap-2"
+          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs transition-colors inline-flex items-center gap-2"
         >
           <span>Kembali ke Katalog Drakor</span>
           <ArrowRight className="w-4 h-4" />
@@ -123,7 +123,7 @@ export default function DrakorDetailPage() {
             <div className="w-full mt-4 space-y-2.5">
               <Link
                 href={`/watch/${drama.slug}/${drama.latestEpisode || 1}`}
-                className="w-full py-3 px-4 rounded-md bg-accent hover:bg-accent text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-accent/25"
+                className="w-full py-3 px-4 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-bold text-sm flex items-center justify-center gap-2 transition-all"
               >
                 <Play className="w-4 h-4 fill-white" />
                 <span>Mulai Nonton Ep {drama.latestEpisode || 1}</span>
@@ -289,7 +289,7 @@ export default function DrakorDetailPage() {
                       className="flex items-center justify-between p-3.5 rounded-md bg-elevated/60 border border-line/80 hover:border-accent-soft/40 hover:bg-elevated transition-all group"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-lg bg-line group-hover:bg-accent group-hover:text-white text-accent-soft flex items-center justify-center shrink-0 transition-colors">
+                        <div className="w-10 h-10 rounded-lg bg-line group-hover:bg-accent group-hover:text-on-accent text-accent-soft flex items-center justify-center shrink-0 transition-colors">
                           <Play className="w-4 h-4 fill-current ml-0.5" />
                         </div>
                         <div className="min-w-0">

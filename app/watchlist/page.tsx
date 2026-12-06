@@ -65,7 +65,7 @@ export default function WatchlistPage() {
                     clearWatchlist();
                     setShowConfirmClear(false);
                   }}
-                  className="px-2 py-1 rounded bg-accent hover:bg-accent text-white font-bold"
+                  className="px-2 py-1 rounded bg-accent hover:bg-accent-strong text-on-accent font-bold"
                 >
                   Ya, Bersihkan
                 </button>
@@ -98,7 +98,7 @@ export default function WatchlistPage() {
               onClick={() => setFilterStatus('all')}
               className={`px-3 py-1 rounded-lg font-medium transition-colors ${
                 filterStatus === 'all'
-                  ? 'bg-accent text-white font-bold'
+                  ? 'bg-accent text-on-accent font-bold'
                   : 'text-mute hover:text-white'
               }`}
             >
@@ -108,7 +108,7 @@ export default function WatchlistPage() {
               onClick={() => setFilterStatus('ongoing')}
               className={`px-3 py-1 rounded-lg font-medium transition-colors ${
                 filterStatus === 'ongoing'
-                  ? 'bg-accent text-white font-bold'
+                  ? 'bg-accent text-on-accent font-bold'
                   : 'text-mute hover:text-white'
               }`}
             >
@@ -118,7 +118,7 @@ export default function WatchlistPage() {
               onClick={() => setFilterStatus('completed')}
               className={`px-3 py-1 rounded-lg font-medium transition-colors ${
                 filterStatus === 'completed'
-                  ? 'bg-accent text-white font-bold'
+                  ? 'bg-accent text-on-accent font-bold'
                   : 'text-mute hover:text-white'
               }`}
             >
@@ -145,7 +145,7 @@ export default function WatchlistPage() {
               {/* Quick Remove Button on Card */}
               <button
                 onClick={() => removeFromWatchlist(item.id)}
-                className="absolute top-2 left-2 z-20 px-2 py-1 rounded-md bg-black/80 hover:bg-accent text-sub hover:text-white text-xs font-semibold flex items-center gap-1 backdrop-blur-xs transition-colors"
+                className="absolute top-2 left-2 z-20 px-2 py-1 rounded-md bg-black/80 hover:bg-accent text-sub hover:text-on-accent text-xs font-semibold flex items-center gap-1 backdrop-blur-xs transition-colors"
                 title="Hapus dari watchlist"
               >
                 <Trash2 className="w-3 h-3" />
@@ -166,7 +166,7 @@ export default function WatchlistPage() {
           </p>
           <Link
             href="/katalog"
-            className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent text-white font-semibold text-xs transition-colors inline-flex items-center gap-2 shadow-lg shadow-accent/20"
+            className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs transition-colors inline-flex items-center gap-2"
           >
             <Compass className="w-4 h-4" />
             <span>Jelajahi Katalog Drama Korea</span>

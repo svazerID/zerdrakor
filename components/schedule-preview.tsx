@@ -63,7 +63,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
               onClick={() => setSelectedDay(day)}
               className={`min-h-11 px-4 rounded-lg text-sm font-medium transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-accent text-white font-bold shadow-md shadow-accent/20'
+                  ? 'bg-accent text-on-accent font-bold'
                   : 'bg-elevated/90 text-sub hover:text-white hover:bg-line border border-line'
               }`}
             >
@@ -71,7 +71,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
               {isToday && (
                 <span
                   className={`text-xs px-1 py-0.2 rounded font-bold uppercase ${
-                    isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent text-accent-soft'
+                    isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent/15 text-accent-soft'
                   }`}
                 >
                   Hari Ini
@@ -144,7 +144,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
                   {item.status === 'aired' ? (
                     <Link
                       href={`/watch/${drama?.slug}/${item.episodeNumber}`}
-                      className="p-2 rounded-md bg-accent/15 text-accent hover:bg-accent hover:text-white hover:text-white transition-colors flex items-center gap-1 text-xs font-semibold"
+                      className="p-2 rounded-md bg-accent/15 text-accent hover:bg-accent hover:text-on-accent transition-colors flex items-center gap-1 text-xs font-semibold"
                       title="Tonton sekarang"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />

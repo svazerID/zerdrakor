@@ -72,7 +72,7 @@ export default function WatchEpisodePage() {
         </p>
         <Link
           href="/katalog"
-          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent text-white font-semibold text-xs transition-colors inline-flex items-center gap-2"
+          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs transition-colors inline-flex items-center gap-2"
         >
           <span>Kembali ke Katalog Drakor</span>
           <ArrowRight className="w-4 h-4" />
@@ -264,7 +264,7 @@ export default function WatchEpisodePage() {
                 <button
                   type="submit"
                   disabled={!commentInput.trim()}
-                  className="px-4 py-2.5 rounded-md bg-accent hover:bg-accent disabled:opacity-50 disabled:pointer-events-none text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2.5 rounded-md bg-accent hover:bg-accent-strong disabled:opacity-50 disabled:pointer-events-none text-on-accent font-semibold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Kirim</span>
@@ -318,7 +318,7 @@ export default function WatchEpisodePage() {
                   href={`/watch/${drama.slug}/${ep.episodeNumber}`}
                   className={`flex items-center justify-between p-2.5 rounded-md text-xs transition-all ${
                     isCurrent
-                      ? 'bg-accent text-white font-bold shadow-md shadow-accent/20'
+                      ? 'bg-accent text-on-accent font-bold'
                       : 'bg-elevated/60 text-sub hover:text-white hover:bg-elevated border border-line/80'
                   }`}
                 >

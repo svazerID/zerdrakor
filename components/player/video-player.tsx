@@ -171,7 +171,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
               <div className="flex items-center gap-2 flex-wrap justify-center">
                 <button
                   onClick={handleRetryVideo}
-                  className="px-3.5 py-2 rounded-lg bg-accent hover:bg-accent text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  className="px-3.5 py-2 rounded-lg bg-accent hover:bg-accent-strong text-on-accent text-xs font-semibold flex items-center gap-1.5 transition-colors"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Coba Lagi</span>
@@ -234,7 +234,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
                   }}
                   className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
                     selectedSource.id === source.id
-                      ? 'bg-accent text-white shadow-sm border border-line-strong'
+                      ? 'bg-accent text-on-accent shadow-sm border border-line-strong'
                       : 'bg-line hover:bg-line-strong text-sub hover:text-ink border border-line'
                   }`}
                 >
@@ -276,7 +276,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
             {nextEpisode ? (
               <Link
                 href={`/watch/${donghua.slug}/${nextEpisode.episodeNumber}`}
-                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent hover:scale-[1.02] active:scale-95 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent hover:scale-[1.02] active:scale-95 text-on-accent text-xs font-semibold shadow-sm transition-all cursor-pointer"
               >
                 <span>Next Ep</span>
                 <ChevronRight className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
