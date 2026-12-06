@@ -62,10 +62,10 @@ function CatalogContent() {
     searchQuery !== '' || selectedGenre !== 'all' || selectedType !== 'all' || selectedStatus !== 'all';
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       {/* Page Title & Search Bar */}
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mb-2">
           Katalog Drama Korea (Drakor) Lengkap
         </h1>
         <p className="text-sm text-mute">
@@ -80,12 +80,12 @@ function CatalogContent() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul drakor, nama aktor/aktris (contoh: Kim Soo-hyun), atau tvN... (Ctrl+K)"
-            className="w-full bg-surface border border-line-strong/80 rounded-md pl-12 pr-10 py-3 text-sm text-white placeholder-mute focus:outline-none focus:border-accent focus:ring-1 focus:ring-rose-500 transition-all shadow-inner"
+            className="w-full bg-surface border border-line-strong/80 rounded-md pl-12 pr-10 py-3 text-sm text-ink placeholder-mute focus:outline-none focus:border-accent transition-all shadow-inner"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-white p-1 rounded transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink p-1 rounded transition-colors"
               aria-label="Bersihkan pencarian"
             >
               <X className="w-4 h-4" />
@@ -107,8 +107,8 @@ function CatalogContent() {
                 onClick={() => setSelectedType(t)}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                   selectedType === t
-                    ? 'bg-accent text-white font-bold shadow-xs'
-                    : 'bg-elevated text-sub hover:text-white hover:bg-line'
+                    ? 'bg-accent text-on-accent font-bold shadow-xs'
+                    : 'bg-elevated text-sub hover:text-ink hover:bg-line'
                 }`}
               >
                 {t === 'all' ? 'Semua Format' : t === 'series' ? 'Serial Drakor' : 'Film Korea (K-Movie)'}
@@ -125,8 +125,8 @@ function CatalogContent() {
                 onClick={() => setSelectedStatus(s)}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                   selectedStatus === s
-                    ? 'bg-accent text-white font-bold shadow-xs'
-                    : 'bg-elevated text-sub hover:text-white hover:bg-line'
+                    ? 'bg-accent text-on-accent font-bold shadow-xs'
+                    : 'bg-elevated text-sub hover:text-ink hover:bg-line'
                 }`}
               >
                 {s === 'all' ? 'Semua Status' : s === 'ongoing' ? 'Ongoing (Tayang)' : 'Tamat'}
@@ -159,7 +159,7 @@ function CatalogContent() {
             onClick={() => setSelectedGenre('all')}
             className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
               selectedGenre === 'all'
-                ? 'bg-accent text-accent-soft border border-accent'
+                ? 'bg-accent/15 text-accent-soft border border-accent'
                 : 'bg-elevated text-mute hover:text-sub'
             }`}
           >
@@ -171,7 +171,7 @@ function CatalogContent() {
               onClick={() => setSelectedGenre(g.slug)}
               className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
                 selectedGenre === g.slug
-                  ? 'bg-accent text-accent-soft border border-accent'
+                  ? 'bg-accent/15 text-accent-soft border border-accent'
                   : 'bg-elevated text-mute hover:text-sub'
               }`}
             >
@@ -240,13 +240,13 @@ function CatalogContent() {
           <div className="w-16 h-16 rounded-full bg-line/80 text-accent-soft flex items-center justify-center mx-auto mb-4">
             <Compass className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold text-white mb-2">Tidak Ada Drama Korea Ditemukan</h3>
+          <h3 className="text-lg font-bold text-ink mb-2">Tidak Ada Drama Korea Ditemukan</h3>
           <p className="text-xs text-mute mb-6 leading-relaxed">
             Tidak ditemukan drama yang cocok dengan kata kunci atau filter Anda. Coba kurangi filter atau cari nama aktor favorit.
           </p>
           <button
             onClick={handleResetFilters}
-            className="px-4 py-2 bg-accent hover:bg-accent text-white text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2"
+            className="px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Reset Semua Filter & Pencarian</span>

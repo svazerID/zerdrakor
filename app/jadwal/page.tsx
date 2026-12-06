@@ -35,7 +35,7 @@ export default function SchedulePage() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       {/* Title & Info Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
@@ -46,7 +46,7 @@ export default function SchedulePage() {
             <span className="text-xs text-mute">·</span>
             <span className="text-xs text-ok font-medium">Hari ini: {todayWIB}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
             Jadwal Tayang Drama Korea Mingguan
           </h1>
           <p className="text-sm text-mute mt-1">
@@ -76,15 +76,15 @@ export default function SchedulePage() {
               onClick={() => setSelectedDay(day)}
               className={`px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-accent text-white shadow-md shadow-accent/20'
-                  : 'bg-elevated text-sub hover:text-white hover:bg-line border border-line'
+                  ? 'bg-accent text-on-accent'
+                  : 'bg-elevated text-sub hover:text-ink hover:bg-line border border-line'
               }`}
             >
               <span>{day}</span>
               {isToday && (
                 <span
-                  className={`text-[9px] px-1.5 py-0.2 rounded font-bold uppercase ${
-                    isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent text-accent-soft'
+                  className={`text-xs px-1.5 py-0.2 rounded font-bold uppercase ${
+                    isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent/15 text-accent-soft'
                   }`}
                 >
                   Hari Ini
@@ -103,8 +103,8 @@ export default function SchedulePage() {
             onClick={() => setStatusFilter('all')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
               statusFilter === 'all'
-                ? 'bg-accent text-accent-soft border border-accent'
-                : 'text-mute hover:text-white'
+                ? 'bg-accent/15 text-accent-soft border border-accent'
+                : 'text-mute hover:text-ink'
             }`}
           >
             Semua ({allSchedules.length})
@@ -113,8 +113,8 @@ export default function SchedulePage() {
             onClick={() => setStatusFilter('upcoming')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
               statusFilter === 'upcoming'
-                ? 'bg-accent text-accent-soft border border-accent'
-                : 'text-mute hover:text-white'
+                ? 'bg-accent/15 text-accent-soft border border-accent'
+                : 'text-mute hover:text-ink'
             }`}
           >
             Segera Tayang
@@ -123,8 +123,8 @@ export default function SchedulePage() {
             onClick={() => setStatusFilter('aired')}
             className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
               statusFilter === 'aired'
-                ? 'bg-accent text-accent-soft border border-accent'
-                : 'text-mute hover:text-white'
+                ? 'bg-accent/15 text-accent-soft border border-accent'
+                : 'text-mute hover:text-ink'
             }`}
           >
             Sudah Tayang
@@ -141,13 +141,13 @@ export default function SchedulePage() {
           <div className="w-14 h-14 rounded-full bg-accent/10 border border-accent/30 text-accent-soft flex items-center justify-center mx-auto mb-3">
             <AlertCircle className="w-7 h-7" />
           </div>
-          <h3 className="text-base font-bold text-white mb-1">Gagal Memuat Jadwal Drakor</h3>
+          <h3 className="text-base font-bold text-ink mb-1">Gagal Memuat Jadwal Drakor</h3>
           <p className="text-xs text-mute mb-5 leading-relaxed">
             Terjadi masalah saat mengambil data siaran drama Korea. Silakan coba muat ulang halaman.
           </p>
           <button
             onClick={() => setSimulatedError(false)}
-            className="px-4 py-2 bg-accent hover:bg-accent text-white text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5"
+            className="px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Coba Lagi</span>
@@ -174,12 +174,12 @@ export default function SchedulePage() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <span className="text-[11px] font-bold text-accent-soft bg-accent/20 border border-accent/50 px-2 py-0.5 rounded flex items-center gap-1">
+                      <span className="text-xs font-bold text-accent-soft bg-accent/20 border border-accent/50 px-2 py-0.5 rounded flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {item.airTime}
                       </span>
                       <span className="text-faint text-xs">·</span>
-                      <span className="text-[11px] text-sub font-medium">
+                      <span className="text-xs text-sub font-medium">
                         {item.dayOfWeek}
                       </span>
                     </div>
@@ -197,15 +197,15 @@ export default function SchedulePage() {
 
                     <div className="flex items-center gap-2 mt-2">
                       <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
+                        className={`text-xs font-semibold px-2 py-0.5 rounded ${
                           item.status === 'aired'
-                            ? 'bg-ok text-ok border border-ok/50'
-                            : 'bg-warn/80 text-warn border border-warn/50'
+                            ? 'bg-ok/15 text-ok border border-ok/50'
+                            : 'bg-warn/15 text-warn border border-warn/50'
                         }`}
                       >
                         {item.status === 'aired' ? 'Sudah Tayang' : 'Segera Tayang'}
                       </span>
-                      <span className="text-[11px] text-mute font-medium">
+                      <span className="text-xs text-mute font-medium">
                         {item.network} · Ep {item.episodeNumber}
                       </span>
                     </div>
@@ -213,13 +213,13 @@ export default function SchedulePage() {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-line/60 flex items-center justify-between">
-                  <span className="text-[11px] text-mute">Pemeran: {drama?.cast?.slice(0, 1)[0] || 'Aktor Korea'}</span>
+                  <span className="text-xs text-mute">Pemeran: {drama?.cast?.slice(0, 1)[0] || 'Aktor Korea'}</span>
                   {item.status === 'aired' ? (
                     <Link
                       href={`/watch/${drama?.slug}/${item.episodeNumber}`}
-                      className="px-3 py-1.5 rounded-lg bg-accent hover:bg-accent text-white text-xs font-bold flex items-center gap-1 transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-strong text-on-accent text-xs font-bold flex items-center gap-1 transition-colors"
                     >
-                      <Play className="w-3 h-3 fill-white" />
+                      <Play className="w-3 h-3 fill-current" />
                       <span>Nonton Ep {item.episodeNumber}</span>
                     </Link>
                   ) : (
@@ -239,7 +239,7 @@ export default function SchedulePage() {
         /* Empty State */
         <div className="py-16 px-4 text-center bg-surface border border-dashed border-line rounded-lg max-w-lg mx-auto">
           <Calendar className="w-12 h-12 text-faint mx-auto mb-3" />
-          <h3 className="text-base font-bold text-white mb-1">
+          <h3 className="text-base font-bold text-ink mb-1">
             Tidak Ada Jadwal Tayang Drakor pada {selectedDay}
           </h3>
           <p className="text-xs text-mute mb-4">
@@ -250,7 +250,7 @@ export default function SchedulePage() {
               setSelectedDay('Semua Hari');
               setStatusFilter('all');
             }}
-            className="px-4 py-2 bg-line hover:bg-line-strong text-white text-xs font-semibold rounded-lg transition-colors"
+            className="px-4 py-2 bg-line hover:bg-line-strong text-ink text-xs font-semibold rounded-lg transition-colors"
           >
             Tampilkan Semua Hari
           </button>

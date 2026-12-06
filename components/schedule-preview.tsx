@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Calendar, Clock, ArrowRight, Play, Tv } from 'lucide-react';
+import { Calendar, ArrowRight, Play } from 'lucide-react';
 import { ScheduleEntry } from '@/types/donghua';
 import { getTodayWIBDay } from '@/lib/utils';
 
@@ -28,23 +28,18 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
   const daySchedules = schedules.filter((s) => s.dayOfWeek === selectedDay);
 
   return (
-    <div className="w-full bg-surface rounded-lg p-5 sm:p-6">
+    <div className="w-full border-t border-line-strong pt-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-md bg-accent/15 text-accent border border-accent/40">
-            <Calendar className="w-4 h-4" />
-          </div>
-          <div>
-            <h2 className="text-lg font-bold text-white">Jadwal Tayang Drakor Mingguan</h2>
-            <p className="text-xs text-mute">Jadwal siaran saluran Korea (tvN, SBS, JTBC, Netflix) zona WIB (UTC+7)</p>
-          </div>
+        <div>
+          <h2 className="text-2xl sm:text-3xl text-ink leading-tight">Jadwal tayang minggu ini</h2>
+          <p className="text-sm text-mute mt-1">Hari tayang drakor ongoing, zona WIB.</p>
         </div>
 
         {showAllLink && (
           <Link
             href="/jadwal"
-            className="text-xs font-semibold text-accent-soft hover:text-accent-soft flex items-center gap-1 group self-start sm:self-auto"
+            className="text-sm text-mute hover:text-ink flex items-center gap-1 group self-start sm:self-auto min-h-11"
           >
             <span>Semua Jadwal Mingguan</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -61,21 +56,15 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
             <button
               key={day}
               onClick={() => setSelectedDay(day)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+              className={`min-h-11 px-4 rounded-md text-sm font-medium transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-accent text-white font-bold shadow-md shadow-accent/20'
-                  : 'bg-elevated/90 text-sub hover:text-white hover:bg-line border border-line'
+                  ? 'bg-ink text-canvas font-semibold'
+                  : 'text-mute hover:text-ink border border-line hover:border-line-strong'
               }`}
             >
               <span>{day}</span>
               {isToday && (
-                <span
-                  className={`text-[9px] px-1 py-0.2 rounded font-bold uppercase ${
-                    isSelected ? 'bg-canvas text-accent-soft' : 'bg-accent text-accent-soft'
-                  }`}
-                >
-                  Hari Ini
-                </span>
+                <span className={isSelected ? 'text-canvas/60 font-normal' : 'text-accent'}>· hari ini</span>
               )}
             </button>
           );
@@ -83,55 +72,40 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
       </div>
 
       {/* Schedule List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 border-t border-line">
         {daySchedules.length > 0 ? (
           daySchedules.map((item) => {
             const drama = item.drakor || item.donghua;
             return (
               <div
                 key={item.id}
-                className="flex items-center justify-between p-3 rounded-md bg-elevated/60 border border-line/80 hover:border-accent/30 transition-all group"
+                className="flex items-center justify-between py-3 border-b border-line group"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   {drama?.posterUrl && (
-                    <div className="w-12 h-16 rounded-lg overflow-hidden bg-canvas shrink-0 border border-line">
+                    <div className="w-11 h-16 rounded-sm overflow-hidden bg-elevated shrink-0">
                       <img
                         src={drama.posterUrl}
                         alt={drama.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        className="w-full h-full object-cover"
                         referrerPolicy="no-referrer"
                       />
                     </div>
                   )}
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 mb-0.5">
-                      <span className="flex items-center gap-1 text-[11px] font-bold text-accent-soft">
-                        <Clock className="w-3 h-3" />
-                        {item.airTime}
-                      </span>
-                      <span className="text-faint text-xs">·</span>
-                      <span className="text-[10px] text-sub font-medium bg-line px-1.5 py-0.2 rounded">
-                        {item.network}
-                      </span>
-                      <span className="text-faint text-xs">·</span>
-                      <span
-                        className={`text-[10px] font-medium px-1.5 py-0.2 rounded ${
-                          item.status === 'aired'
-                            ? 'bg-ok text-ok border border-ok/40'
-                            : 'bg-warn/80 text-warn border border-warn/40'
-                        }`}
-                      >
-                        {item.status === 'aired' ? 'Sudah Tayang' : 'Segera Tayang'}
-                      </span>
-                    </div>
                     <Link
                       href={`/donghua/${drama?.slug || ''}`}
-                      className="font-semibold text-sm text-ink hover:text-accent-soft transition-colors block truncate"
+                      className="font-medium text-[15px] text-ink group-hover:text-accent-soft transition-colors block truncate"
                     >
                       {drama?.title || 'Judul Drama Korea'}
                     </Link>
                     <p className="text-xs text-mute mt-0.5">
-                      Episode {item.episodeNumber} · Sub Indo
+                      Ep {item.episodeNumber}
+                      {item.network ? ` · ${item.network}` : ''}
+                      {/\d/.test(item.airTime) ? ` · ${item.airTime}` : ''}
+                      <span className={item.status === 'aired' ? 'text-ok' : 'text-warn'}>
+                        {item.status === 'aired' ? ' · sudah tayang' : ' · segera tayang'}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -140,7 +114,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
                   {item.status === 'aired' ? (
                     <Link
                       href={`/watch/${drama?.slug}/${item.episodeNumber}`}
-                      className="p-2 rounded-md bg-accent/15 text-accent hover:bg-accent hover:text-white hover:text-white transition-colors flex items-center gap-1 text-xs font-semibold"
+                      className="h-11 px-3 rounded-md text-accent hover:bg-accent hover:text-on-accent transition-colors flex items-center gap-1.5 text-sm font-medium"
                       title="Tonton sekarang"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
@@ -149,7 +123,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
                   ) : (
                     <Link
                       href={`/donghua/${drama?.slug}`}
-                      className="p-2 rounded-lg bg-line text-sub hover:text-white hover:bg-line-strong transition-colors text-xs font-medium"
+                      className="h-11 px-3 rounded-md text-mute hover:text-ink transition-colors flex items-center text-sm"
                       title="Detail drama"
                     >
                       Detail
@@ -160,7 +134,7 @@ export function SchedulePreview({ schedules, showAllLink = true }: SchedulePrevi
             );
           })
         ) : (
-          <div className="col-span-full py-8 text-center bg-elevated/30 rounded-md border border-dashed border-line">
+          <div className="col-span-full py-8 text-center">
             <Calendar className="w-8 h-8 text-faint mx-auto mb-2" />
             <p className="text-sm text-mute font-medium">
               Tidak ada jadwal tayang drakor pada hari {selectedDay}.

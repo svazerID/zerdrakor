@@ -83,6 +83,10 @@ function stripHtml(html: string | null | undefined): string {
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/?[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ')
+    .replace(/&ndash;/g, '–')
+    .replace(/&mdash;/g, '—')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&rsquo;|&lsquo;/g, "'")
     .replace(/&amp;/g, '&')
     .replace(/\\r\\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
@@ -97,6 +101,13 @@ function nativeTitle(desc: string | null | undefined): string {
 
 function cleanSynopsis(desc: string | null | undefined): string {
   const text = stripHtml(desc);
+  // Banyak deskripsi diawali blok info ("Also Known As", "Information",
+  // "Country:" ...) lalu judul "Synopsis"/"Sinopsis"; ambil cerita sesudahnya.
+  const heading = text.match(/(?:^|\n)\s*(?:Synopsis|Sinopsis)\s*:?\s*\n/i);
+  if (heading && heading.index !== undefined) {
+    const rest = text.slice(heading.index + heading[0].length).trim();
+    if (rest) return rest;
+  }
   // desc_anime starts with an "Alternative Titles" block; drop it, keep the story.
   const idx = text.search(/Native Title:/i);
   if (idx >= 0) {
@@ -154,6 +165,13 @@ function num(v: unknown, fallback = 0): number {
   return Number.isFinite(n) ? n : fallback;
 }
 
+// Sebagian judul di sumber memakai skala 100 (mis. 77.4) alih-alih 10,
+// yang membuatnya selalu menang di urutan "rating tertinggi".
+function rating10(v: unknown): number {
+  const n = num(v, 0);
+  return n > 10 ? Math.round(n) / 10 : n;
+}
+
 const DAY_MAP: Record<string, ScheduleEntry['dayOfWeek']> = {
   Senin: 'Senin',
   Selasa: 'Selasa',
@@ -202,7 +220,7 @@ export function mapCategory(c: any): Drakor {
     network: '',
     director: undefined,
     cast: [],
-    rating: num(c.rating, 0),
+    rating: rating10(c.rating),
     views: 0,
     totalEpisodes: total,
     latestEpisode: total,
@@ -237,7 +255,7 @@ export function mapVideoToSeries(v: any): Drakor {
     releaseYear: num(v.year, 0) || new Date().getFullYear(),
     network: '',
     cast: [],
-    rating: num(v.rating, 0),
+    rating: rating10(v.rating),
     views: num(v.total_views, 0),
     totalEpisodes: total,
     latestEpisode: ep ?? total,

@@ -36,33 +36,32 @@ export function FaqAccordion() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section className="max-w-4xl mx-auto px-3 sm:px-6">
-      <h2 className="text-lg sm:text-xl font-bold tracking-tight text-ink mb-3">
-        Pertanyaan Umum
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 lg:gap-12" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" className="text-3xl sm:text-4xl text-ink">
+        Pertanyaan umum
       </h2>
-      <div className="space-y-2">
+      <div className="border-t border-line-strong">
         {FAQS.map((item, i) => {
           const isOpen = open === i;
           return (
-            <div key={item.q}>
+            <div key={item.q} className="border-b border-line-strong">
               <button
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
                 aria-controls={`faq-panel-${i}`}
-                className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-5 bg-alt hover:bg-[#414141] transition-colors cursor-pointer"
+                className="group w-full flex items-center justify-between gap-4 text-left py-5"
               >
-                <span className="text-base sm:text-xl font-medium text-white">{item.q}</span>
+                <span className="text-base sm:text-lg text-ink group-hover:text-accent-soft transition-colors">{item.q}</span>
                 <Plus
-                  className={`w-6 h-6 sm:w-8 sm:h-8 shrink-0 text-white stroke-[1.5] transition-transform duration-300 ${
-                    isOpen ? 'rotate-45' : ''
-                  }`}
+                  aria-hidden="true"
+                  className={`w-5 h-5 shrink-0 text-mute transition-transform duration-200 ${isOpen ? 'rotate-45' : ''}`}
                 />
               </button>
               <div
                 id={`faq-panel-${i}`}
                 role="region"
                 hidden={!isOpen}
-                className="mt-px px-5 sm:px-6 py-5 bg-alt text-sm sm:text-lg text-white/90 leading-relaxed"
+                className="pb-6 pr-10 text-[15px] text-mute leading-relaxed max-w-2xl"
               >
                 {item.a}
               </div>

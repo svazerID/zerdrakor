@@ -14,10 +14,14 @@ const inter = localFont({
   weight: '100 900',
   display: 'swap',
 });
-const outfit = localFont({
-  src: './fonts/Outfit.woff2',
-  variable: '--font-outfit',
-  weight: '100 900',
+
+// Serif editorial untuk heading (satu bobot; lihat globals.css).
+const instrumentSerif = localFont({
+  src: [
+    { path: './fonts/InstrumentSerif-Regular.ttf', weight: '400', style: 'normal' },
+    { path: './fonts/InstrumentSerif-Italic.ttf', weight: '400', style: 'italic' },
+  ],
+  variable: '--font-serif',
   display: 'swap',
 });
 
@@ -120,7 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${inter.variable} ${outfit.variable} bg-canvas text-ink min-h-screen flex flex-col antialiased selection:bg-accent selection:text-white`}
+        className={`${inter.variable} ${instrumentSerif.variable} bg-canvas text-ink min-h-screen flex flex-col antialiased selection:bg-accent selection:text-on-accent`}
         suppressHydrationWarning
       >
         <WatchlistProvider>

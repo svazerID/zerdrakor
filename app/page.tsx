@@ -12,7 +12,7 @@ import { FaqAccordion } from '@/components/faq-accordion';
 import { ClosingCta } from '@/components/closing-cta';
 import { ContinueWatching } from '@/components/continue-watching';
 import Link from 'next/link';
-import { Compass } from 'lucide-react';
+
 
 export default function HomePage() {
   const [data, setData] = useState<HomeData | null>(null);
@@ -30,16 +30,32 @@ export default function HomePage() {
 
   if (error) {
     return (
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-20 text-center">
-        <h1 className="text-xl font-bold text-ink mb-2">Data live belum bisa dimuat</h1>
-        <p className="text-sm text-mute">{error}. Coba muat ulang halaman.</p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-24 text-center" role="alert">
+        <h1 className="text-xl font-semibold text-ink mb-2">Data live belum bisa dimuat</h1>
+        <p className="text-sm text-mute mb-6">{error}.</p>
+        <button
+          onClick={() => window.location.reload()}
+          className="h-11 px-6 rounded-lg bg-accent hover:bg-accent-strong text-on-accent font-semibold transition-colors"
+        >
+          Coba lagi
+        </button>
       </div>
     );
   }
   if (!data) {
+    // Skeleton menahan ruang hero + satu baris agar tidak ada layout shift.
     return (
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-20 text-center text-mute text-sm">
-        Memuat katalog live...
+      <div className="pb-10 space-y-8" aria-busy="true" aria-label="Memuat katalog">
+        <div className="-mt-18 sm:-mt-24 min-h-[540px] sm:min-h-[580px] lg:min-h-[660px] bg-surface motion-safe:animate-pulse" />
+        <div className="px-4 sm:px-6 space-y-3">
+          <div className="h-6 w-56 rounded bg-elevated motion-safe:animate-pulse" />
+          <div className="flex gap-3 overflow-hidden">
+            {Array.from({ length: 7 }).map((_, i) => (
+              <div key={i} className="shrink-0 w-[140px] sm:w-[160px] lg:w-[180px] aspect-[2/3] rounded-lg bg-elevated motion-safe:animate-pulse" />
+            ))}
+          </div>
+        </div>
+        <span className="sr-only">Memuat katalog live...</span>
       </div>
     );
   }
@@ -87,41 +103,35 @@ export default function HomePage() {
       </NetflixRow>
 
       {/* 5. Jadwal Tayang Drakor (peringkat kini tampil sebagai baris Top 10) */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6">
         <SchedulePreview schedules={SCHEDULE_LIST} />
       </section>
 
       {/* 6. Telusuri Berdasarkan Genre */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-6">
-        <div className="flex items-end justify-between mb-3">
-          <h2 className="flex items-center gap-2 text-lg sm:text-xl font-bold tracking-tight text-ink">
-            <Compass className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
-            Telusuri Berdasarkan Genre
+      <section className="max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="genre-heading">
+        <div className="flex items-end justify-between gap-3 mb-3">
+          <h2 id="genre-heading" className="text-2xl sm:text-3xl text-ink leading-tight">
+            Telusuri genre
           </h2>
           <Link
             href="/katalog"
-            className="opacity-0 md:opacity-100 text-[11px] font-bold text-accent hover:text-accent-soft flex items-center gap-0.5 shrink-0"
+            className="inline-flex items-center min-h-11 text-sm text-mute hover:text-ink transition-colors shrink-0"
           >
-            <span>Buka Semua Genre</span>
+            Semua Genre
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 border-t border-line-strong">
           {GENRES.map((genre) => (
             <Link
               key={genre.id}
               href={`/katalog?genre=${genre.slug}`}
-              className="p-3.5 rounded-md bg-surface hover:bg-alt transition-all group cursor-pointer"
+              className="group py-4 border-b border-line"
             >
-              <div className="flex items-center justify-between mb-1">
-                <span className="font-bold text-sm text-ink group-hover:text-accent transition-colors">
-                  {genre.name}
-                </span>
-                <span className="text-[11px] font-mono text-faint">{genre.count}</span>
-              </div>
-              <p className="text-[11px] text-mute line-clamp-2 leading-relaxed">
-                {genre.description}
-              </p>
+              <span className="block font-display text-xl text-ink group-hover:text-accent transition-colors mb-1">
+                {genre.name}
+              </span>
+              <p className="text-xs text-mute line-clamp-2 leading-relaxed">{genre.description}</p>
             </Link>
           ))}
         </div>

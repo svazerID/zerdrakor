@@ -66,13 +66,13 @@ export default function WatchEpisodePage() {
         <div className="w-16 h-16 rounded-full bg-accent/10 border border-accent/20 text-accent-soft flex items-center justify-center mx-auto mb-4">
           <AlertCircle className="w-8 h-8" />
         </div>
-        <h1 className="text-2xl font-bold text-white mb-2">Drama Korea Tidak Ditemukan</h1>
+        <h1 className="text-2xl font-bold text-ink mb-2">Drama Korea Tidak Ditemukan</h1>
         <p className="text-sm text-mute mb-6">
           Tidak dapat memutar video karena serial drakor tidak ditemukan.
         </p>
         <Link
           href="/katalog"
-          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent text-white font-semibold text-xs transition-colors inline-flex items-center gap-2"
+          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs transition-colors inline-flex items-center gap-2"
         >
           <span>Kembali ke Katalog Drakor</span>
           <ArrowRight className="w-4 h-4" />
@@ -125,7 +125,7 @@ export default function WatchEpisodePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
       {/* Breadcrumbs */}
       <nav className="flex items-center gap-2 text-xs text-mute mb-4 overflow-x-auto whitespace-nowrap">
         <Link href="/" className="hover:text-accent-soft transition-colors">
@@ -177,7 +177,7 @@ export default function WatchEpisodePage() {
                   <span className="text-mute">{drama.hangulTitle}</span>
                 </div>
 
-                <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
                   {drama.title} — Episode {activeEpisode.episodeNumber}
                 </h1>
                 <p className="text-xs text-mute mt-1">
@@ -215,7 +215,7 @@ export default function WatchEpisodePage() {
 
                 <button
                   onClick={handleShare}
-                  className="px-3 py-2 rounded-md bg-elevated hover:bg-line text-sub hover:text-white border border-line-strong text-xs font-medium flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-2 rounded-md bg-elevated hover:bg-line text-sub hover:text-ink border border-line-strong text-xs font-medium flex items-center gap-1.5 transition-colors"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>{copiedShare ? 'Tersalin' : 'Bagikan'}</span>
@@ -246,7 +246,7 @@ export default function WatchEpisodePage() {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-accent-soft" />
-                <h3 className="text-base font-bold text-white">Diskusi & Komentar Pemirsa ({comments.length})</h3>
+                <h3 className="text-base font-bold text-ink">Diskusi & Komentar Pemirsa ({comments.length})</h3>
               </div>
               <span className="text-xs text-mute">Komunitas DrakorNusa</span>
             </div>
@@ -259,12 +259,12 @@ export default function WatchEpisodePage() {
                   value={commentInput}
                   onChange={(e) => setCommentInput(e.target.value)}
                   placeholder="Bagikan reaksimu tentang episode drakor ini..."
-                  className="flex-1 bg-canvas border border-line-strong/80 rounded-md px-4 py-2.5 text-xs sm:text-sm text-white placeholder-mute focus:outline-none focus:border-accent"
+                  className="flex-1 bg-canvas border border-line-strong/80 rounded-md px-4 py-2.5 text-xs sm:text-sm text-ink placeholder-mute focus:outline-none focus:border-accent"
                 />
                 <button
                   type="submit"
                   disabled={!commentInput.trim()}
-                  className="px-4 py-2.5 rounded-md bg-accent hover:bg-accent disabled:opacity-50 disabled:pointer-events-none text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2.5 rounded-md bg-accent hover:bg-accent-strong disabled:opacity-50 disabled:pointer-events-none text-on-accent font-semibold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Kirim</span>
@@ -282,13 +282,13 @@ export default function WatchEpisodePage() {
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="flex items-center gap-2">
                       <div
-                        className={`w-6 h-6 rounded-full ${comment.avatarColor} text-white font-bold text-[10px] flex items-center justify-center`}
+                        className={`w-6 h-6 rounded-full ${comment.avatarColor} text-ink font-bold text-xs flex items-center justify-center`}
                       >
                         {comment.author.charAt(0)}
                       </div>
                       <span className="font-semibold text-sub">{comment.author}</span>
                     </div>
-                    <span className="text-[11px] text-mute">{comment.time}</span>
+                    <span className="text-xs text-mute">{comment.time}</span>
                   </div>
                   <p className="text-sub pl-8 leading-relaxed">{comment.text}</p>
                 </div>
@@ -302,7 +302,7 @@ export default function WatchEpisodePage() {
           <div className="flex items-center justify-between mb-3.5 pb-3 border-b border-line">
             <div className="flex items-center gap-2">
               <ListVideo className="w-4 h-4 text-accent-soft" />
-              <h3 className="font-bold text-sm text-white">Daftar Episode</h3>
+              <h3 className="font-bold text-sm text-ink">Daftar Episode</h3>
             </div>
             <span className="text-xs text-mute font-mono">
               {episodes.length} Episode
@@ -318,13 +318,13 @@ export default function WatchEpisodePage() {
                   href={`/watch/${drama.slug}/${ep.episodeNumber}`}
                   className={`flex items-center justify-between p-2.5 rounded-md text-xs transition-all ${
                     isCurrent
-                      ? 'bg-accent text-white font-bold shadow-md shadow-accent/20'
-                      : 'bg-elevated/60 text-sub hover:text-white hover:bg-elevated border border-line/80'
+                      ? 'bg-accent text-on-accent font-bold'
+                      : 'bg-elevated/60 text-sub hover:text-ink hover:bg-elevated border border-line/80'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className={`w-6 h-6 rounded flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                      className={`w-6 h-6 rounded flex items-center justify-center text-xs font-bold shrink-0 ${
                         isCurrent ? 'bg-canvas text-accent-soft' : 'bg-line text-mute'
                       }`}
                     >
@@ -336,8 +336,8 @@ export default function WatchEpisodePage() {
                   </div>
 
                   <span
-                    className={`text-[10px] font-mono shrink-0 ml-2 ${
-                      isCurrent ? 'text-white font-bold' : 'text-mute'
+                    className={`text-xs font-mono shrink-0 ml-2 ${
+                      isCurrent ? 'text-ink font-bold' : 'text-mute'
                     }`}
                   >
                     {ep.duration}

@@ -159,7 +159,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
               <div className="w-14 h-14 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center text-accent-soft mb-3">
                 <AlertCircle className="w-7 h-7" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1">
+              <h3 className="text-base font-bold text-ink mb-1">
                 {isSimulatedUnavailable ? 'Simulasi Server Offline' : 'Video Tidak Dapat Diputar'}
               </h3>
               <p className="text-sm text-bad font-semibold -mt-1 mb-1">Gagal memuat video stream episode ini.</p>
@@ -171,7 +171,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
               <div className="flex items-center gap-2 flex-wrap justify-center">
                 <button
                   onClick={handleRetryVideo}
-                  className="px-3.5 py-2 rounded-lg bg-accent hover:bg-accent text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  className="px-3.5 py-2 rounded-lg bg-accent hover:bg-accent-strong text-on-accent text-xs font-semibold flex items-center gap-1.5 transition-colors"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Coba Lagi</span>
@@ -208,7 +208,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
           {/* Server Selector */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-mute uppercase tracking-wider">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-mute uppercase tracking-wider">
                 <Server className="w-3.5 h-3.5 text-accent-soft" />
                 <span>Pilih Server ({episode.videoSources.length})</span>
               </div>
@@ -216,7 +216,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
                 href={`/api/stream?url=${encodeURIComponent(selectedSource.url)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] sm:text-xs text-accent-soft hover:text-ink flex items-center gap-1 font-semibold hover:underline"
+                className="text-xs text-accent-soft hover:text-ink flex items-center gap-1 font-semibold hover:underline"
                 title="Buka pemutar video langsung di tab terpisah"
               >
                 <span>Tab Baru</span>
@@ -232,9 +232,9 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
                     setHasError(false);
                     setIsSimulatedUnavailable(false);
                   }}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
                     selectedSource.id === source.id
-                      ? 'bg-accent text-white shadow-sm border border-line-strong'
+                      ? 'bg-accent text-on-accent shadow-sm border border-line-strong'
                       : 'bg-line hover:bg-line-strong text-sub hover:text-ink border border-line'
                   }`}
                 >
@@ -243,7 +243,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
                 </button>
               ))}
             </div>
-            <p className="text-[10px] sm:text-[11px] text-faint flex items-start gap-1.5 leading-relaxed">
+            <p className="text-xs text-faint flex items-start gap-1.5 leading-relaxed">
               <Info className="w-3 h-3 mt-0.5 shrink-0 text-accent-soft" />
               <span>Jika video tidak bisa diputar atau error, silakan ganti server di atas atau klik Tab Baru.</span>
             </p>
@@ -254,13 +254,13 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
             {prevEpisode ? (
               <Link
                 href={`/watch/${donghua.slug}/${prevEpisode.episodeNumber}`}
-                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-line hover:bg-line-strong active:scale-95 text-sub hover:text-ink text-[11px] sm:text-xs font-semibold border border-line transition-all cursor-pointer"
+                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-line hover:bg-line-strong active:scale-95 text-sub hover:text-ink text-xs font-semibold border border-line transition-all cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
                 <span>Prev Ep</span>
               </Link>
             ) : (
-              <span className="px-3 sm:px-4 py-2 rounded-xl bg-line/60 border border-line text-faint text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 cursor-not-allowed">
+              <span className="px-3 sm:px-4 py-2 rounded-xl bg-line/60 border border-line text-faint text-xs font-semibold flex items-center gap-1.5 cursor-not-allowed">
                 <ChevronLeft className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
                 <span>Ep Awal</span>
               </span>
@@ -268,7 +268,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
 
             <Link
               href={`/donghua/${donghua.slug}`}
-              className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent/20 hover:bg-accent/30 active:scale-95 text-accent-soft text-[11px] sm:text-xs font-semibold border border-accent-soft/40 transition-all cursor-pointer"
+              className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent/20 hover:bg-accent/30 active:scale-95 text-accent-soft text-xs font-semibold border border-accent-soft/40 transition-all cursor-pointer"
             >
               <span>Semua Episode</span>
             </Link>
@@ -276,13 +276,13 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
             {nextEpisode ? (
               <Link
                 href={`/watch/${donghua.slug}/${nextEpisode.episodeNumber}`}
-                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent hover:scale-[1.02] active:scale-95 text-white text-[11px] sm:text-xs font-semibold shadow-sm transition-all cursor-pointer"
+                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent hover:scale-[1.02] active:scale-95 text-on-accent text-xs font-semibold shadow-sm transition-all cursor-pointer"
               >
                 <span>Next Ep</span>
                 <ChevronRight className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
               </Link>
             ) : (
-              <span className="px-3 sm:px-4 py-2 rounded-xl bg-line/60 border border-line text-faint text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 cursor-not-allowed">
+              <span className="px-3 sm:px-4 py-2 rounded-xl bg-line/60 border border-line text-faint text-xs font-semibold flex items-center gap-1.5 cursor-not-allowed">
                 <span>Ep Akhir</span>
                 <ChevronRight className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
               </span>
@@ -292,7 +292,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
           {/* Subtitle & Simulation (fitur ZerDrakor yang dipertahankan) */}
           <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-line">
             {/* Subtitle toggle */}
-            <div className="flex items-center gap-1 text-[11px] text-mute ml-2">
+            <div className="flex items-center gap-1 text-xs text-mute ml-2">
               <Subtitles className="w-3.5 h-3.5 text-ok" />
               <button
                 onClick={() => setActiveSubtitle(activeSubtitle === 'id' ? 'off' : 'id')}
@@ -313,7 +313,7 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
                 setErrorMessage('Server sedang dalam perawatan berkala atau video gagal dimuat.');
               }}
               title="Uji coba tampilan bila video tidak tersedia"
-              className="text-[11px] text-mute hover:text-sub underline underline-offset-2 ml-1"
+              className="text-xs text-mute hover:text-sub underline underline-offset-2 ml-1"
             >
               {isSimulatedUnavailable ? 'Normal' : 'Simulasi Offline'}
             </button>

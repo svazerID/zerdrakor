@@ -3,12 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design system "Netflix-style" untuk ZerDrakor.
- * Setiap warna di app merujuk ke token semantik ini; nilai mentahnya
- * membalik antara :root (light) dan .dark. Tidak perlu prefix dark: —
- * toggle class .dark di <html> me-reskin seluruh app. Default app ini
- * adalah dark (html class="dark" di layout): kanvas #141414 + aksen
- * merah Netflix #E50914, surface datar tanpa border tebal.
+ * Design system ZerDrakor — "ruang bioskop hangat".
+ * Hitam hangat (bukan hitam biru/OLED), teks warna kertas, satu aksen
+ * seladon (hijau keramik Goryeo) dan amber hanya untuk rating. Heading
+ * memakai serif editorial (Instrument Serif), body Inter. Sengaja tanpa
+ * gradasi berwarna, glow, atau panel ungu. App ini dark-only, jadi token
+ * didefinisikan sekali di :root; komponen hanya memakai token semantik.
  */
 @theme inline {
   --color-canvas: var(--c-canvas);
@@ -23,47 +23,41 @@
   --color-line-strong: var(--c-line-strong);
   --color-accent: var(--c-accent);
   --color-accent-soft: var(--c-accent-soft);
+  --color-accent-strong: var(--c-accent-strong);
+  --color-on-accent: var(--c-on-accent);
+  --color-secondary: var(--c-secondary);
+  --color-secondary-deep: var(--c-secondary-deep);
+  --color-ring: var(--c-ring);
   --color-ok: var(--c-ok);
   --color-warn: var(--c-warn);
   --color-bad: var(--c-bad);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
 }
 
 :root {
-  --c-canvas: #f5f5f1;
-  --c-surface: #ffffff;
-  --c-elevated: #e8e8e6;
-  --c-alt: #dedede;
-  --c-ink: #141414;
-  --c-sub: #333333;
-  --c-mute: #666666;
-  --c-faint: #999999;
-  --c-line: #00000014;
-  --c-line-strong: #00000026;
-  --c-accent: #c11119;
-  --c-accent-soft: #e50914;
-  --c-ok: #1a7f37;
-  --c-warn: #b81d24;
-  --c-bad: #d10012;
-}
-
-.dark {
-  --c-canvas: #141414;
-  --c-surface: #181818;
-  --c-elevated: #1f1f1f;
-  --c-alt: #262626;
-  --c-ink: #ffffff;
-  --c-sub: #e5e5e5;
-  --c-mute: #b3b3b3;
-  --c-faint: #808080;
-  --c-line: #ffffff12;
-  --c-line-strong: #ffffff26;
-  --c-accent: #e50914;
-  --c-accent-soft: #f6121d;
-  --c-ok: #46d369;
-  --c-warn: #ffb020;
-  --c-bad: #ea2131;
+  color-scheme: dark;
+  --c-canvas: #0d0c0b;
+  --c-surface: #151412;
+  --c-elevated: #1d1b19;
+  --c-alt: #27241f;
+  --c-ink: #f3eee6;
+  --c-sub: #d9d2c6;
+  --c-mute: #a69e91;
+  --c-faint: #8b8478;
+  --c-line: rgba(243, 238, 230, 0.09);
+  --c-line-strong: rgba(243, 238, 230, 0.2);
+  /* Seladon: terang, jadi teks di atasnya gelap (on-accent), bukan putih. */
+  --c-accent: #8fc5ad;
+  --c-accent-soft: #a6d4bf;
+  --c-accent-strong: #b3dcc9;
+  --c-on-accent: #0d0c0b;
+  --c-secondary: #27241f;
+  --c-secondary-deep: #151412;
+  --c-ring: #f3eee6;
+  --c-ok: #9cc87e;
+  --c-warn: #e3b25a;
+  --c-bad: #e5654c;
 }
 
 @layer base {
@@ -73,20 +67,52 @@
     color: var(--c-ink);
   }
 
-  body {
-    font-family: var(--font-sans);
-    overflow-x: hidden;
-    -webkit-tap-highlight-color: transparent;
-    -webkit-touch-callout: none;
+  html {
+    scroll-behavior: smooth;
   }
 
-  * {
-    -webkit-overflow-scrolling: touch;
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Instrument Serif hanya punya satu bobot: cegah bold sintetis dari
+   * utilitas font-bold lama, sehingga semua h1/h2 tampil serif reguler. */
+  h1,
+  h2 {
+    font-family: var(--font-serif), ui-serif, Georgia, serif;
+    font-synthesis: none;
+    letter-spacing: -0.005em;
+  }
+
+  button,
+  [role='button'],
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 0;
+  }
+
+  ::selection {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
   }
 
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-track {
@@ -94,29 +120,55 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--c-elevated);
-    border: 1px solid var(--c-line);
+    background: var(--c-alt);
     border-radius: 999px;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--c-alt);
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Kartu/radius ala Netflix: sudut kecil, tidak bulat tebal.
- * .nf-fade: gradasi bawah hero melebur ke kanvas. */
-@utility nf-hero-fade {
-  background:
-    linear-gradient(to top, var(--c-canvas) 0%, transparent 55%),
-    linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, transparent 30%);
+@keyframes heroIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-/* Nomor Top 10 ala Netflix: isi gelap dengan kontur abu. */
+/* Gradasi hero netral hangat: melebur ke kanvas di bawah, gelap di kiri. */
+@utility nf-hero-fade {
+  background:
+    linear-gradient(to top, var(--c-canvas) 0%, rgba(13, 12, 11, 0.6) 32%, transparent 62%),
+    linear-gradient(to right, rgba(13, 12, 11, 0.92) 0%, rgba(13, 12, 11, 0.5) 48%, transparent 100%),
+    linear-gradient(to bottom, rgba(13, 12, 11, 0.7) 0%, transparent 26%);
+}
+
+/* Baris full-bleed yang tepi kirinya sejajar dengan kontainer max-w-7xl. */
+@utility row-gutter {
+  --row-gutter: max(1rem, calc((100% - 80rem) / 2 + 1.5rem));
+  padding-inline: var(--row-gutter);
+  scroll-padding-inline: var(--row-gutter);
+  @media (width < 40rem) {
+    --row-gutter: 1rem;
+  }
+}
+
+/* Nomor Top 10: serif berkontur tipis. */
 @utility nf-rank-number {
   color: var(--c-canvas);
-  -webkit-text-stroke: 4px #595959;
+  -webkit-text-stroke: 2px #8b8478;
   paint-order: stroke fill;
 }
 

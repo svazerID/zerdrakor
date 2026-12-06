@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { Play, Info, Bookmark, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, Bookmark, Check, ChevronLeft, ChevronRight, Pause, Star } from 'lucide-react';
 import { Drakor } from '@/types/donghua';
 import { useWatchlist } from '@/context/watchlist-context';
 
@@ -10,65 +10,69 @@ interface HeroSpotlightProps {
   featuredList: Drakor[];
 }
 
-// Hero ala Netflix: full-bleed edge-to-edge, ditarik ke atas melewati
-// padding main agar navbar transparan menimpanya, gradasi melebur ke
-// kanvas, konten di kiri-bawah dengan tombol Putar / Info dua warna.
+const SLIDE_MS = 8000;
+
+// Hero-Centric (ui-ux-pro-max): full-bleed, satu CTA utama warna aksen,
+// navbar transparan menimpanya. Rotasi otomatis wajib bisa dijeda dan
+// berhenti saat hover/fokus atau prefers-reduced-motion.
 export function HeroSpotlight({ featuredList }: HeroSpotlightProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
 
-  // Touch and drag coordinates for swipe support
   const touchStartXRef = useRef<number>(0);
   const touchStartYRef = useRef<number>(0);
   const mouseStartXRef = useRef<number | null>(null);
   const isDraggingRef = useRef<boolean>(false);
 
+  const count = featuredList.length;
+
   const nextSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % featuredList.length);
-  }, [featuredList.length]);
+    setCurrentIndex((prev) => (prev + 1) % count);
+  }, [count]);
 
   const prevSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + featuredList.length) % featuredList.length);
-  }, [featuredList.length]);
+    setCurrentIndex((prev) => (prev - 1 + count) % count);
+  }, [count]);
 
-  // Auto-advance every 8 seconds
   useEffect(() => {
-    if (featuredList.length <= 1) return;
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 8000);
-    return () => clearInterval(interval);
-  }, [featuredList.length, nextSlide]);
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
-  if (!featuredList || featuredList.length === 0) return null;
+  const autoplay = count > 1 && !userPaused && !interacting && !reducedMotion;
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const id = setInterval(nextSlide, SLIDE_MS);
+    return () => clearInterval(id);
+  }, [autoplay, nextSlide]);
+
+  if (!featuredList || count === 0) return null;
 
   const current = featuredList[currentIndex];
   const coverImage = current.posterUrl || current.bannerUrl;
   const inWatchlist = isInWatchlist(current.id);
 
-  // Touch Swipe Handlers (Swipe pake tangan)
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartXRef.current = e.touches[0].clientX;
     touchStartYRef.current = e.touches[0].clientY;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    const endX = e.changedTouches[0].clientX;
-    const endY = e.changedTouches[0].clientY;
-    const deltaX = endX - touchStartXRef.current;
-    const deltaY = endY - touchStartYRef.current;
-
-    // Trigger if horizontal swipe is dominant and exceeds 40px
+    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
+    const deltaY = e.changedTouches[0].clientY - touchStartYRef.current;
     if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
-      if (deltaX < 0) {
-        nextSlide();
-      } else {
-        prevSlide();
-      }
+      if (deltaX < 0) nextSlide();
+      else prevSlide();
     }
   };
 
-  // Mouse drag handlers for desktop swipe
   const handleMouseDown = (e: React.MouseEvent) => {
     const target = e.target as HTMLElement;
     if (target.closest('button') || target.closest('a') || target.closest('input')) return;
@@ -80,11 +84,8 @@ export function HeroSpotlight({ featuredList }: HeroSpotlightProps) {
     if (!isDraggingRef.current || mouseStartXRef.current === null) return;
     const deltaX = e.clientX - mouseStartXRef.current;
     if (Math.abs(deltaX) > 50) {
-      if (deltaX < 0) {
-        nextSlide();
-      } else {
-        prevSlide();
-      }
+      if (deltaX < 0) nextSlide();
+      else prevSlide();
     }
     isDraggingRef.current = false;
     mouseStartXRef.current = null;
@@ -92,136 +93,166 @@ export function HeroSpotlight({ featuredList }: HeroSpotlightProps) {
 
   return (
     <section
+      aria-roledescription="carousel"
+      aria-label="Drakor unggulan"
       className="relative w-full select-none touch-pan-y -mt-18 sm:-mt-24"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onMouseDown={handleMouseDown}
       onMouseUp={handleMouseUp}
+      onMouseEnter={() => setInteracting(true)}
+      onMouseLeave={() => setInteracting(false)}
+      onFocus={() => setInteracting(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setInteracting(false);
+      }}
     >
-      {/* Full-bleed backdrop: cover image + fade gradasi ala Netflix */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden bg-surface">
         <img
+          key={current.id}
           src={coverImage}
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover object-top scale-105 transition-all duration-700 ease-out"
+          className="w-full h-full object-cover object-top motion-safe:animate-[heroIn_600ms_ease-out]"
           referrerPolicy="no-referrer"
           draggable={false}
+          fetchPriority="high"
         />
         <div className="absolute inset-0 nf-hero-fade" />
       </div>
 
-      {/* Main Content Body: kiri-bawah ala Netflix */}
-      <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 flex flex-col justify-end min-h-[520px] sm:min-h-[560px] lg:min-h-[640px] pt-18 sm:pt-24">
-        <div className="max-w-2xl pb-14 sm:pb-16">
-          {/* Baris kategori + rating ala Netflix */}
-          <div className="flex items-center gap-2.5 mb-3 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-accent">
-              <span className="w-1.5 h-1.5 rounded-sm bg-accent" />
-              Spotlight #{currentIndex + 1}
-            </span>
-            <span className="rounded-sm px-2 py-0.5 text-[11px] sm:text-xs font-semibold bg-white/15 text-white backdrop-blur-sm">
-              {current.network || current.genres[0] || 'Drakor'}
-            </span>
-            <span className="rounded-sm px-2 py-0.5 text-[11px] sm:text-xs font-semibold bg-ok/20 text-ok border border-ok/40">
-              Sub Indo HD
-            </span>
-          </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 flex flex-col justify-end min-h-[540px] sm:min-h-[580px] lg:min-h-[660px] pt-18 sm:pt-24">
+        <div
+          className="max-w-2xl pb-20 sm:pb-20"
+          aria-live={autoplay ? 'off' : 'polite'}
+          aria-atomic="true"
+        >
+          <p className="flex items-center gap-x-2.5 gap-y-1 flex-wrap text-sm text-sub mb-3">
+            {[
+              current.network || current.genres[0],
+              current.releaseYear || null,
+              current.type === 'movie' ? 'Film' : current.latestEpisode ? `${current.latestEpisode} episode` : null,
+            ]
+              .filter(Boolean)
+              .map((part, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <span className="text-faint" aria-hidden="true">/</span>}
+                  <span>{part}</span>
+                </React.Fragment>
+              ))}
+            {current.rating > 0 && (
+              <>
+                <span className="text-faint" aria-hidden="true">/</span>
+                <span className="inline-flex items-center gap-1 text-warn tabular-nums">
+                  <Star className="w-3.5 h-3.5 fill-warn" aria-hidden="true" />
+                  {current.rating}
+                </span>
+              </>
+            )}
+          </p>
 
-          {/* Drama Title */}
-          <h1
-            className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.05] line-clamp-2 drop-shadow-[0_3px_10px_rgba(0,0,0,0.8)]"
-            key={current.id}
-          >
+          <h1 className="font-display text-5xl sm:text-6xl lg:text-[84px] text-ink leading-[0.95] line-clamp-2 [text-wrap:balance]">
             {current.title}
           </h1>
 
-          {/* Hangul / Romanized Title */}
-          <p className="text-xs sm:text-sm text-white/70 font-medium mt-2 drop-shadow">
-            {current.hangulTitle} {current.romanizedTitle ? `· ${current.romanizedTitle}` : ''}
-          </p>
+          {(current.hangulTitle || current.romanizedTitle) && (
+            <p className="font-display italic text-lg sm:text-xl text-mute mt-2">
+              {current.hangulTitle} {current.romanizedTitle ? `· ${current.romanizedTitle}` : ''}
+            </p>
+          )}
 
-          {/* Synopsis */}
-          <p className="text-sm sm:text-base text-white/85 mt-3 line-clamp-2 sm:line-clamp-3 max-w-xl leading-relaxed drop-shadow">
+          <p className="text-[15px] sm:text-base text-sub mt-4 line-clamp-2 sm:line-clamp-3 max-w-xl leading-relaxed">
             {current.synopsis}
           </p>
 
-          {/* Biaya di depan, ala "Starts at $8.99. Cancel anytime." */}
-          <p className="text-sm sm:text-base font-semibold text-white mt-4 drop-shadow">
-            Gratis. Tanpa daftar, tanpa langganan.
-          </p>
-
-          {/* Action Buttons Row ala Netflix: Putar (putih) + Info (abu) */}
-          <div className="flex items-center gap-3 mt-4 flex-wrap">
+          <div className="flex items-center gap-2.5 mt-6 flex-wrap">
             <Link
               href={`/watch/${current.slug}/${current.latestEpisode || 1}`}
-              className="flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-md bg-white hover:bg-white/80 active:scale-95 text-black font-bold text-xs sm:text-base transition-all shadow-lg"
+              className="inline-flex items-center gap-2 h-12 pl-5 pr-6 rounded-md bg-accent hover:bg-accent-strong active:translate-y-px text-on-accent font-semibold text-[15px] transition-colors duration-150"
             >
-              <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-black" />
-              <span>Tonton Sekarang</span>
+              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+              Tonton
+              {current.type !== 'movie' && current.latestEpisode ? (
+                <span className="font-normal opacity-70">Ep {current.latestEpisode}</span>
+              ) : null}
             </Link>
 
             <Link
               href={`/donghua/${current.slug}`}
-              className="flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-md bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white font-bold text-xs sm:text-base transition-all"
+              className="inline-flex items-center h-12 px-5 rounded-md border border-line-strong hover:border-ink/60 hover:bg-white/5 text-ink font-medium text-[15px] transition-colors duration-150"
             >
-              <Info className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span>Info Selengkapnya</span>
+              Detail
             </Link>
 
             <button
               onClick={() => toggleWatchlist(current.id)}
-              aria-label={inWatchlist ? 'Hapus dari Watchlist' : 'Tambah ke Watchlist'}
+              aria-pressed={inWatchlist}
+              aria-label={inWatchlist ? 'Hapus dari Watchlist' : 'Simpan ke Watchlist'}
               title={inWatchlist ? 'Tersimpan di Watchlist' : 'Simpan ke Watchlist'}
-              className={`p-2.5 sm:p-3 rounded-full border transition-all flex items-center justify-center cursor-pointer ${
+              className={`w-12 h-12 rounded-md border transition-colors duration-150 flex items-center justify-center ${
                 inWatchlist
-                  ? 'bg-accent border-accent text-white'
-                  : 'bg-black/40 border-white/40 text-white hover:bg-black/60'
+                  ? 'border-accent text-accent'
+                  : 'border-line-strong text-ink hover:border-ink/60 hover:bg-white/5'
               }`}
             >
               {inWatchlist ? (
-                <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
+                <Check className="w-5 h-5" aria-hidden="true" />
               ) : (
-                <Bookmark className="w-4 h-4 sm:w-5 sm:h-5" />
+                <Bookmark className="w-5 h-5" aria-hidden="true" />
               )}
             </button>
           </div>
+
+          <p className="text-xs text-faint mt-4">Gratis, subtitle Indonesia. Tanpa daftar, tanpa langganan.</p>
         </div>
 
-        {/* Kontrol slide: indikator kiri, panah kanan */}
-        <div className="absolute bottom-4 right-3 sm:right-6 flex items-center gap-3">
-          <div className="flex items-center gap-1.5">
-            {featuredList.map((_, idx) => (
+        {count > 1 && (
+          <div className="absolute bottom-3 left-4 right-4 sm:left-auto sm:right-6 flex items-center justify-between sm:justify-end gap-3">
+            <div className="flex items-center" role="group" aria-label="Pilih slide">
+              {featuredList.map((item, idx) => (
+                <button
+                  key={item.id}
+                  onClick={() => setCurrentIndex(idx)}
+                  aria-label={`Slide ${idx + 1}: ${item.title}`}
+                  aria-current={idx === currentIndex ? 'true' : undefined}
+                  className="group/dot h-11 min-w-11 flex items-center justify-center"
+                >
+                  <span
+                    className={`block h-0.5 transition-all duration-300 ${
+                      idx === currentIndex ? 'w-8 bg-ink' : 'w-4 bg-ink/30 group-hover/dot:bg-ink/60'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+            <span className="hidden sm:inline text-xs tabular-nums text-mute" aria-hidden="true">
+              {String(currentIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+            </span>
+            <div className="flex items-center">
               <button
-                key={idx}
-                onClick={() => setCurrentIndex(idx)}
-                className={`transition-all cursor-pointer ${
-                  idx === currentIndex
-                    ? 'w-6 h-1 rounded-full bg-accent'
-                    : 'w-2 h-1 rounded-full bg-white/40 hover:bg-white/70'
-                }`}
-                aria-label={`Slide ke ${idx + 1}`}
-                title={`Slide ${idx + 1}`}
-              />
-            ))}
+                onClick={() => setUserPaused((p) => !p)}
+                aria-label={userPaused ? 'Lanjutkan rotasi slide' : 'Jeda rotasi slide'}
+                className="w-11 h-11 text-sub hover:text-ink transition-colors flex items-center justify-center"
+              >
+                {userPaused ? <Play className="w-4 h-4 fill-current" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
+              </button>
+              <button
+                onClick={prevSlide}
+                aria-label="Slide sebelumnya"
+                className="hidden sm:flex w-11 h-11 text-sub hover:text-ink transition-colors items-center justify-center"
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+              <button
+                onClick={nextSlide}
+                aria-label="Slide berikutnya"
+                className="hidden sm:flex w-11 h-11 text-sub hover:text-ink transition-colors items-center justify-center"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
-          <div className="hidden sm:flex items-center gap-1.5">
-            <button
-              onClick={prevSlide}
-              aria-label="Slide sebelumnya"
-              className="w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 border border-white/30 text-white transition-all cursor-pointer active:scale-95 flex items-center justify-center"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              onClick={nextSlide}
-              aria-label="Slide berikutnya"
-              className="w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 border border-white/30 text-white transition-all cursor-pointer active:scale-95 flex items-center justify-center"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

@@ -42,7 +42,7 @@ export default function RankingPage() {
   const restRankings = rankings.slice(3);
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       {/* Title */}
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
@@ -53,7 +53,7 @@ export default function RankingPage() {
             Papan Peringkat Resmi Drakor
           </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
           Peringkat Drama Korea Terpopuler
         </h1>
         <p className="text-sm text-mute mt-1 max-w-2xl">
@@ -73,8 +73,8 @@ export default function RankingPage() {
             onClick={() => setPeriod(p)}
             className={`flex-1 py-2.5 px-4 rounded-md text-xs sm:text-sm font-semibold transition-all text-center whitespace-nowrap ${
               period === p
-                ? 'bg-accent text-white font-bold shadow-md shadow-accent/20'
-                : 'text-mute hover:text-white hover:bg-line/40'
+                ? 'bg-accent text-on-accent font-bold'
+                : 'text-mute hover:text-ink hover:bg-line/40'
             }`}
           >
             {periodLabels[p]}
@@ -111,7 +111,7 @@ export default function RankingPage() {
                       ? 'bg-warn text-canvas ring-2 ring-warn'
                       : isSilver
                       ? 'bg-sub text-elevated ring-2 ring-sub'
-                      : 'bg-warn text-white ring-2 ring-warn'
+                      : 'bg-warn text-ink ring-2 ring-warn'
                   }`}
                 >
                   #{item.rank}
@@ -135,12 +135,12 @@ export default function RankingPage() {
                 </div>
 
                 <div className="min-w-0">
-                  <span className="text-[10px] font-semibold text-accent-soft uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-accent-soft uppercase tracking-wider">
                     {drama.network} · {drama.type === 'movie' ? 'Film' : `Ep ${drama.latestEpisode}`}
                   </span>
                   <Link
                     href={`/donghua/${drama.slug}`}
-                    className="font-bold text-base text-white hover:text-accent-soft transition-colors block line-clamp-1 mt-0.5"
+                    className="font-bold text-base text-ink hover:text-accent-soft transition-colors block line-clamp-1 mt-0.5"
                   >
                     {drama.title}
                   </Link>
@@ -159,7 +159,7 @@ export default function RankingPage() {
               {/* Action Button */}
               <Link
                 href={`/watch/${drama.slug}/${drama.latestEpisode || 1}`}
-                className="w-full py-2.5 rounded-md bg-accent hover:bg-accent text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Tonton Episode {drama.latestEpisode || 1}</span>
@@ -235,12 +235,12 @@ export default function RankingPage() {
                       <div className="text-xs font-semibold text-sub">
                         {formatViews(item.viewCount)}
                       </div>
-                      <span className="text-[10px] text-mute">tayangan</span>
+                      <span className="text-xs text-mute">tayangan</span>
                     </div>
 
                     <Link
                       href={`/donghua/${drama.slug}`}
-                      className="px-3.5 py-1.5 rounded-lg bg-line hover:bg-accent hover:text-white text-sub text-xs font-semibold transition-colors"
+                      className="px-3.5 py-1.5 rounded-lg bg-line hover:bg-accent hover:text-on-accent text-sub text-xs font-semibold transition-colors"
                     >
                       Detail
                     </Link>
