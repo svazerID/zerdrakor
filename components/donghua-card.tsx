@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Star, Bookmark, Play, Film, Check } from 'lucide-react';
+import { Star, Bookmark, Film, Check } from 'lucide-react';
 import { Drakor } from '@/types/donghua';
 import { useWatchlist } from '@/context/watchlist-context';
 
@@ -43,7 +43,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
         <Link
           href={`/donghua/${item.slug}`}
           aria-label={item.title}
-          className="relative block aspect-[2/3] w-full rounded-lg overflow-hidden bg-elevated ring-1 ring-line transition-transform duration-200 ease-out group-hover:-translate-y-1 group-hover:ring-white/25 group-focus-within:-translate-y-1"
+          className="relative block aspect-[2/3] w-full rounded-sm overflow-hidden bg-elevated ring-1 ring-line transition-transform duration-200 ease-out group-hover:-translate-y-1 group-hover:ring-line-strong group-focus-within:-translate-y-1"
         >
           {!imageError ? (
             <img
@@ -62,30 +62,20 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
             </div>
           )}
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" aria-hidden="true" />
 
           {rank !== undefined && (
-            <span className="absolute top-2 left-2 rounded-md bg-accent text-white text-xs font-bold px-2 py-0.5">
+            <span className="absolute top-2 left-2 rounded-sm bg-canvas/85 text-ink text-xs font-semibold tabular-nums px-1.5 py-0.5">
               #{rank}
             </span>
           )}
-
-          <span
-            className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200"
-            aria-hidden="true"
-          >
-            <span className="w-12 h-12 rounded-full bg-accent text-white flex items-center justify-center glow-accent">
-              <Play className="w-5 h-5 fill-white ml-0.5" />
-            </span>
-          </span>
-
           <span className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 text-xs font-semibold">
-            <span className="bg-black/75 text-white px-1.5 py-0.5 rounded-md inline-flex items-center gap-1">
+            <span className="bg-black/70 text-ink px-1.5 py-0.5 rounded-sm inline-flex items-center gap-1">
               {isMovie ? <Film className="w-3 h-3" aria-hidden="true" /> : null}
               {isMovie ? 'Film' : `Ep ${item.latestEpisode}`}
             </span>
             {item.rating > 0 && (
-              <span className="bg-black/75 text-white px-1.5 py-0.5 rounded-md inline-flex items-center gap-1">
+              <span className="bg-black/70 text-ink px-1.5 py-0.5 rounded-sm inline-flex items-center gap-1">
                 <Star className="w-3 h-3 fill-warn text-warn" aria-hidden="true" />
                 {item.rating}
               </span>
@@ -102,8 +92,8 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
           className="absolute top-0 right-0 w-11 h-11 flex items-center justify-center"
         >
           <span
-            className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-200 ${
-              inWatchlist ? 'bg-accent text-white' : 'bg-black/70 border border-white/25 text-white hover:bg-black/90'
+            className={`w-8 h-8 rounded-sm flex items-center justify-center transition-colors duration-200 ${
+              inWatchlist ? 'bg-accent text-on-accent' : 'bg-canvas/75 text-ink hover:bg-canvas'
             }`}
           >
             {inWatchlist ? <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
@@ -139,14 +129,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
         {showSynopsis && <p className="text-xs text-mute line-clamp-2 mt-1.5 leading-relaxed">{item.synopsis}</p>}
 
         {!row && item.genres.length > 0 && (
-          <div className="flex items-center gap-1 mt-2 overflow-hidden text-xs text-mute">
-            {item.genres.slice(0, 2).map((genre) => (
-              <span key={genre} className="px-2 py-0.5 rounded-full bg-elevated whitespace-nowrap">
-                {genre}
-              </span>
-            ))}
-            {item.genres.length > 2 && <span className="text-faint">+{item.genres.length - 2}</span>}
-          </div>
+          <p className="mt-1.5 text-xs text-faint line-clamp-1">{item.genres.slice(0, 3).join(', ')}</p>
         )}
       </div>
     </div>

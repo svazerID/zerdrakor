@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Heart, ShieldCheck, Play } from 'lucide-react';
+import { Heart, ShieldCheck } from 'lucide-react';
 
 // Footer ala Netflix: kanvas datar tanpa garis pembatas, wordmark merah,
 // link abu redup yang menyala saat hover, heading abu kecil uppercase.
@@ -17,12 +17,9 @@ export function Footer() {
       <div className="max-w-7xl mx-auto space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2 space-y-3">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="w-9 h-9 rounded-md bg-accent flex items-center justify-center">
-                <Play className="w-4 h-4 fill-white text-white" />
-              </span>
-              <span className="text-2xl font-black tracking-tighter leading-none text-accent">
-                ZERDRAKOR
+            <Link href="/" className="inline-block" aria-label="ZerDrakor, beranda">
+              <span className="font-display text-4xl leading-none text-ink">
+                Zer<span className="italic text-accent">drakor</span>
               </span>
             </Link>
             <p className="text-xs sm:text-sm text-mute max-w-md leading-relaxed">

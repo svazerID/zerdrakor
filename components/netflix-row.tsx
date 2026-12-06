@@ -40,19 +40,19 @@ export function NetflixRow({ title, subtitle, seeAllHref, seeAllLabel, children 
   };
 
   const arrowBase =
-    'absolute top-0 bottom-2 z-20 w-11 sm:w-12 bg-black/70 hover:bg-black/90 text-white transition-opacity duration-200 hidden md:flex items-center justify-center opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100';
+    'absolute top-0 bottom-2 z-20 w-11 sm:w-12 bg-canvas/85 hover:bg-canvas text-ink transition-opacity duration-200 hidden md:flex items-center justify-center opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100';
 
   return (
     <section className="group/row relative" aria-label={title}>
       <div className="flex items-end justify-between gap-3 mb-3 px-4 sm:px-6">
         <div className="min-w-0">
-          <h2 className="text-lg sm:text-xl font-semibold tracking-[-0.01em] text-ink">{title}</h2>
+          <h2 className="text-2xl sm:text-3xl text-ink leading-tight">{title}</h2>
           {subtitle && <p className="text-sm text-mute mt-0.5">{subtitle}</p>}
         </div>
         {seeAllHref && (
           <Link
             href={seeAllHref}
-            className="inline-flex items-center gap-1 min-h-11 text-sm font-medium text-accent-soft hover:text-white transition-colors shrink-0"
+            className="inline-flex items-center gap-1 min-h-11 text-sm text-mute hover:text-ink transition-colors shrink-0"
           >
             <span className="sm:hidden">Semua</span>
             <span className="hidden sm:inline">{seeAllLabel || 'Lihat Semua'}</span>

@@ -51,11 +51,11 @@ export function TopTenRow({ fallback }: TopTenRowProps) {
         >
           <span
             aria-hidden="true"
-            className="nf-rank-number font-display font-black leading-[0.8] select-none text-[96px] sm:text-[150px] lg:text-[175px] pl-1 -mr-2 sm:-mr-3 tracking-[-0.06em]"
+            className="nf-rank-number font-display leading-[0.78] select-none text-[110px] sm:text-[170px] lg:text-[200px] pl-1 -mr-1 sm:-mr-2 tracking-[-0.04em]"
           >
             {i + 1}
           </span>
-          <div className="relative z-10 h-full aspect-[3/4] rounded-md overflow-hidden bg-elevated transition-transform duration-300 group-hover:scale-[1.04] group-hover:shadow-xl group-hover:shadow-black/50">
+          <div className="relative z-10 h-full aspect-[3/4] rounded-sm overflow-hidden bg-elevated ring-1 ring-line transition-transform duration-200 group-hover:-translate-y-1">
             <img
               src={item.posterUrl}
               alt={item.title}

@@ -12,7 +12,7 @@ import { FaqAccordion } from '@/components/faq-accordion';
 import { ClosingCta } from '@/components/closing-cta';
 import { ContinueWatching } from '@/components/continue-watching';
 import Link from 'next/link';
-import { Compass } from 'lucide-react';
+
 
 export default function HomePage() {
   const [data, setData] = useState<HomeData | null>(null);
@@ -35,7 +35,7 @@ export default function HomePage() {
         <p className="text-sm text-mute mb-6">{error}.</p>
         <button
           onClick={() => window.location.reload()}
-          className="h-11 px-6 rounded-lg bg-accent hover:bg-accent-strong text-white font-semibold transition-colors"
+          className="h-11 px-6 rounded-lg bg-accent hover:bg-accent-strong text-on-accent font-semibold transition-colors"
         >
           Coba lagi
         </button>
@@ -110,26 +110,25 @@ export default function HomePage() {
       {/* 6. Telusuri Berdasarkan Genre */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="genre-heading">
         <div className="flex items-end justify-between gap-3 mb-3">
-          <h2 id="genre-heading" className="flex items-center gap-2 text-lg sm:text-xl font-semibold tracking-[-0.01em] text-ink">
-            <Compass className="w-5 h-5 text-accent-soft" aria-hidden="true" />
-            Telusuri Berdasarkan Genre
+          <h2 id="genre-heading" className="text-2xl sm:text-3xl text-ink leading-tight">
+            Telusuri genre
           </h2>
           <Link
             href="/katalog"
-            className="inline-flex items-center min-h-11 text-sm font-medium text-accent-soft hover:text-white transition-colors shrink-0"
+            className="inline-flex items-center min-h-11 text-sm text-mute hover:text-ink transition-colors shrink-0"
           >
             Semua Genre
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 border-t border-line-strong">
           {GENRES.map((genre) => (
             <Link
               key={genre.id}
               href={`/katalog?genre=${genre.slug}`}
-              className="p-4 rounded-xl panel-indigo hover:border-white/25 transition-colors duration-200 group"
+              className="group py-4 border-b border-line"
             >
-              <span className="block font-semibold text-sm text-ink group-hover:text-accent-soft transition-colors mb-1">
+              <span className="block font-display text-xl text-ink group-hover:text-accent transition-colors mb-1">
                 {genre.name}
               </span>
               <p className="text-xs text-mute line-clamp-2 leading-relaxed">{genre.description}</p>
