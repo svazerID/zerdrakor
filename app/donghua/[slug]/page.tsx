@@ -3,25 +3,11 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import {
-  Play,
-  Bookmark,
-  Check,
-  Star,
-  Film,
-  Tv,
-  Calendar,
-  Share2,
-  AlertCircle,
-  Eye,
-  Sparkles,
-  ArrowRight,
-  Clock,
-  Users,
-} from 'lucide-react';
+import { Play, Bookmark, Check, Star, Share2 } from 'lucide-react';
 import { fetchDetail, type DetailData } from '@/lib/client/live';
 import { useWatchlist } from '@/context/watchlist-context';
 import { DonghuaCard } from '@/components/donghua-card';
+import { EmptyState, btnPrimary, btnGhost } from '@/components/page-kit';
 import { formatViews } from '@/lib/utils';
 
 export default function DrakorDetailPage() {
@@ -29,6 +15,7 @@ export default function DrakorDetailPage() {
   const slug = params?.slug as string;
   const [drama, setDrama] = useState<DetailData | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const [showAllEpisodes, setShowAllEpisodes] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -47,36 +34,36 @@ export default function DrakorDetailPage() {
 
   if (!drama && !notFound) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center text-mute text-sm">
-        Memuat detail live...
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-24 sm:pt-32 pb-16" aria-busy="true">
+        <div className="h-12 w-2/3 max-w-xl bg-elevated rounded-sm animate-pulse" />
+        <div className="h-4 w-1/3 max-w-xs bg-elevated rounded-sm mt-4" />
+        <div className="h-24 max-w-2xl bg-elevated/60 rounded-sm mt-8" />
+        <span className="sr-only">Memuat detail drama…</span>
       </div>
     );
   }
 
-  // 404 Not Found State
   if (!drama) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center">
-        <div className="w-16 h-16 rounded-full bg-accent/10 border border-accent/20 text-accent-soft flex items-center justify-center mx-auto mb-4">
-          <AlertCircle className="w-8 h-8" />
-        </div>
-        <h1 className="text-2xl font-bold text-ink mb-2">Drama Korea Tidak Ditemukan</h1>
-        <p className="text-sm text-mute mb-6">
-          Judul atau slug drama yang Anda cari tidak terdaftar di katalog DrakorNusa.
-        </p>
-        <Link
-          href="/katalog"
-          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs transition-colors inline-flex items-center gap-2"
-        >
-          <span>Kembali ke Katalog Drakor</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6">
+        <EmptyState
+          title="Drama tidak ditemukan."
+          body="Judul ini tidak ada di katalog atau tautannya sudah berubah."
+          action={
+            <Link href="/katalog" className={btnGhost}>
+              Kembali ke katalog
+            </Link>
+          }
+        />
       </div>
     );
   }
 
   const inWatchlist = isInWatchlist(drama.id);
   const relatedList = drama.related || [];
+  const episodes = drama.episodes || [];
+  const visibleEpisodes = showAllEpisodes ? episodes : episodes.slice(0, 24);
+  const startEp = drama.latestEpisode || 1;
 
   const handleShare = () => {
     if (typeof window !== 'undefined') {
@@ -86,254 +73,169 @@ export default function DrakorDetailPage() {
     }
   };
 
+  // Judul alternatif sering sama persis dengan judul utama; jangan diulang.
+  const altTitle = [drama.hangulTitle, drama.romanizedTitle]
+    .filter((t, i, arr) => t && t.toLowerCase() !== drama.title.toLowerCase() && arr.indexOf(t) === i)
+    .join(' · ');
+
+  const actions = (
+    <>
+      <Link href={`/watch/${drama.slug}/${startEp}`} className={`${btnPrimary} h-12 px-6`}>
+        <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+        {drama.type === 'movie' ? 'Tonton film' : `Tonton Ep ${startEp}`}
+      </Link>
+      <button
+        onClick={() => toggleWatchlist(drama.id)}
+        aria-pressed={inWatchlist}
+        className={`${btnGhost} h-12 ${inWatchlist ? 'text-accent border-accent hover:border-accent' : ''}`}
+      >
+        {inWatchlist ? <Check className="w-4 h-4" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
+        {inWatchlist ? 'Tersimpan' : 'Simpan'}
+      </button>
+      <button onClick={handleShare} className="h-12 px-3 inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors">
+        <Share2 className="w-4 h-4" aria-hidden="true" />
+        {copiedShare ? 'Tautan disalin' : 'Bagikan'}
+      </button>
+    </>
+  );
+
+  const facts: Array<[string, React.ReactNode]> = [
+    ['Jaringan', drama.network],
+    ['Status', drama.status === 'ongoing' ? <span className="text-accent">Sedang tayang</span> : 'Tamat'],
+    ['Tahun', drama.releaseYear],
+    ['Episode', drama.type === 'movie' ? 'Film' : drama.totalEpisodes || episodes.length || null],
+    ['Sutradara', drama.director],
+    ['Jadwal', drama.broadcastSchedule],
+    ['Subtitle', drama.subtitleLanguages?.join(', ')],
+    ['Ditonton', drama.views ? formatViews(drama.views) : null],
+  ];
+
   return (
     <div className="w-full">
-      {/* Backdrop Header with Banner */}
-      <div className="relative w-full h-[320px] sm:h-[400px] overflow-hidden bg-canvas">
-        <img
-          src={drama.bannerUrl || drama.posterUrl}
-          alt={drama.title}
-          className="w-full h-full object-cover filter brightness-75 blur-xs scale-105"
-          referrerPolicy="no-referrer"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/70 to-transparent" />
+      {/* Backdrop: gambar asli, bukan blur, melebur ke kanvas */}
+      <div className="relative w-full h-[260px] sm:h-[420px] overflow-hidden bg-canvas" aria-hidden="true">
+        <img src={drama.bannerUrl || drama.posterUrl} alt="" className="w-full h-full object-cover object-top opacity-60" referrerPolicy="no-referrer" />
+        <div className="absolute inset-0 nf-hero-fade" />
       </div>
 
-      {/* Main Content Layout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 -mt-40 sm:-mt-52 relative z-10 pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          {/* Left Column: Poster & Quick CTAs */}
-          <div className="md:col-span-4 lg:col-span-3 flex flex-col items-center md:items-start">
-            <div className="w-56 sm:w-64 md:w-full aspect-[3/4] rounded-lg overflow-hidden bg-elevated border-2 border-line-strong/80 shadow-2xl relative">
-              <img
-                src={drama.posterUrl}
-                alt={drama.title}
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-black/75 text-xs font-semibold text-ink">
-                {drama.type === 'movie' ? 'Film Korea' : `${drama.totalEpisodes} Episode`}
-              </div>
-              <div className="absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-black/75 text-xs font-semibold text-accent-soft">
-                Sub Indo
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="w-full mt-4 space-y-2.5">
-              <Link
-                href={`/watch/${drama.slug}/${drama.latestEpisode || 1}`}
-                className="w-full py-3 px-4 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-bold text-sm flex items-center justify-center gap-2 transition-all"
-              >
-                <Play className="w-4 h-4 fill-current" />
-                <span>Mulai Nonton Ep {drama.latestEpisode || 1}</span>
-              </Link>
-
-              <button
-                onClick={() => toggleWatchlist(drama.id)}
-                className={`w-full py-2.5 px-4 rounded-md font-semibold text-xs flex items-center justify-center gap-2 transition-all border ${
-                  inWatchlist
-                    ? 'bg-ok/20 text-ok border-ok/80'
-                    : 'bg-elevated hover:bg-line text-sub border-line'
-                }`}
-              >
-                {inWatchlist ? (
-                  <>
-                    <Check className="w-4 h-4 text-ok stroke-[2.5]" />
-                    <span>Tersimpan di Watchlist</span>
-                  </>
-                ) : (
-                  <>
-                    <Bookmark className="w-4 h-4" />
-                    <span>Tambah ke Watchlist</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                onClick={handleShare}
-                className="w-full py-2 px-4 rounded-md bg-elevated/60 hover:bg-line/80 text-mute hover:text-ink border border-line text-xs font-medium flex items-center justify-center gap-2 transition-colors"
-              >
-                <Share2 className="w-3.5 h-3.5" />
-                <span>{copiedShare ? 'Tautan Disalin!' : 'Bagikan Drama'}</span>
-              </button>
-            </div>
-
-            {/* Quick Metadata Box */}
-            <div className="w-full mt-6 bg-surface border border-line/80 rounded-md p-4 text-xs space-y-2.5">
-              <div className="flex justify-between py-1 border-b border-line/60">
-                <span className="text-mute">Jaringan / Network</span>
-                <span className="font-semibold text-accent-soft">{drama.network}</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-line/60">
-                <span className="text-mute">Status Tayang</span>
-                <span
-                  className={`font-semibold capitalize ${
-                    drama.status === 'ongoing' ? 'text-ok' : 'text-warn'
-                  }`}
-                >
-                  {drama.status === 'ongoing' ? 'Sedang Tayang' : 'Tamat'}
-                </span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-line/60">
-                <span className="text-mute">Tahun Rilis</span>
-                <span className="font-semibold text-sub">{drama.releaseYear}</span>
-              </div>
-              {drama.director && (
-                <div className="flex justify-between py-1 border-b border-line/60">
-                  <span className="text-mute">Sutradara</span>
-                  <span className="font-semibold text-sub text-right">{drama.director}</span>
-                </div>
-              )}
-              {drama.broadcastSchedule && (
-                <div className="flex justify-between py-1 border-b border-line/60">
-                  <span className="text-mute">Jadwal Siaran</span>
-                  <span className="font-semibold text-sub text-right">{drama.broadcastSchedule}</span>
-                </div>
-              )}
-              <div className="flex justify-between py-1 border-b border-line/60">
-                <span className="text-mute">Subtitle</span>
-                <span className="font-semibold text-accent-soft">
-                  {drama.subtitleLanguages.join(', ')}
-                </span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span className="text-mute">Total Tayangan</span>
-                <span className="font-semibold text-sub">{formatViews(drama.views)}</span>
-              </div>
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 -mt-36 sm:-mt-56 relative z-10 pb-16">
+        <div className="grid grid-cols-[96px_1fr] sm:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr] gap-x-5 sm:gap-x-10 gap-y-8">
+          <div className="aspect-[2/3] rounded-sm overflow-hidden bg-elevated ring-1 ring-line-strong self-start">
+            <img src={drama.posterUrl} alt={`Poster ${drama.title}`} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
           </div>
 
-          {/* Right Column: Title, Cast, Synopsis, Episodes, & Related */}
-          <div className="md:col-span-8 lg:col-span-9 space-y-8">
-            {/* Main Header Info */}
-            <div>
-              <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="text-xs font-semibold text-accent-soft flex items-center gap-1">
-                  {drama.type === 'movie' ? <Film className="w-3.5 h-3.5" /> : <Tv className="w-3.5 h-3.5" />}
-                  {drama.type === 'movie' ? 'Film Korea (K-Movie)' : `Serial ${drama.network}`}
-                </span>
-                <span className="text-faint">·</span>
-                <span className="text-xs text-warn font-bold flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 fill-warn" />
-                  {drama.rating} / 10
-                </span>
-                <span className="text-faint">·</span>
-                <span className="text-xs text-mute">{formatViews(drama.views)} ditonton</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl md:text-6xl text-ink leading-[1.02]">
-                {drama.title}
-              </h1>
-
-              <p className="text-base sm:text-lg text-accent-soft font-semibold mt-1">
-                {drama.hangulTitle} {drama.romanizedTitle ? `(${drama.romanizedTitle})` : ''}
-              </p>
-
-              {/* Cast Members */}
-              {drama.cast && drama.cast.length > 0 && (
-                <div className="mt-3 flex items-start gap-2 text-xs">
-                  <Users className="w-4 h-4 text-accent-soft shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-mute">Pemeran: </span>
-                    <span className="font-semibold text-sub">
-                      {drama.cast.join(' · ')}
-                    </span>
-                  </div>
-                </div>
+          <div className="min-w-0 self-end">
+            <p className="text-sm text-sub flex flex-wrap gap-x-2 tabular-nums">
+              <span>{drama.type === 'movie' ? 'Film' : 'Serial'}</span>
+              {drama.network && (
+                <>
+                  <span className="text-faint" aria-hidden="true">/</span>
+                  <span>{drama.network}</span>
+                </>
               )}
-
-              {/* Genre Badges */}
-              <div className="flex items-center gap-2 mt-4 flex-wrap">
-                {drama.genres.map((genre) => (
-                  <Link
-                    key={genre}
-                    href={`/katalog?genre=${genre.toLowerCase()}`}
-                    className="text-xs bg-line/90 hover:bg-line-strong text-sub hover:text-ink px-2.5 py-1 rounded-lg border border-line-strong/60 transition-colors"
-                  >
-                    {genre}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Synopsis Section */}
-            <div className="bg-surface border border-line rounded-lg p-5 sm:p-6">
-              <h3 className="text-base font-bold text-ink mb-2 flex items-center gap-2">
-                <span>Sinopsis Cerita</span>
-              </h3>
-              <p className="text-sm text-sub leading-relaxed whitespace-pre-line">
-                {drama.synopsis}
-              </p>
-            </div>
-
-            {/* Episodes List Section */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-ink flex items-center gap-2">
-                  <Play className="w-4 h-4 text-accent-soft" />
-                  <span>Daftar Episode Drama</span>
-                  <span className="text-xs font-normal text-mute">
-                    ({drama.episodes?.length || 0} episode tersedia)
+              {drama.releaseYear ? (
+                <>
+                  <span className="text-faint" aria-hidden="true">/</span>
+                  <span>{drama.releaseYear}</span>
+                </>
+              ) : null}
+              {drama.rating > 0 && (
+                <>
+                  <span className="text-faint" aria-hidden="true">/</span>
+                  <span className="inline-flex items-center gap-1 text-warn">
+                    <Star className="w-3.5 h-3.5 fill-warn" aria-hidden="true" />
+                    {drama.rating}
                   </span>
-                </h3>
-                <span className="text-xs text-mute">Subtitle Indonesia (server HD/SD/ENG dari sumber)</span>
+                </>
+              )}
+            </p>
+            <h1 className="font-display text-3xl sm:text-6xl lg:text-7xl text-ink leading-[0.95] mt-2 [text-wrap:balance]">{drama.title}</h1>
+            {altTitle && <p className="font-display italic text-lg sm:text-2xl text-mute mt-2">{altTitle}</p>}
+            <div className="hidden sm:flex items-center gap-2.5 flex-wrap mt-8">{actions}</div>
+          </div>
+
+          <div className="col-span-2 sm:col-span-1 sm:col-start-2 space-y-12 min-w-0">
+            <div className="flex sm:hidden items-center gap-2.5 flex-wrap -mt-2">{actions}</div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-x-12 gap-y-10">
+              <div>
+                <p className="text-[17px] text-sub leading-[1.7] whitespace-pre-line max-w-[65ch]">{drama.synopsis}</p>
+                {drama.cast?.length ? (
+                  <p className="text-sm text-mute mt-5">
+                    Pemeran <span className="text-sub">{drama.cast.join(', ')}</span>
+                  </p>
+                ) : null}
+                {drama.genres?.length ? (
+                  <p className="text-sm mt-2 flex flex-wrap gap-x-3">
+                    {drama.genres.map((genre) => (
+                      <Link key={genre} href={`/katalog?genre=${genre.toLowerCase()}`} className="text-mute hover:text-accent underline underline-offset-4 decoration-line-strong">
+                        {genre}
+                      </Link>
+                    ))}
+                  </p>
+                ) : null}
               </div>
 
-              {drama.episodes && drama.episodes.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {drama.episodes.map((ep) => (
-                    <Link
-                      key={ep.id}
-                      href={`/watch/${drama.slug}/${ep.episodeNumber}`}
-                      className="flex items-center justify-between p-3.5 rounded-md bg-elevated/60 border border-line/80 hover:border-accent-soft/40 hover:bg-elevated transition-all group"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-lg bg-line group-hover:bg-accent group-hover:text-on-accent text-accent-soft flex items-center justify-center shrink-0 transition-colors">
-                          <Play className="w-4 h-4 fill-current ml-0.5" />
-                        </div>
-                        <div className="min-w-0">
-                          <h4 className="text-xs sm:text-sm font-semibold text-sub group-hover:text-accent-soft transition-colors truncate">
-                            Episode {ep.episodeNumber}
-                          </h4>
-                          <p className="text-xs text-mute truncate mt-0.5">
-                            {ep.title}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="text-right shrink-0 pl-2 text-xs text-mute">
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {ep.duration}
-                        </span>
-                      </div>
-                    </Link>
+              <dl className="text-sm border-t border-line-strong">
+                {facts
+                  .filter(([, v]) => v !== null && v !== undefined && v !== '')
+                  .map(([k, v]) => (
+                    <div key={k} className="flex justify-between gap-4 py-2.5 border-b border-line">
+                      <dt className="text-mute">{k}</dt>
+                      <dd className="text-ink text-right">{v}</dd>
+                    </div>
                   ))}
-                </div>
-              ) : (
-                <div className="p-8 text-center bg-elevated/40 rounded-md border border-line">
-                  <p className="text-xs text-mute">Episode belum tersedia untuk drama ini.</p>
-                </div>
-              )}
+              </dl>
             </div>
 
-            {/* Related K-Drama Recommendations */}
-            {relatedList.length > 0 && (
-              <div className="pt-6 border-t border-line">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-accent-soft" />
-                    <h3 className="text-lg font-bold text-ink">Rekomendasi Drama Serupa</h3>
-                  </div>
-                </div>
+            <section aria-labelledby="ep-heading">
+              <div className="flex items-baseline justify-between gap-4 border-b border-line-strong pb-3 mb-1">
+                <h2 id="ep-heading" className="font-display text-3xl text-ink">
+                  Episode
+                </h2>
+                <span className="text-sm text-mute tabular-nums">{episodes.length} tersedia</span>
+              </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {episodes.length > 0 ? (
+                <>
+                  <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+                    {visibleEpisodes.map((ep) => (
+                      <li key={ep.id} className="border-b border-line">
+                        <Link href={`/watch/${drama.slug}/${ep.episodeNumber}`} className="group flex items-center gap-4 py-3 min-h-11">
+                          <span className="w-9 font-display text-2xl text-mute group-hover:text-accent tabular-nums transition-colors">
+                            {String(ep.episodeNumber).padStart(2, '0')}
+                          </span>
+                          <span className="min-w-0 flex-1 text-sm text-sub group-hover:text-ink truncate transition-colors">
+                            {ep.title || `Episode ${ep.episodeNumber}`}
+                          </span>
+                          {ep.duration && <span className="text-xs text-faint tabular-nums shrink-0">{ep.duration}</span>}
+                          <Play className="w-3.5 h-3.5 text-accent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shrink-0" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                  {episodes.length > visibleEpisodes.length && (
+                    <button onClick={() => setShowAllEpisodes(true)} className={`${btnGhost} mt-6`}>
+                      Tampilkan semua {episodes.length} episode
+                    </button>
+                  )}
+                </>
+              ) : (
+                <p className="py-8 text-sm text-mute">Episode belum tersedia untuk judul ini.</p>
+              )}
+            </section>
+
+            {relatedList.length > 0 && (
+              <section aria-labelledby="rel-heading">
+                <h2 id="rel-heading" className="font-display text-3xl text-ink border-b border-line-strong pb-3 mb-5">
+                  Mirip dengan ini
+                </h2>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">
                   {relatedList.map((rel) => (
                     <DonghuaCard key={rel.id} donghua={rel} />
                   ))}
                 </div>
-              </div>
+              </section>
             )}
           </div>
         </div>

@@ -2,14 +2,21 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, X, Film, Tv, Star, ArrowRight, Compass } from 'lucide-react';
+import { Search, Star } from 'lucide-react';
 import { fetchSearch } from '@/lib/client/live';
 import { Drakor } from '@/types/donghua';
+import { TextTabs } from '@/components/page-kit';
 
 interface SearchCommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+const TYPE_OPTIONS = [
+  { value: 'all', label: 'Semua' },
+  { value: 'series', label: 'Serial' },
+  { value: 'movie', label: 'Film' },
+] as const;
 
 export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPaletteProps) {
   const router = useRouter();
@@ -38,12 +45,9 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
     }
   }, [isOpen]);
 
-  // Handle escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
+      if (e.key === 'Escape' && isOpen) onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -51,171 +55,108 @@ export function SearchCommandPalette({ isOpen, onClose }: SearchCommandPalettePr
 
   if (!isOpen) return null;
 
-  const filtered = results.filter(
-    (item) => selectedType === 'all' || item.type === selectedType,
-  );
-
-  const handleSelect = (drakor: Drakor) => {
-    setQuery('');
-    onClose();
-    router.push(`/donghua/${drakor.slug}`);
-  };
+  const filtered = results.filter((item) => selectedType === 'all' || item.type === selectedType);
 
   const handleClose = () => {
     setQuery('');
     onClose();
   };
 
+  const go = (href: string) => {
+    handleClose();
+    router.push(href);
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-150">
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-0 sm:pt-20 sm:px-4 bg-canvas/85 backdrop-blur-sm"
+      onClick={handleClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Cari drama"
+    >
       <div
-        className="w-full max-w-2xl bg-surface border border-line-strong/80 rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
+        className="w-full max-w-2xl bg-surface sm:rounded-md ring-1 ring-line-strong shadow-2xl overflow-hidden flex flex-col max-h-[100dvh] sm:max-h-[78vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header / Search Input */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-line bg-elevated/90">
-          <Search className="w-5 h-5 text-accent-soft shrink-0" />
+        <div className="flex items-center gap-3 px-5 border-b border-line">
+          <Search className="w-5 h-5 text-mute shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
-            type="text"
+            type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari judul drakor, aktor, hangul... (contoh: Kim Ji-won, Queen of Tears, tvN)"
-            className="w-full bg-transparent text-ink placeholder-mute text-sm sm:text-base outline-none font-medium"
+            placeholder="Judul, aktor, atau hangul…"
+            aria-label="Cari drama"
+            className="w-full h-16 bg-transparent text-ink placeholder:text-faint text-lg outline-none [&::-webkit-search-cancel-button]:hidden"
           />
-          {query && (
-            <button
-              onClick={() => setQuery('')}
-              className="text-mute hover:text-ink p-1 rounded-md transition-colors"
-              aria-label="Bersihkan pencarian"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-          <button
-            onClick={handleClose}
-            className="text-xs px-2 py-1 rounded bg-line text-sub hover:text-ink hover:bg-line-strong transition-colors shrink-0"
-          >
-            ESC
+          <button onClick={handleClose} className="h-11 px-2 text-sm text-mute hover:text-ink shrink-0">
+            Tutup
           </button>
         </div>
 
-        {/* Filter Bar */}
-        <div className="flex items-center justify-between px-4 py-2 border-b border-line/80 bg-elevated/50 text-xs">
-          <div className="flex items-center gap-1.5">
-            <span className="text-mute mr-1 hidden sm:inline">Format:</span>
-            <button
-              onClick={() => setSelectedType('all')}
-              className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                selectedType === 'all'
-                  ? 'bg-accent/20 text-accent-soft border border-accent/30'
-                  : 'text-mute hover:text-sub hover:bg-line'
-              }`}
-            >
-              Semua
-            </button>
-            <button
-              onClick={() => setSelectedType('series')}
-              className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                selectedType === 'series'
-                  ? 'bg-accent/20 text-accent-soft border border-accent/30'
-                  : 'text-mute hover:text-sub hover:bg-line'
-              }`}
-            >
-              Serial Drakor
-            </button>
-            <button
-              onClick={() => setSelectedType('movie')}
-              className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
-                selectedType === 'movie'
-                  ? 'bg-accent/20 text-accent-soft border border-accent/30'
-                  : 'text-mute hover:text-sub hover:bg-line'
-              }`}
-            >
-              Film Korea (K-Movie)
-            </button>
-          </div>
-          <span className="text-faint text-xs">{filtered.length} ditemukan</span>
+        <div className="flex items-center justify-between px-5 border-b border-line">
+          <TextTabs label="Format" options={TYPE_OPTIONS} value={selectedType} onChange={setSelectedType} />
+          {query.trim() && <span className="text-xs text-mute tabular-nums">{filtered.length} hasil</span>}
         </div>
 
-        {/* Results List */}
-        <div className="overflow-y-auto p-2 divide-y divide-line/40">
+        <div className="overflow-y-auto">
           {filtered.length > 0 ? (
-            filtered.map((item) => (
-              <div
-                key={item.id}
-                onClick={() => handleSelect(item)}
-                className="flex items-center justify-between p-3 rounded-md hover:bg-line/70 cursor-pointer transition-all group"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-12 h-16 rounded-lg overflow-hidden bg-line shrink-0 relative border border-line-strong/50">
-                    <img
-                      src={item.posterUrl}
-                      alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-semibold text-accent-soft flex items-center gap-1">
-                        {item.type === 'movie' ? <Film className="w-3 h-3" /> : <Tv className="w-3 h-3" />}
-                        {item.type === 'movie' ? 'Film Korea' : 'Serial Drakor'}
+            <ul className="divide-y divide-line">
+              {filtered.map((item) => (
+                <li key={item.id}>
+                  <button
+                    onClick={() => go(`/donghua/${item.slug}`)}
+                    className="group w-full flex items-center gap-4 px-5 py-3 text-left hover:bg-white/[0.03] focus-visible:bg-white/[0.03] transition-colors"
+                  >
+                    <span className="w-10 aspect-[2/3] rounded-sm overflow-hidden bg-elevated shrink-0 ring-1 ring-line">
+                      <img src={item.posterUrl} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] text-ink group-hover:text-accent truncate transition-colors">{item.title}</span>
+                      <span className="text-xs text-mute flex flex-wrap gap-x-1.5 mt-0.5 tabular-nums">
+                        <span>{item.type === 'movie' ? 'Film' : 'Serial'}</span>
+                        {item.network && (
+                          <>
+                            <span className="text-faint" aria-hidden="true">/</span>
+                            <span>{item.network}</span>
+                          </>
+                        )}
+                        {item.rating > 0 && (
+                          <>
+                            <span className="text-faint" aria-hidden="true">/</span>
+                            <span className="inline-flex items-center gap-0.5 text-warn">
+                              <Star className="w-3 h-3 fill-warn" aria-hidden="true" />
+                              {item.rating}
+                            </span>
+                          </>
+                        )}
+                        {item.hangulTitle && (
+                          <>
+                            <span className="text-faint" aria-hidden="true">/</span>
+                            <span className="truncate">{item.hangulTitle}</span>
+                          </>
+                        )}
                       </span>
-                      <span className="text-faint text-xs">·</span>
-                      <span className="text-xs font-medium text-sub">
-                        {item.network}
-                      </span>
-                      <span className="text-faint text-xs">·</span>
-                      <span className="text-xs text-warn flex items-center gap-0.5">
-                        <Star className="w-3 h-3 fill-warn" />
-                        {item.rating}
-                      </span>
-                    </div>
-                    <h4 className="text-sm font-semibold text-ink group-hover:text-accent-soft transition-colors truncate">
-                      {item.title}
-                    </h4>
-                    <p className="text-xs text-mute truncate">
-                      {item.hangulTitle} {item.romanizedTitle ? `· ${item.romanizedTitle}` : ''}
-                    </p>
-                    <p className="text-xs text-mute truncate mt-0.5">
-                      Pemeran: {item.cast.slice(0, 3).join(', ')}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 text-mute group-hover:text-accent-soft pl-2 shrink-0">
-                  <span className="text-xs hidden sm:inline">Buka Detail</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="py-12 px-4 text-center">
-              <Compass className="w-10 h-10 text-faint mx-auto mb-3" />
-              <p className="text-sub font-medium text-sm">
-                Tidak ada drama Korea yang cocok dengan &ldquo;{query}&rdquo;
-              </p>
-              <p className="text-faint text-xs mt-1">
-                Coba gunakan kata kunci nama aktor (Kim Soo-hyun, Park Shin-hye) atau genre favorit.
-              </p>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : query.trim() ? (
+            <div className="px-5 py-10">
+              <p className="font-display text-2xl text-ink">Tidak ada hasil untuk &ldquo;{query}&rdquo;.</p>
+              <p className="text-sm text-mute mt-1">Coba nama aktor atau judul dalam bahasa Inggris.</p>
               <button
-                onClick={() => {
-                  handleClose();
-                  router.push('/katalog');
-                }}
-                className="mt-4 px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent text-xs font-medium rounded-lg transition-colors"
+                onClick={() => go(`/katalog?q=${encodeURIComponent(query.trim())}`)}
+                className="mt-4 h-11 text-sm text-accent hover:text-accent-strong"
               >
-                Jelajahi Semua Katalog Drakor
+                Cari di katalog lengkap
               </button>
             </div>
+          ) : (
+            <p className="px-5 py-10 text-sm text-mute">Ketik untuk mencari. Tekan Esc untuk menutup.</p>
           )}
-        </div>
-
-        {/* Footer shortcuts info */}
-        <div className="px-4 py-2 bg-canvas/80 border-t border-line/80 flex items-center justify-between text-xs text-mute">
-          <span>Tekan ESC untuk menutup</span>
-          <span className="text-accent-soft">Ctrl + K untuk pencarian instan drama Korea</span>
         </div>
       </div>
     </div>
