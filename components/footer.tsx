@@ -13,8 +13,8 @@ export function Footer() {
     { label: 'Film Korea (K-Movie)', href: '/katalog?type=movie' },
   ];
   return (
-    <footer className="mt-16 bg-canvas text-mute pt-12 pb-24 md:pb-12 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <footer className="mt-16 bg-canvas text-mute pt-12 pb-24 md:pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 border-t border-line pt-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2 space-y-3">
             <Link href="/" className="inline-block" aria-label="ZerDrakor, beranda">
