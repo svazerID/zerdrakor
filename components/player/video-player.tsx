@@ -1,20 +1,8 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef } from 'react';
 import Link from 'next/link';
-import {
-  Play,
-  ChevronLeft,
-  ChevronRight,
-  AlertCircle,
-  RefreshCw,
-  Tv,
-  Subtitles,
-  X,
-  Server,
-  ExternalLink,
-  Info,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, ExternalLink } from 'lucide-react';
 import { Donghua, Episode, VideoSource } from '@/types/donghua';
 import { useWatchlist } from '@/context/watchlist-context';
 
@@ -43,17 +31,12 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
         }
   );
 
-  // Theater mode ala ZerDonghua WatchModal (max-w-5xl <-> max-w-7xl)
+  // Mode lebar: player memakai seluruh lebar kontainer, bukan max-w-5xl.
   const [isTheater, setIsTheater] = useState(false);
-  const [activeSubtitle, setActiveSubtitle] = useState('id');
-
-  // Error handling & simulation
   const [hasError, setHasError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [isSimulatedUnavailable, setIsSimulatedUnavailable] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Video event handlers
   const handleTimeUpdate = () => {
     if (videoRef.current) {
       const time = videoRef.current.currentTime;
@@ -73,13 +56,8 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
     }
   };
 
-  const handleLoadedMetadata = () => {
-    setIsLoading(false);
-  };
-
   const handleRetryVideo = () => {
     setHasError(false);
-    setIsSimulatedUnavailable(false);
     setIsLoading(true);
     if (videoRef.current) {
       videoRef.current.load();
@@ -87,237 +65,146 @@ function VideoPlayerCore({ donghua, episode, prevEpisode, nextEpisode }: VideoPl
     }
   };
 
-  const isErrorState = hasError || isSimulatedUnavailable || !selectedSource.url;
+  const pickSource = (source: VideoSource) => {
+    setSelectedSource(source);
+    setHasError(false);
+    setIsLoading(true);
+  };
+
+  const isErrorState = hasError || !selectedSource.url;
+  const streamUrl = `/api/stream?url=${encodeURIComponent(selectedSource.url)}`;
+  const alternative = episode.videoSources.find((s) => s.id !== selectedSource.id);
+  const navLink = 'inline-flex items-center gap-1 h-11 px-2 text-sm text-sub hover:text-ink transition-colors';
+  const navDisabled = 'inline-flex items-center gap-1 h-11 px-2 text-sm text-faint';
 
   return (
-    <div className={`w-full transition-all duration-300 ${isTheater ? 'max-w-none' : 'max-w-5xl mx-auto'}`}>
-      {/* Main Player Box */}
-      <div
-        id="player-container"
-        className={`relative bg-surface rounded-2xl overflow-hidden border border-line shadow-2xl transition-all`}
-      >
-        {/* Top Header Bar ala ZerDonghua WatchModal */}
-        <div className="p-3 sm:p-4 border-b border-line bg-surface flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-accent/20 border border-accent-soft/40 flex items-center justify-center text-accent-soft shrink-0">
-              <Play className="w-4 h-4 fill-accent-soft" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-sm sm:text-base font-bold text-ink truncate">
-                {donghua.title} — Episode {episode.episodeNumber}
-              </h2>
-              <Link
-                href={`/donghua/${donghua.slug}`}
-                className="text-xs text-accent-soft hover:text-ink hover:underline flex items-center gap-1 font-semibold truncate"
-              >
-                <span>Series: {donghua.title}</span>
-                <ExternalLink className="w-3 h-3" />
-              </Link>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => setIsTheater(!isTheater)}
-              className="p-2 rounded-xl bg-line hover:bg-line-strong text-mute hover:text-ink border border-line transition-colors hidden sm:flex cursor-pointer"
-              title={isTheater ? 'Mode Standar' : 'Mode Bioskop (Lebar)'}
-            >
-              <Tv className="w-4 h-4" />
-            </button>
-            <Link
-              href={`/donghua/${donghua.slug}`}
-              className="p-2 rounded-xl bg-line hover:bg-line-strong text-mute hover:text-ink border border-line transition-colors cursor-pointer"
-              title="Tutup Player"
-            >
-              <X className="w-5 h-5" />
-            </Link>
-          </div>
-        </div>
-        <div className="relative aspect-video w-full flex items-center justify-center bg-canvas overflow-hidden">
-          {!isErrorState ? (
-            <video
-              ref={videoRef}
-              // Lewat proxy origin sendiri, bukan URL http upstream langsung:
-              // halaman https memblokir video http (mixed content) — lihat
-              // app/api/stream/route.ts untuk penjelasan lengkapnya.
-              src={`/api/stream?url=${encodeURIComponent(selectedSource.url)}`}
-              onTimeUpdate={handleTimeUpdate}
-              onLoadedMetadata={handleLoadedMetadata}
-              onWaiting={() => setIsLoading(true)}
-              onPlaying={() => setIsLoading(false)}
-              onError={() => {
-                setHasError(true);
-                setErrorMessage('Sumber video pada server ini sedang tidak dapat diakses atau bermasalah.');
-                setIsLoading(false);
-              }}
-              className="w-full h-full border-0"
-              controls
-              playsInline
-            />
-          ) : (
-            /* Error & Unavailable State */
-            <div className="flex flex-col items-center justify-center p-6 text-center max-w-md mx-auto">
-              <div className="w-14 h-14 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center text-accent-soft mb-3">
-                <AlertCircle className="w-7 h-7" />
-              </div>
-              <h3 className="text-base font-bold text-ink mb-1">
-                {isSimulatedUnavailable ? 'Simulasi Server Offline' : 'Video Tidak Dapat Diputar'}
-              </h3>
-              <p className="text-sm text-bad font-semibold -mt-1 mb-1">Gagal memuat video stream episode ini.</p>
-              <p className="text-xs text-mute mb-4 leading-relaxed">
-                {errorMessage ||
-                  'Sumber video pada server saat ini sedang mengalami gangguan atau tautan tidak tersedia. Silakan ganti ke Server Alternatif lain.'}
-              </p>
-
-              <div className="flex items-center gap-2 flex-wrap justify-center">
+    <div className={`w-full transition-[max-width] duration-300 ${isTheater ? 'max-w-none' : 'max-w-5xl mx-auto'}`}>
+      <div id="player-container" className="relative aspect-video w-full flex items-center justify-center bg-black rounded-sm overflow-hidden ring-1 ring-line">
+        {!isErrorState ? (
+          <video
+            ref={videoRef}
+            // Lewat proxy origin sendiri, bukan URL http upstream langsung:
+            // halaman https memblokir video http (mixed content) — lihat
+            // app/api/stream/route.ts untuk penjelasan lengkapnya.
+            src={streamUrl}
+            onTimeUpdate={handleTimeUpdate}
+            onLoadedMetadata={() => setIsLoading(false)}
+            onWaiting={() => setIsLoading(true)}
+            onPlaying={() => setIsLoading(false)}
+            onError={() => {
+              setHasError(true);
+              setErrorMessage('Sumber video di server ini tidak dapat diakses.');
+              setIsLoading(false);
+            }}
+            className="w-full h-full border-0"
+            controls
+            playsInline
+          />
+        ) : (
+          <div className="p-6 max-w-md text-center sm:text-left sm:mr-auto sm:ml-10">
+            <p className="font-display text-3xl text-ink">Video tidak bisa diputar.</p>
+            <p className="text-sm text-mute mt-2 leading-relaxed">
+              {errorMessage || 'Episode ini belum punya sumber video yang bisa diputar.'}
+              {alternative ? ' Coba server lain di bawah.' : ''}
+            </p>
+            <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start mt-5">
+              {selectedSource.url && (
                 <button
                   onClick={handleRetryVideo}
-                  className="px-3.5 py-2 rounded-lg bg-accent hover:bg-accent-strong text-on-accent text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  className="h-11 px-4 rounded-md bg-accent hover:bg-accent-strong text-on-accent text-sm font-semibold transition-colors"
                 >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  <span>Coba Lagi</span>
+                  Coba lagi
                 </button>
-                {episode.videoSources.length > 1 && (
-                  <button
-                    onClick={() => {
-                      const next = episode.videoSources.find((s) => s.id !== selectedSource.id);
-                      if (next) setSelectedSource(next);
-                      setHasError(false);
-                      setIsSimulatedUnavailable(false);
-                    }}
-                    className="px-3.5 py-2 rounded-lg bg-line hover:bg-line-strong text-sub text-xs font-semibold transition-colors"
-                  >
-                    Ganti Server Alternatif
-                  </button>
-                )}
-              </div>
+              )}
+              {alternative && (
+                <button
+                  onClick={() => pickSource(alternative)}
+                  className="h-11 px-4 rounded-md border border-line-strong hover:border-ink/60 text-ink text-sm transition-colors"
+                >
+                  Ganti server
+                </button>
+              )}
             </div>
-          )}
+          </div>
+        )}
 
-          {/* Loading Indicator */}
-          {isLoading && !isErrorState && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/40 backdrop-blur-xs pointer-events-none">
-              <div className="w-10 h-10 rounded-full border-3 border-accent-soft border-t-transparent animate-spin" />
-              <p className="text-xs text-mute font-medium">Menghubungkan ke server stream ZerDrakor...</p>
-            </div>
-          )}
+        {isLoading && !isErrorState && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/40 pointer-events-none" role="status">
+            <span className="w-8 h-8 rounded-full border-2 border-ink/80 border-t-transparent animate-spin" aria-hidden="true" />
+            <span className="sr-only">Memuat video…</span>
+          </div>
+        )}
+      </div>
 
+      {/* Kontrol: satu baris tipis di bawah video */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line py-1">
+        <div className="flex items-center gap-1">
+          {prevEpisode ? (
+            <Link href={`/watch/${donghua.slug}/${prevEpisode.episodeNumber}`} className={navLink}>
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              Ep {prevEpisode.episodeNumber}
+            </Link>
+          ) : (
+            <span className={navDisabled} aria-disabled="true">
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              Awal
+            </span>
+          )}
+          {nextEpisode ? (
+            <Link href={`/watch/${donghua.slug}/${nextEpisode.episodeNumber}`} className={`${navLink} text-accent hover:text-accent-strong`}>
+              Ep {nextEpisode.episodeNumber}
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          ) : (
+            <span className={navDisabled} aria-disabled="true">
+              Akhir
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </span>
+          )}
         </div>
 
-        {/* Server Mirrors & Navigation Controls ala ZerDonghua WatchModal */}
-        <div className="p-3 sm:p-5 bg-surface border-t border-line space-y-4 sm:space-y-6 text-xs">
-          {/* Server Selector */}
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-mute uppercase tracking-wider">
-                <Server className="w-3.5 h-3.5 text-accent-soft" />
-                <span>Pilih Server ({episode.videoSources.length})</span>
-              </div>
-              <a
-                href={`/api/stream?url=${encodeURIComponent(selectedSource.url)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-accent-soft hover:text-ink flex items-center gap-1 font-semibold hover:underline"
-                title="Buka pemutar video langsung di tab terpisah"
-              >
-                <span>Tab Baru</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
+        <div className="flex items-center gap-x-4 flex-wrap">
+          {episode.videoSources.length > 0 && (
+            <div role="radiogroup" aria-label="Server video" className="flex items-center gap-x-3 text-sm">
+              <span className="text-mute">Server</span>
+              {episode.videoSources.map((source) => {
+                const active = selectedSource.id === source.id;
+                return (
+                  <button
+                    key={source.id}
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => pickSource(source)}
+                    className={`relative h-11 tabular-nums transition-colors ${active ? 'text-ink' : 'text-mute hover:text-ink'}`}
+                  >
+                    {source.quality}
+                    {source.name.split(' ')[1] ? ` ${source.name.split(' ')[1]}` : ''}
+                    <span aria-hidden="true" className={`absolute left-0 right-0 bottom-2 h-px ${active ? 'bg-accent' : 'bg-transparent'}`} />
+                  </button>
+                );
+              })}
             </div>
-            <div className="flex flex-wrap gap-1.5 sm:gap-2">
-              {episode.videoSources.map((source) => (
-                <button
-                  key={source.id}
-                  onClick={() => {
-                    setSelectedSource(source);
-                    setHasError(false);
-                    setIsSimulatedUnavailable(false);
-                  }}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
-                    selectedSource.id === source.id
-                      ? 'bg-accent text-on-accent shadow-sm border border-line-strong'
-                      : 'bg-line hover:bg-line-strong text-sub hover:text-ink border border-line'
-                  }`}
-                >
-                  <Play className="w-3 h-3" />
-                  <span>{source.quality} · {source.name.split(' ')[1] || 'HD'}</span>
-                </button>
-              ))}
-            </div>
-            <p className="text-xs text-faint flex items-start gap-1.5 leading-relaxed">
-              <Info className="w-3 h-3 mt-0.5 shrink-0 text-accent-soft" />
-              <span>Jika video tidak bisa diputar atau error, silakan ganti server di atas atau klik Tab Baru.</span>
-            </p>
-          </div>
-
-          {/* Prev / Next Episode Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line">
-            {prevEpisode ? (
-              <Link
-                href={`/watch/${donghua.slug}/${prevEpisode.episodeNumber}`}
-                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-line hover:bg-line-strong active:scale-95 text-sub hover:text-ink text-xs font-semibold border border-line transition-all cursor-pointer"
-              >
-                <ChevronLeft className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
-                <span>Prev Ep</span>
-              </Link>
-            ) : (
-              <span className="px-3 sm:px-4 py-2 rounded-xl bg-line/60 border border-line text-faint text-xs font-semibold flex items-center gap-1.5 cursor-not-allowed">
-                <ChevronLeft className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
-                <span>Ep Awal</span>
-              </span>
-            )}
-
-            <Link
-              href={`/donghua/${donghua.slug}`}
-              className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent/20 hover:bg-accent/30 active:scale-95 text-accent-soft text-xs font-semibold border border-accent-soft/40 transition-all cursor-pointer"
+          )}
+          {selectedSource.url && (
+            <a
+              href={streamUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-11 inline-flex items-center gap-1 text-sm text-mute hover:text-ink"
+              title="Buka video di tab baru"
             >
-              <span>Semua Episode</span>
-            </Link>
-
-            {nextEpisode ? (
-              <Link
-                href={`/watch/${donghua.slug}/${nextEpisode.episodeNumber}`}
-                className="flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-accent hover:scale-[1.02] active:scale-95 text-on-accent text-xs font-semibold shadow-sm transition-all cursor-pointer"
-              >
-                <span>Next Ep</span>
-                <ChevronRight className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
-              </Link>
-            ) : (
-              <span className="px-3 sm:px-4 py-2 rounded-xl bg-line/60 border border-line text-faint text-xs font-semibold flex items-center gap-1.5 cursor-not-allowed">
-                <span>Ep Akhir</span>
-                <ChevronRight className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
-              </span>
-            )}
-          </div>
-
-          {/* Subtitle & Simulation (fitur ZerDrakor yang dipertahankan) */}
-          <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-line">
-            {/* Subtitle toggle */}
-            <div className="flex items-center gap-1 text-xs text-mute ml-2">
-              <Subtitles className="w-3.5 h-3.5 text-ok" />
-              <button
-                onClick={() => setActiveSubtitle(activeSubtitle === 'id' ? 'off' : 'id')}
-                className={`px-2 py-0.5 rounded border ${
-                  activeSubtitle === 'id'
-                    ? 'bg-ok/20 text-ok border-ok/60'
-                    : 'bg-elevated text-mute border-line'
-                }`}
-              >
-                {activeSubtitle === 'id' ? 'Sub Indo (Aktif)' : 'Sub Mati'}
-              </button>
-            </div>
-
-            {/* Test Error Simulator button */}
-            <button
-              onClick={() => {
-                setIsSimulatedUnavailable(!isSimulatedUnavailable);
-                setErrorMessage('Server sedang dalam perawatan berkala atau video gagal dimuat.');
-              }}
-              title="Uji coba tampilan bila video tidak tersedia"
-              className="text-xs text-mute hover:text-sub underline underline-offset-2 ml-1"
-            >
-              {isSimulatedUnavailable ? 'Normal' : 'Simulasi Offline'}
-            </button>
-          </div>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Tab baru</span>
+            </a>
+          )}
+          <button
+            onClick={() => setIsTheater(!isTheater)}
+            aria-pressed={isTheater}
+            className="hidden lg:inline-flex h-11 items-center gap-1 text-sm text-mute hover:text-ink"
+          >
+            {isTheater ? <Minimize2 className="w-3.5 h-3.5" aria-hidden="true" /> : <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />}
+            {isTheater ? 'Standar' : 'Lebar'}
+          </button>
         </div>
       </div>
     </div>

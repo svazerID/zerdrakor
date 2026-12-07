@@ -1,33 +1,23 @@
 import React from 'react';
 import Link from 'next/link';
-import { Home, Compass } from 'lucide-react';
+import { btnPrimary, btnGhost } from '@/components/page-kit';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-16">
-      <div className="w-16 h-16 rounded-lg bg-accent/20 border border-accent-soft/40 flex items-center justify-center text-2xl font-black text-accent-soft mb-6 shadow-xl">
+    <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-20 sm:py-32">
+      <p className="font-display text-[120px] sm:text-[180px] leading-[0.8] text-line-strong select-none" aria-hidden="true">
         404
-      </div>
-      <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mb-2">
-        Halaman Tidak Ditemukan
-      </h1>
-      <p className="text-mute text-sm max-w-md mb-8 leading-relaxed">
-        Maaf, drama Korea atau halaman yang Anda cari tidak tersedia atau tautannya telah berpindah.
       </p>
-      <div className="flex items-center gap-3 flex-wrap justify-center">
-        <Link
-          href="/"
-          className="flex items-center gap-2 px-5 py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-bold text-sm transition-all"
-        >
-          <Home className="w-4 h-4" />
-          <span>Kembali ke Beranda</span>
+      <h1 className="font-display text-4xl sm:text-5xl text-ink mt-6">Halaman ini tidak ada.</h1>
+      <p className="text-[15px] text-sub mt-3 max-w-md leading-relaxed">
+        Tautannya mungkin salah ketik atau dramanya sudah tidak tersedia di sumber.
+      </p>
+      <div className="flex items-center gap-2.5 flex-wrap mt-8">
+        <Link href="/" className={btnPrimary}>
+          Ke beranda
         </Link>
-        <Link
-          href="/katalog"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-elevated hover:bg-line text-sub border border-line-strong font-semibold text-sm transition-all"
-        >
-          <Compass className="w-4 h-4" />
-          <span>Jelajahi Katalog</span>
+        <Link href="/katalog" className={btnGhost}>
+          Buka katalog
         </Link>
       </div>
     </div>

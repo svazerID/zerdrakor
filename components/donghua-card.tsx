@@ -15,8 +15,7 @@ interface DrakorCardProps {
   row?: boolean;
 }
 
-// Kartu poster gaya OLED: permukaan gelap datar, angkat halus saat hover
-// atau fokus keyboard, metadata ringkas di bawah poster.
+// Kartu poster: poster bersih tanpa badge, metadata satu baris di bawahnya.
 export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row = false }: DrakorCardProps) {
   const item = drakor || donghua;
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
@@ -30,6 +29,7 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
   };
 
   const isMovie = item.type === 'movie';
+  const credits = [item.network, ...(item.cast || []).slice(0, 2)].filter(Boolean).join(', ');
 
   return (
     <div
@@ -62,25 +62,11 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
             </div>
           )}
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" aria-hidden="true" />
-
           {rank !== undefined && (
-            <span className="absolute top-2 left-2 rounded-sm bg-canvas/85 text-ink text-xs font-semibold tabular-nums px-1.5 py-0.5">
-              #{rank}
+            <span className="absolute top-0 left-0 bg-canvas text-ink font-display text-xl leading-none tabular-nums px-2 pt-1.5 pb-1">
+              {rank}
             </span>
           )}
-          <span className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 text-xs font-semibold">
-            <span className="bg-black/70 text-ink px-1.5 py-0.5 rounded-sm inline-flex items-center gap-1">
-              {isMovie ? <Film className="w-3 h-3" aria-hidden="true" /> : null}
-              {isMovie ? 'Film' : `Ep ${item.latestEpisode}`}
-            </span>
-            {item.rating > 0 && (
-              <span className="bg-black/70 text-ink px-1.5 py-0.5 rounded-sm inline-flex items-center gap-1">
-                <Star className="w-3 h-3 fill-warn text-warn" aria-hidden="true" />
-                {item.rating}
-              </span>
-            )}
-          </span>
         </Link>
 
         {/* Tombol di luar <Link> agar tidak bersarang di elemen interaktif. */}
@@ -92,8 +78,10 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
           className="absolute top-0 right-0 w-11 h-11 flex items-center justify-center"
         >
           <span
-            className={`w-8 h-8 rounded-sm flex items-center justify-center transition-colors duration-200 ${
-              inWatchlist ? 'bg-accent text-on-accent' : 'bg-canvas/75 text-ink hover:bg-canvas'
+            className={`w-8 h-8 rounded-sm flex items-center justify-center transition-[opacity,background-color] duration-200 ${
+              inWatchlist
+                ? 'bg-accent text-on-accent'
+                : 'bg-canvas/80 text-ink hover:bg-canvas sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100'
             }`}
           >
             {inWatchlist ? <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
@@ -103,34 +91,39 @@ export function DonghuaCard({ donghua, drakor, showSynopsis = false, rank, row =
 
       <div className="pt-2.5 flex-1 flex flex-col">
         <Link href={`/donghua/${item.slug}`} className="block" tabIndex={-1}>
-          <h3 className="font-semibold text-sm text-ink group-hover:text-accent-soft transition-colors line-clamp-2 leading-snug">
+          <h3 className="font-semibold text-sm text-ink group-hover:text-accent transition-colors line-clamp-2 leading-snug">
             {item.title}
           </h3>
         </Link>
 
-        <p className="flex items-center gap-1.5 text-xs text-mute mt-1 flex-wrap">
-          {item.network && <span className="text-sub">{item.network}</span>}
-          {item.network && <span aria-hidden="true">·</span>}
-          <span className={item.status === 'ongoing' ? 'text-ok' : undefined}>
-            {item.status === 'ongoing' ? 'Ongoing' : 'Tamat'}
-          </span>
+        <p className="flex items-center gap-x-1.5 gap-y-0.5 text-xs text-mute mt-1 flex-wrap tabular-nums">
+          <span>{isMovie ? 'Film' : `Ep ${item.latestEpisode}`}</span>
+          {item.rating > 0 && (
+            <>
+              <span className="text-faint" aria-hidden="true">/</span>
+              <span className="inline-flex items-center gap-0.5 text-warn">
+                <Star className="w-3 h-3 fill-warn" aria-hidden="true" />
+                {item.rating}
+              </span>
+            </>
+          )}
+          {item.status === 'ongoing' && (
+            <>
+              <span className="text-faint" aria-hidden="true">/</span>
+              <span className="text-accent">Tayang</span>
+            </>
+          )}
           {!row && item.releaseYear ? (
             <>
-              <span aria-hidden="true">·</span>
+              <span className="text-faint" aria-hidden="true">/</span>
               <span>{item.releaseYear}</span>
             </>
           ) : null}
         </p>
 
-        {!row && item.cast && item.cast.length > 0 && (
-          <p className="text-xs text-mute line-clamp-1 mt-1">{item.cast.slice(0, 2).join(', ')}</p>
-        )}
+        {!row && credits && <p className="text-xs text-faint line-clamp-1 mt-1">{credits}</p>}
 
-        {showSynopsis && <p className="text-xs text-mute line-clamp-2 mt-1.5 leading-relaxed">{item.synopsis}</p>}
-
-        {!row && item.genres.length > 0 && (
-          <p className="mt-1.5 text-xs text-faint line-clamp-1">{item.genres.slice(0, 3).join(', ')}</p>
-        )}
+        {showSynopsis && <p className="text-xs text-mute line-clamp-2 mt-2 leading-relaxed">{item.synopsis}</p>}
       </div>
     </div>
   );
