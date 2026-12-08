@@ -1,25 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import {
-  ListVideo,
-  Bookmark,
-  Check,
-  Share2,
-  Star,
-  Film,
-  Tv,
-  MessageSquare,
-  Send,
-  AlertCircle,
-  ArrowRight,
-  Heart,
-} from 'lucide-react';
+import { Bookmark, Check, Share2, Star } from 'lucide-react';
 import { fetchDetail, type DetailData } from '@/lib/client/live';
 import { VideoPlayer } from '@/components/player/video-player';
 import { useWatchlist } from '@/context/watchlist-context';
+import { EmptyState, MetaLine, btnGhost, episodeLabel } from '@/components/page-kit';
 
 export default function WatchEpisodePage() {
   const params = useParams();
@@ -30,6 +18,7 @@ export default function WatchEpisodePage() {
   const [drama, setDrama] = useState<DetailData | null>(null);
   const [notFound, setNotFound] = useState(false);
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
+  const currentRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -43,40 +32,40 @@ export default function WatchEpisodePage() {
     };
   }, [slug]);
 
+  // Gulirkan daftar episode ke episode aktif (hanya di dalam daftar).
+  useEffect(() => {
+    const el = currentRef.current;
+    const list = el?.closest('ol');
+    if (el && list) list.scrollTop = el.offsetTop - list.clientHeight / 2;
+  }, [drama, currentEpisodeNumber]);
+
   // Comments are local only (no comment backend yet): start empty, not seeded
   // with fake users, so a fresh episode honestly shows no comments yet.
   const [commentInput, setCommentInput] = useState('');
-  const [comments, setComments] = useState<
-    { id: string; author: string; avatarColor: string; time: string; text: string; likes: number }[]
-  >([]);
+  const [comments, setComments] = useState<{ id: string; text: string }[]>([]);
   const [copiedShare, setCopiedShare] = useState(false);
 
   if (!drama && !notFound) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center text-mute text-sm">
-        Memuat episode live...
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6" aria-busy="true">
+        <div className="aspect-video max-w-5xl mx-auto bg-elevated rounded-sm animate-pulse" />
+        <span className="sr-only">Memuat episode…</span>
       </div>
     );
   }
 
-  // 404 Drama not found
   if (!drama) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center">
-        <div className="w-16 h-16 rounded-full bg-accent/10 border border-accent/20 text-accent-soft flex items-center justify-center mx-auto mb-4">
-          <AlertCircle className="w-8 h-8" />
-        </div>
-        <h1 className="text-2xl font-bold text-ink mb-2">Drama Korea Tidak Ditemukan</h1>
-        <p className="text-sm text-mute mb-6">
-          Tidak dapat memutar video karena serial drakor tidak ditemukan.
-        </p>
-        <Link
-          href="/katalog"
-          className="px-5 py-2.5 rounded-md bg-accent hover:bg-accent-strong text-on-accent font-semibold text-xs transition-colors inline-flex items-center gap-2"
-        >
-          <span>Kembali ke Katalog Drakor</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6">
+        <EmptyState
+          title="Drama tidak ditemukan."
+          body="Video tidak bisa diputar karena judul ini tidak ada di katalog."
+          action={
+            <Link href="/katalog" className={btnGhost}>
+              Kembali ke katalog
+            </Link>
+          }
+        />
       </div>
     );
   }
@@ -104,15 +93,7 @@ export default function WatchEpisodePage() {
   const handleAddComment = (e: React.FormEvent) => {
     e.preventDefault();
     if (!commentInput.trim()) return;
-    const newComment = {
-      id: `c-${Date.now()}`,
-      author: 'Kamu (Penonton)',
-      avatarColor: 'bg-accent',
-      time: 'Baru saja',
-      text: commentInput.trim(),
-      likes: 1,
-    };
-    setComments([newComment, ...comments]);
+    setComments([{ id: `c-${Date.now()}`, text: commentInput.trim() }, ...comments]);
     setCommentInput('');
   };
 
@@ -125,228 +106,140 @@ export default function WatchEpisodePage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-      {/* Breadcrumbs */}
-      <nav className="flex items-center gap-2 text-xs text-mute mb-4 overflow-x-auto whitespace-nowrap">
-        <Link href="/" className="hover:text-accent-soft transition-colors">
-          Beranda
-        </Link>
-        <span>/</span>
-        <Link href="/katalog" className="hover:text-accent-soft transition-colors">
-          Katalog Drakor
-        </Link>
-        <span>/</span>
-        <Link href={`/donghua/${drama.slug}`} className="hover:text-accent-soft transition-colors truncate max-w-xs">
+    <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-4 sm:py-6 pb-16">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-mute mb-4 min-w-0">
+        <Link href={`/donghua/${drama.slug}`} className="hover:text-ink transition-colors truncate">
           {drama.title}
         </Link>
-        <span>/</span>
-        <span className="text-accent-soft font-semibold">Episode {activeEpisode.episodeNumber}</span>
+        <span className="text-faint" aria-hidden="true">/</span>
+        <span className="text-ink shrink-0" aria-current="page">
+          Episode {activeEpisode.episodeNumber}
+        </span>
       </nav>
 
-      {/* Main Player Row */}
       <div className="mb-8">
-        <VideoPlayer
-          donghua={drama}
-          episode={activeEpisode}
-          prevEpisode={prevEpisode}
-          nextEpisode={nextEpisode}
-        />
+        <VideoPlayer donghua={drama} episode={activeEpisode} prevEpisode={prevEpisode} nextEpisode={nextEpisode} />
       </div>
 
-      {/* Two Column Layout: Details & Playlist */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Title, Metadata, Synopsis, Comments */}
-        <div className="lg:col-span-8 space-y-6">
-          {/* Header & Quick Actions */}
-          <div className="bg-surface border border-line rounded-lg p-5 sm:p-6">
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2 text-xs text-mute mb-1.5 flex-wrap">
-                  <span className="text-accent-soft font-semibold flex items-center gap-1">
-                    {drama.type === 'movie' ? <Film className="w-3.5 h-3.5" /> : <Tv className="w-3.5 h-3.5" />}
-                    {drama.network}
-                  </span>
-                  <span>·</span>
-                  <span className="text-ok font-medium">Sub Indo Resmi</span>
-                  <span>·</span>
-                  <span className="flex items-center gap-1 text-warn font-semibold">
-                    <Star className="w-3.5 h-3.5 fill-warn" />
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-x-12 gap-y-10 items-start">
+        <div className="min-w-0 space-y-12">
+          <div>
+            <MetaLine
+              className="text-sm text-sub gap-x-2"
+              parts={[
+                drama.network,
+                drama.rating > 0 && (
+                  <span className="inline-flex items-center gap-1 text-warn">
+                    <Star className="w-3.5 h-3.5 fill-warn" aria-hidden="true" />
                     {drama.rating}
                   </span>
-                  <span>·</span>
-                  <span className="text-mute">{drama.hangulTitle}</span>
-                </div>
+                ),
+                activeEpisode.duration,
+              ]}
+            />
+            <h1 className="font-display text-3xl sm:text-5xl text-ink leading-[1] mt-2 [text-wrap:balance]">
+              {drama.title}
+              <span className="block text-mute italic text-2xl sm:text-3xl mt-1">Episode {activeEpisode.episodeNumber}</span>
+            </h1>
 
-                <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
-                  {drama.title} — Episode {activeEpisode.episodeNumber}
-                </h1>
-                <p className="text-xs text-mute mt-1">
-                  {activeEpisode.title}
-                </p>
-                {drama.cast && (
-                  <p className="text-xs text-accent-soft/80 font-medium mt-1">
-                    Pemeran: {drama.cast.join(', ')}
-                  </p>
-                )}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  onClick={() => toggleWatchlist(drama.id)}
-                  className={`px-3.5 py-2 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all border ${
-                    inWatchlist
-                      ? 'bg-ok/20 text-ok border-ok/80'
-                      : 'bg-elevated hover:bg-line text-sub border-line-strong'
-                  }`}
-                >
-                  {inWatchlist ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-ok stroke-[2.5]" />
-                      <span>Di Watchlist</span>
-                    </>
-                  ) : (
-                    <>
-                      <Bookmark className="w-3.5 h-3.5" />
-                      <span>+ Watchlist</span>
-                    </>
-                  )}
-                </button>
-
-                <button
-                  onClick={handleShare}
-                  className="px-3 py-2 rounded-md bg-elevated hover:bg-line text-sub hover:text-ink border border-line-strong text-xs font-medium flex items-center gap-1.5 transition-colors"
-                >
-                  <Share2 className="w-3.5 h-3.5" />
-                  <span>{copiedShare ? 'Tersalin' : 'Bagikan'}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Synopsis Dropdown / Excerpt */}
-            <div className="mt-4 pt-4 border-t border-line/80">
-              <h4 className="text-xs font-semibold text-sub uppercase tracking-wider mb-1">
-                Sinopsis Drama Korea
-              </h4>
-              <p className="text-xs text-mute leading-relaxed line-clamp-3">
-                {drama.synopsis}
-              </p>
-              <Link
-                href={`/donghua/${drama.slug}`}
-                className="text-xs text-accent-soft hover:text-accent-soft font-semibold inline-flex items-center gap-1 mt-2"
+            <div className="flex items-center gap-2 flex-wrap mt-5">
+              <button
+                onClick={() => toggleWatchlist(drama.id)}
+                aria-pressed={inWatchlist}
+                className={`${btnGhost} ${inWatchlist ? 'text-accent border-accent hover:border-accent' : ''}`}
               >
-                <span>Lihat profil & info lengkap drama ini</span>
-                <ArrowRight className="w-3 h-3" />
-              </Link>
+                {inWatchlist ? <Check className="w-4 h-4" aria-hidden="true" /> : <Bookmark className="w-4 h-4" aria-hidden="true" />}
+                {inWatchlist ? 'Tersimpan' : 'Simpan'}
+              </button>
+              <button onClick={handleShare} className="h-11 px-3 inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors">
+                <Share2 className="w-4 h-4" aria-hidden="true" />
+                {copiedShare ? 'Tautan disalin' : 'Bagikan'}
+              </button>
             </div>
+
+            <p className="text-[15px] text-sub leading-relaxed mt-6 line-clamp-4 max-w-[65ch]">{drama.synopsis}</p>
+            <Link href={`/donghua/${drama.slug}`} className="inline-flex items-center h-11 text-sm text-accent hover:text-accent-strong">
+              Info lengkap dan semua episode
+            </Link>
           </div>
 
-          {/* Comment & Discussion Section */}
-          <div className="bg-surface border border-line rounded-lg p-5 sm:p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-accent-soft" />
-                <h3 className="text-base font-bold text-ink">Diskusi & Komentar Pemirsa ({comments.length})</h3>
-              </div>
-              <span className="text-xs text-mute">Komunitas DrakorNusa</span>
+          <section aria-labelledby="comment-heading">
+            <div className="flex items-baseline justify-between gap-4 border-b border-line-strong pb-3 mb-4">
+              <h2 id="comment-heading" className="font-display text-3xl text-ink">
+                Catatan
+              </h2>
+              <span className="text-xs text-faint">Hanya tersimpan di sesi ini</span>
             </div>
-
-            {/* Comment Form */}
-            <form onSubmit={handleAddComment} className="mb-6">
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={commentInput}
-                  onChange={(e) => setCommentInput(e.target.value)}
-                  placeholder="Bagikan reaksimu tentang episode drakor ini..."
-                  className="flex-1 bg-canvas border border-line-strong/80 rounded-md px-4 py-2.5 text-xs sm:text-sm text-ink placeholder-mute focus:outline-none focus:border-accent"
-                />
-                <button
-                  type="submit"
-                  disabled={!commentInput.trim()}
-                  className="px-4 py-2.5 rounded-md bg-accent hover:bg-accent-strong disabled:opacity-50 disabled:pointer-events-none text-on-accent font-semibold text-xs flex items-center gap-1.5 transition-colors"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Kirim</span>
-                </button>
-              </div>
+            <form onSubmit={handleAddComment} className="flex items-end gap-3">
+              <label className="sr-only" htmlFor="comment">
+                Tulis catatan
+              </label>
+              <input
+                id="comment"
+                type="text"
+                value={commentInput}
+                onChange={(e) => setCommentInput(e.target.value)}
+                placeholder="Tulis reaksimu untuk episode ini…"
+                className="flex-1 bg-transparent border-0 border-b border-line-strong focus:border-ink py-3 text-[15px] text-ink placeholder:text-faint outline-none transition-colors"
+              />
+              <button
+                type="submit"
+                disabled={!commentInput.trim()}
+                className="h-11 px-4 text-sm font-medium text-accent hover:text-accent-strong disabled:text-faint disabled:pointer-events-none"
+              >
+                Kirim
+              </button>
             </form>
-
-            {/* Comments List */}
-            <div className="space-y-3.5">
-              {comments.map((comment) => (
-                <div
-                  key={comment.id}
-                  className="p-3 rounded-md bg-canvas/60 border border-line/80 text-xs"
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <div className="flex items-center gap-2">
-                      <div
-                        className={`w-6 h-6 rounded-full ${comment.avatarColor} text-ink font-bold text-xs flex items-center justify-center`}
-                      >
-                        {comment.author.charAt(0)}
-                      </div>
-                      <span className="font-semibold text-sub">{comment.author}</span>
-                    </div>
-                    <span className="text-xs text-mute">{comment.time}</span>
-                  </div>
-                  <p className="text-sub pl-8 leading-relaxed">{comment.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+            {comments.length > 0 ? (
+              <ul className="mt-4 divide-y divide-line">
+                {comments.map((c) => (
+                  <li key={c.id} className="py-3 text-[15px] text-sub leading-relaxed">
+                    <span className="block text-xs text-mute mb-1">Kamu · baru saja</span>
+                    {c.text}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 text-sm text-mute">Belum ada catatan untuk episode ini.</p>
+            )}
+          </section>
         </div>
 
-        {/* Right Column: Episode Playlist Sidebar */}
-        <div className="lg:col-span-4 bg-surface border border-line rounded-lg p-4 sm:p-5 sticky top-20">
-          <div className="flex items-center justify-between mb-3.5 pb-3 border-b border-line">
-            <div className="flex items-center gap-2">
-              <ListVideo className="w-4 h-4 text-accent-soft" />
-              <h3 className="font-bold text-sm text-ink">Daftar Episode</h3>
-            </div>
-            <span className="text-xs text-mute font-mono">
-              {episodes.length} Episode
-            </span>
+        <aside aria-labelledby="eplist-heading" className="lg:sticky lg:top-24">
+          <div className="flex items-baseline justify-between gap-4 border-b border-line-strong pb-3">
+            <h2 id="eplist-heading" className="font-display text-3xl text-ink">
+              Episode
+            </h2>
+            <span className="text-sm text-mute tabular-nums">{episodes.length}</span>
           </div>
-
-          <div className="max-h-[500px] overflow-y-auto space-y-2 pr-1">
+          <ol className="max-h-[420px] lg:max-h-[60vh] overflow-y-auto relative">
             {episodes.map((ep) => {
-              const isCurrent = ep.episodeNumber === currentEpisodeNumber;
+              const isCurrent = ep.episodeNumber === activeEpisode.episodeNumber;
               return (
-                <Link
-                  key={ep.id}
-                  href={`/watch/${drama.slug}/${ep.episodeNumber}`}
-                  className={`flex items-center justify-between p-2.5 rounded-md text-xs transition-all ${
-                    isCurrent
-                      ? 'bg-accent text-on-accent font-bold'
-                      : 'bg-elevated/60 text-sub hover:text-ink hover:bg-elevated border border-line/80'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span
-                      className={`w-6 h-6 rounded flex items-center justify-center text-xs font-bold shrink-0 ${
-                        isCurrent ? 'bg-canvas text-accent-soft' : 'bg-line text-mute'
-                      }`}
-                    >
-                      {ep.episodeNumber}
-                    </span>
-                    <span className="truncate">
-                      Episode {ep.episodeNumber} {ep.title ? `- ${ep.title}` : ''}
-                    </span>
-                  </div>
-
-                  <span
-                    className={`text-xs font-mono shrink-0 ml-2 ${
-                      isCurrent ? 'text-ink font-bold' : 'text-mute'
+                <li key={ep.id} className="border-b border-line">
+                  <Link
+                    ref={isCurrent ? currentRef : undefined}
+                    href={`/watch/${drama.slug}/${ep.episodeNumber}`}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    className={`group flex items-center gap-3 py-2.5 pl-3 min-h-11 border-l-2 transition-colors ${
+                      isCurrent ? 'border-accent bg-accent/5' : 'border-transparent hover:bg-white/[0.03]'
                     }`}
                   >
-                    {ep.duration}
-                  </span>
-                </Link>
+                    <span
+                      className={`w-8 font-display text-xl tabular-nums ${isCurrent ? 'text-accent' : 'text-mute group-hover:text-ink'}`}
+                    >
+                      {String(ep.episodeNumber).padStart(2, '0')}
+                    </span>
+                    <span className={`min-w-0 flex-1 text-sm truncate ${isCurrent ? 'text-ink' : 'text-sub group-hover:text-ink'}`}>
+                      {episodeLabel(drama.title, ep)}
+                    </span>
+                    {ep.duration && <span className="text-xs text-faint tabular-nums pr-2">{ep.duration}</span>}
+                  </Link>
+                </li>
               );
             })}
-          </div>
-        </div>
+          </ol>
+        </aside>
       </div>
     </div>
   );
